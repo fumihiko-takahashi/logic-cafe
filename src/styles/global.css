@@ -274,10 +274,6 @@ button { font: inherit; color: inherit; }
 /* ループ */
 .loop-board { display: block; width: 100%; max-width: 460px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
 .loop-board:focus { outline: none; }
-.loop-board.memo-mode { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='2' fill='%23777'/%3E%3C/svg%3E") 10 10, crosshair; }
-.loop-memo { fill: none; stroke: var(--sub); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; pointer-events: none; }
-.memo-guide { margin: 0; font-size: 0.82rem; color: var(--sub); text-align: center; }
-.link-btn { margin-left: 8px; padding: 6px 2px; border: none; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 .loop-board:focus-visible .loop-paper { stroke: var(--accent); stroke-width: 2; }
 .loop-paper { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
 .loop-dot { fill: var(--ink); }
