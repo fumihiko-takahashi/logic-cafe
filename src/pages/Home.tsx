@@ -3,20 +3,18 @@ import { link } from '../app/router';
 import { GENRES, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
 import { RoastBadge, StampCardView } from '../components/parts';
 import { GenreIcon } from '../components/icons';
-import { cardState, stamps } from '../progress/rules';
 import { todayString } from '../lib/date';
-import { collectionState } from '../progress/collection';
+import { useProgress } from '../progress/useProgress';
 import { JourneyCard } from '../components/JourneyCard';
 
 export function Home() {
   const d = useData();
   const today = todayString();
   const dailyId = dailyPuzzleId(today);
-  const dailyMeta = genreOfPuzzle(dailyId)?.meta(dailyId);
+  const dailyGenre = genreOfPuzzle(dailyId);
+  const dailyMeta = dailyGenre?.meta(dailyId);
   const dailyDone = d.solves.some((s) => s.daily && s.date === today);
-  const all = stamps(d.solves);
-  const card = cardState(all);
-  const coll = collectionState(all, d.journey);
+  const { all, card, coll } = useProgress();
 
   return (
     <div class="page home">
@@ -53,8 +51,8 @@ export function Home() {
         {dailyMeta && (
           <div class="card daily">
             <span class="kicker with-icon">
-              {genreOfPuzzle(dailyId) && <GenreIcon genre={genreOfPuzzle(dailyId)!.id} />}
-              {genreOfPuzzle(dailyId)?.name}
+              {dailyGenre && <GenreIcon genre={dailyGenre.id} />}
+              {dailyGenre?.name}
             </span>
             <h3>{dailyMeta.title}</h3>
             <div class="row">

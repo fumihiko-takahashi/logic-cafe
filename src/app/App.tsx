@@ -19,11 +19,27 @@ function lazyPage<P extends object>(load: () => Promise<{ default: ComponentType
   let Loaded: ComponentType<P> | null = null;
   let pending: Promise<void> | null = null;
   return function Lazy(props: P) {
+    const [failed, setFailed] = useState(false);
     const [, setReady] = useState(false);
+    useEffect(() => {
+      if (Loaded) return;
+      let alive = true;
+      pending ??= load().then((m) => void (Loaded = m.default));
+      pending.then(
+        () => alive && setReady(true),
+        () => {
+          pending = null; // 次に開いたときにもう一度読み込む
+          if (alive) setFailed(true);
+        },
+      );
+      return () => void (alive = false);
+    }, []);
     if (Loaded) return <Loaded {...props} />;
-    pending ??= load().then((m) => void (Loaded = m.default));
-    pending.then(() => setReady(true));
-    return <div class="page"><p class="lead">読み込んでいます…</p></div>;
+    return (
+      <div class="page">
+        <p class="lead">{failed ? '読み込めませんでした。通信できる状態で、もう一度開いてください。' : '読み込んでいます…'}</p>
+      </div>
+    );
   };
 }
 const Zukan = lazyPage(() => import('../pages/zukan/Zukan'));
@@ -44,7 +60,11 @@ export function App() {
     case 'home': page = <Home />; break;
     case 'menu': page = <Menu genre={route.genre} />; break;
     case 'play': page = <Play key={route.id} id={route.id} />; break;
-    case 'daily': page = <Play key="daily" id={dailyPuzzleId(todayString())} daily />; break;
+    case 'daily': {
+      const id = dailyPuzzleId(todayString());
+      page = <Play key={`daily:${id}`} id={id} daily />; // 日付が変わったら新しい問題として開き直す
+      break;
+    }
     case 'stamps': page = <Stamps />; break;
     case 'settings': page = <Settings />; break;
     case 'about': page = <About />; break;

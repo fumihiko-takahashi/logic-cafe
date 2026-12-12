@@ -11,8 +11,9 @@ import { artOf } from '../../collection/art';
 import {
   BEANS, BEAN_TIERS, CITIES, MENUS, REGIONS, SERIES_NAME, beanById, cityById, menuById, regionById, seriesOf,
 } from '../../collection/data';
-import { collectionState, comboKey, regionComplete, tripCandidates, unvisitedCities, MENU_STAMP, type CollectionState } from '../../progress/collection';
-import { stamps, STAMPS_PER_CARD } from '../../progress/rules';
+import { comboKey, regionComplete, tripCandidates, unvisitedCities, MENU_STAMP, type CollectionState } from '../../progress/collection';
+import { STAMPS_PER_CARD } from '../../progress/rules';
+import { useProgress } from '../../progress/useProgress';
 import { distanceKm } from '../../lib/geo';
 import { formatJaDate } from '../../lib/date';
 import { GENRES } from '../../puzzles/registry';
@@ -22,8 +23,7 @@ import { playPage } from '../../lib/sound';
 import { NotFound } from '../NotFound';
 
 function useCollection(): CollectionState {
-  const d = useData();
-  return useMemo(() => collectionState(stamps(d.solves), d.journey), [d.solves, d.journey]);
+  return useProgress().coll;
 }
 
 export default function Zukan({ view, id }: { view: ZukanView; id?: string }) {
@@ -117,7 +117,8 @@ function SeriesLink({ to, name, have, total, sub, fresh }: { to: string; name: s
 
 /** 次の行き先を選ぶ */
 function Trip() {
-  const state = useCollection();
+  const { coll: state, card } = useProgress();
+  const stampsOnCard = card.current.length;
   const [free, setFree] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const cands = tripCandidates(state);
@@ -128,7 +129,7 @@ function Trip() {
       <div class="page">
         <Back to="zukan">コーヒー図鑑に戻る</Back>
         <h1 class="page-title">次の行き先</h1>
-        <p class="lead">スタンプカードが 1 枚埋まると、次の行き先を選べます。今のカードはあと {STAMPS_PER_CARD - (stamps(useData().solves).length % STAMPS_PER_CARD)} 個です。</p>
+        <p class="lead">スタンプカードが 1 枚埋まると、次の行き先を選べます。今のカードはあと {STAMPS_PER_CARD - stampsOnCard} 個です。</p>
       </div>
     );
   }

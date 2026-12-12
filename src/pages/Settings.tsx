@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { getData, replaceData, update, useData } from '../store/store';
-import { normalize, type Settings as S } from '../store/storage';
+import { looksLikeSave, normalize, type Settings as S } from '../store/storage';
 import { Back } from '../components/parts';
 import { playCup } from '../lib/sound';
 
@@ -24,7 +24,9 @@ export function Settings() {
 
   const importData = () => {
     try {
-      const next = normalize(JSON.parse(io));
+      const raw: unknown = JSON.parse(io);
+      if (!looksLikeSave(raw)) throw new Error('not a save');
+      const next = normalize(raw);
       replaceData(next);
       setMsg(`記録を読み込みました（解いた記録 ${next.solves.length} 件）。`);
     } catch {

@@ -79,6 +79,13 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const value = (i: number) => givens[i] || st.values[i];
   const grid = givens.map((_, i) => value(i));
 
+  /** ヒントの回数だけ増やして保存する（盤面は変えないので、元に戻す履歴には積まない） */
+  const countHint = () => {
+    const next = { ...st, hints: st.hints + 1 };
+    setSt(next);
+    onSave(next);
+  };
+
   const commit = (next: State) => {
     setPast((h) => [...h.slice(-200), st]);
     setFuture([]);
@@ -165,14 +172,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const wrong = st.values.findIndex((v, i) => v && v !== solution[i]);
     if (wrong >= 0) {
       setHint({ stage: 1, cell: wrong, value: 0, text: '違う数字が入っているマスがあります。もう一度押すと場所を示します。' });
-      setSt((s) => ({ ...s, hints: s.hints + 1 }));
+      countHint();
       return;
     }
     const step = nextStep(grid, size);
     const cell = step?.cell ?? grid.findIndex((v) => v === 0);
     if (cell < 0) return;
     setHint({ stage: 1, cell, value: solution[cell], text: step ? describe(step, size) : '空いているマスから、もう一度見直してみましょう。' });
-    setSt((s) => ({ ...s, hints: s.hints + 1 }));
+    countHint();
   };
 
   useEffect(() => {

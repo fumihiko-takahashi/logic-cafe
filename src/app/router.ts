@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 
 // GitHub Pages で深いリンクが 404 にならないよう、ハッシュでページを切り替える
-export type ZukanView = 'top' | 'trip' | 'cities' | 'menus' | 'beans' | 'card';
+export const ZUKAN_VIEWS = ['top', 'trip', 'cities', 'menus', 'beans', 'card'] as const;
+export type ZukanView = (typeof ZUKAN_VIEWS)[number];
+const isZukanView = (v: string): v is ZukanView => (ZUKAN_VIEWS as readonly string[]).includes(v);
 
 export type Route =
   | { name: 'home' }
@@ -15,7 +17,12 @@ export type Route =
   | { name: 'notfound' };
 
 export function parseHash(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  let parts: string[];
+  try {
+    parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  } catch {
+    return { name: 'notfound' }; // 壊れた % エスケープ
+  }
   const [head, arg] = parts;
   switch (head) {
     case undefined: return { name: 'home' };
@@ -26,9 +33,10 @@ export function parseHash(hash: string): Route {
     case 'settings': return { name: 'settings' };
     case 'about': return { name: 'about' };
     case 'zukan': {
-      const view = (arg ?? 'top') as ZukanView;
+      const view = arg ?? 'top';
+      if (!isZukanView(view)) return { name: 'notfound' };
       if (view === 'card') return parts[2] ? { name: 'zukan', view, id: parts[2] } : { name: 'notfound' };
-      return ['top', 'trip', 'cities', 'menus', 'beans'].includes(view) ? { name: 'zukan', view } : { name: 'notfound' };
+      return { name: 'zukan', view };
     }
     default: return { name: 'notfound' };
   }
