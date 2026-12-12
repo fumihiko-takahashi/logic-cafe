@@ -1,0 +1,12 @@
+<!-- ドーナツ：ピンクのアイシングとスプリンクル、お皿にのせて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="124" rx="80" ry="44"/>
+<ellipse class="det" cx="100" cy="122" rx="56" ry="29"/>
+<ellipse class="f c-stone2" cx="104" cy="144" rx="52" ry="8"/>
+<path class="o c-gold" d="M48 114L48 124A52 30 0 0 0 152 124L152 114Z"/>
+<ellipse class="o c-gold" cx="100" cy="114" rx="52" ry="30"/>
+<path class="o c-pink" d="M56 112C56 96 80 88 100 88C122 88 144 96 144 112C144 128 124 136 100 136C76 136 56 128 56 112Z"/>
+<ellipse class="o c-gold" cx="100" cy="113" rx="17" ry="9"/>
+<path class="hatch" d="M88 119L84 124M93 121L90 126M99 122L97 127M105 122L106 127M111 121L114 125"/>
+<path class="pen" d="M70 104L74 101M84 96L89 98M116 94L120 91M130 102L134 105M76 122L81 124M122 126L127 123M104 130L108 132M96 94L99 92"/>
+<path class="hl" d="M64 108C66 100 74 95 84 92"/>

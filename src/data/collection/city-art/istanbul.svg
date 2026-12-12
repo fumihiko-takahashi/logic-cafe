@@ -1,0 +1,35 @@
+<!-- イスタンブール：夕暮れの空にそびえるモスクのドームとミナレット、テラスのチャイとコーヒー -->
+<rect class="f c-dusk" width="200" height="118"/>
+<path class="o c-stone2" d="M0 116V104Q10 98 20 104V116Z"/>
+<rect class="o c-wall" x="46" y="90" width="108" height="26"/>
+<path class="o c-stone" d="M48 92Q50 68 84 66L84 92Z"/>
+<path class="o c-stone" d="M152 92Q150 68 116 66L116 92Z"/>
+<rect class="o c-wall" x="80" y="74" width="40" height="18"/>
+<path class="o c-stone" d="M82 76C82 50 92 40 100 30C108 40 118 50 118 76Z"/>
+<path class="pen" d="M100 30V22"/><path class="det" d="M102.5 15.5A3.6 3.6 0 1 0 102.5 21.5A2.8 2.8 0 1 1 102.5 15.5Z"/>
+<path class="o c-stone" d="M58 80Q64 70 72 80Z"/>
+<path class="o c-stone" d="M128 80Q136 70 142 80Z"/>
+<path class="pen" d="M88 92V86Q91 82 94 86V92M106 92V86Q109 82 112 86V92M100 92V86"/>
+<path class="pen" d="M56 116V100Q61 94 66 100V116M134 116V100Q139 94 144 100V116M96 116V100Q100 92 104 100V116"/>
+<path class="det" d="M90 62V70M110 62V70M100 44V70M54 84h6M140 84h6"/>
+<path class="hatch" d="M112 40L116 70M108 38L112 70M146 94V114M148 94V114M150 94V114"/>
+<path class="hl" d="M86 68Q90 54 98 38"/>
+<rect class="o c-stone" x="30" y="40" width="6" height="64"/>
+<rect class="o c-stone" x="164" y="40" width="6" height="64"/>
+<rect class="o c-stone2" x="27" y="62" width="12" height="4"/>
+<rect class="o c-stone2" x="161" y="62" width="12" height="4"/>
+<path class="o c-stone2" d="M29 40L33 16L37 40Z"/>
+<path class="o c-stone2" d="M163 40L167 16L171 40Z"/>
+<path class="det" d="M33 16V12M167 16V12M33 70V96M167 70V96"/>
+<path class="hatch" d="M35 42V102M36 42V102M169 42V102M170 42V102"/>
+<path class="o c-stone" d="M14 116V76H20V116ZM180 116V76H186V116Z"/>
+<path class="o c-stone2" d="M13 76L17 56L21 76ZM179 76L183 56L187 76Z"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h14M60 132h16M150 134h14M180 126h12"/>
+<ellipse class="o c-white" cx="100" cy="126" rx="18" ry="4"/>
+<path class="pen" d="M100 130V139M92 139.5H108"/>
+<path class="o c-red" d="M90 112h8l-1 6c0 2-1 3-3 3s-3-1-3-3z"/>
+<path class="det" d="M89 112h10"/>
+<path class="o c-cream" d="M106 116h6v3c0 2-1.2 2.6-3 2.6s-3-.6-3-2.6z"/>
+<path class="steam" d="M92 108c-2-2 2-4 0-6M108 112c-2-2 2-4 0-6"/>

@@ -1,0 +1,12 @@
+<!-- プジン・ジ・レイチ：カラメルがかかったなめらかなプリン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="124" rx="80" ry="44"/>
+<ellipse class="det" cx="100" cy="122" rx="56" ry="29"/>
+<ellipse class="o c-orange" cx="100" cy="128" rx="68" ry="26"/>
+<path class="o c-yellow" d="M64 94L48 128Q100 152 152 128L136 94Z"/>
+<ellipse class="o c-orange" cx="100" cy="94" rx="36" ry="11"/>
+<path class="o c-orange" d="M68 100Q65 116 72 116Q79 116 77 103Z"/>
+<path class="o c-orange" d="M122 102Q119 124 127 124Q135 124 132 99Z"/>
+<path class="hatch" d="M128 124L134 120M122 132L132 126M116 138L128 130M108 142L122 134"/>
+<path class="det" d="M52 126Q64 138 80 142"/>
+<path class="hl" d="M84 90Q96 86 110 88"/>

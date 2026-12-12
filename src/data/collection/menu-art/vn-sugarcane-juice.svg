@@ -1,0 +1,18 @@
+<!-- サトウキビジュース：氷の入ったグラスと、後ろに立てかけたサトウキビ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="160" rx="64" ry="10"/>
+<path class="o c-green2" d="M46 150L36 60L46 58L56 148Z"/>
+<path class="det" d="M38 90L50 88M41 120L52 118"/>
+<path class="o c-green2" d="M144 150L158 56L168 58L156 148Z"/>
+<path class="det" d="M156 86L166 88M152 116L162 118"/>
+<path class="o c-white" d="M66 70L72 150Q100 160 128 150L134 70Z"/>
+<path class="o c-leaf" d="M68 86L73 146Q100 155 127 146L132 86Q100 94 68 86Z"/>
+<path class="o c-foam" d="M78 100L92 96L96 110L82 114Z"/>
+<path class="o c-foam" d="M104 118L118 114L120 128L106 131Z"/>
+<path class="hatch" d="M122 96L124 138M117 98L119 134"/>
+<path class="hl" d="M72 96L77 136"/>
+<ellipse class="o c-white" cx="100" cy="70" rx="34" ry="7"/>
+<ellipse class="o c-leaf" cx="100" cy="76" rx="30" ry="5"/>
+<circle class="o c-leaf" cx="128" cy="64" r="14"/>
+<circle class="o c-matcha" cx="128" cy="64" r="10"/>
+<path class="det" d="M128 64L128 55M128 64L136 61M128 64L135 70M128 64L121 70M128 64L120 60"/>

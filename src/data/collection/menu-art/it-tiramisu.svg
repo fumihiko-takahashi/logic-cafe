@@ -1,0 +1,14 @@
+<!-- ティラミス：皿にのった一切れ、ココアをかけた層のケーキ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+<path class="o c-milk" d="M52 98L72 112L72 146L52 130Z"/>
+<path class="hatch" d="M56 106L56 128M60 110L60 132M64 114L64 136M68 118L68 140"/>
+<path class="o c-foam" d="M72 112L148 106L148 140L72 146Z"/>
+<path class="o c-coffee" d="M72 124L148 118L148 126L72 132Z"/>
+<path class="o c-coffee" d="M72 138L148 132L148 140L72 146Z"/>
+<path class="o c-choco" d="M52 98L128 90L148 106L72 112Z"/>
+<path class="det" d="M70 102L74 101M84 104L88 103M98 98L102 97M112 96L116 95M110 104L114 103M124 98L128 99M92 107L96 106M78 108L82 107"/>
+<path class="o c-leaf" d="M96 100C100 90 112 90 114 94C112 102 102 104 96 100Z"/>
+<path class="det" d="M99 99L110 94"/>
+<path class="hl" d="M62 100L90 96"/>

@@ -296,3 +296,16 @@ textarea {
   width: 9em; min-height: 48px; padding: 0 14px; font-size: 1.15rem; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: var(--ink);
 }
+
+/* コーヒー図鑑：トップと答え合わせ画面 */
+.zukan-home { display: grid; gap: 12px; }
+.zukan-home .ticket-line { color: var(--accent); font-weight: 500; }
+.zukan-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.zukan-counts div { display: grid; gap: 2px; }
+.zukan-counts dt { color: var(--sub); font-size: 0.78rem; }
+.zukan-counts dd { margin: 0; font-family: var(--font-head); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.solved .got-card { margin: 0; }
+.solved .got-card a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.solved .got-card a:hover { text-decoration: underline; }
+ul.plain { margin: 10px 0; padding-left: 1.2em; display: grid; gap: 6px; }
+ul.plain li { line-height: 1.8; }

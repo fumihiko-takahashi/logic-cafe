@@ -1,0 +1,37 @@
+<!-- 京都：東山を背にした八坂の塔と、石畳の坂道の野点傘 -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-green" d="M0 100Q24 64 58 82Q86 60 120 78Q156 56 200 88V118H0Z"/>
+<path class="hatch" d="M70 84l8 10M76 82l8 10M82 80l8 10M140 74l8 10M146 72l8 10"/>
+<path class="o c-wall2" d="M148 90H200V116H148Z"/>
+<path class="o c-roof" d="M142 94Q152 92 158 84H200V94Z"/>
+<path class="det" d="M156 98V116M164 98V116M172 98V116M180 98V116M188 98V116M196 98V116M148 104H200"/>
+<path class="hatch" d="M150 96h46M150 99h46"/>
+<rect class="o c-wood" x="97" y="42" width="6" height="5"/>
+<path class="o c-metal" d="M88 43Q97 42 99 36H101Q103 42 112 43Z"/>
+<path class="pen" d="M100 36V22"/>
+<path class="det" d="M97 26h6M98 30h4"/>
+<path class="o c-metal" d="M86 53Q95 52 97 47H103Q105 52 114 53Z"/>
+<rect class="o c-wood" x="95" y="53" width="10" height="7"/>
+<path class="o c-metal" d="M82 67Q93 66 95 60H105Q107 66 118 67Z"/>
+<rect class="o c-wood" x="93" y="67" width="14" height="6"/>
+<path class="o c-metal" d="M78 81Q90 80 92 73H108Q110 80 122 81Z"/>
+<rect class="o c-wood" x="90" y="81" width="20" height="9"/>
+<path class="o c-metal" d="M70 99Q84 98 87 90H113Q116 98 130 99Z"/>
+<rect class="o c-wood" x="86" y="99" width="28" height="17"/>
+<path class="det" d="M100 54V59M100 68V72M96 83V89M104 83V89M92 101V116M108 101V116M100 101V116"/>
+<path class="hatch" d="M110 101V114M112 101V114M95 61l0 4M104 61l0 4"/>
+<path class="hl" d="M88 102V114"/>
+<path class="pen" d="M34 118V96"/>
+<circle class="o c-red" cx="34" cy="84" r="14"/>
+<circle class="o c-red" cx="47" cy="94" r="10"/>
+<circle class="o c-red" cx="22" cy="95" r="9"/>
+<path class="det" d="M28 80q4 3 8 0M38 90q4 3 8 0M18 96q4 3 8 0"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M8 124h14M120 128h18M150 122h14M170 134h16M90 134h12"/>
+<path class="det" d="M0 130Q40 124 80 128M110 120Q150 118 200 124"/>
+<path class="o c-red" d="M104 124Q122 106 140 124Z"/>
+<path class="pen" d="M122 114V138"/>
+<rect class="o c-wood2" x="108" y="130" width="28" height="4"/>
+<path class="pen" d="M111 134V139M133 134V139"/>
+<path class="o c-cream" d="M119 126h6v3c0 2-1.4 2.6-3 2.6s-3-.6-3-2.6z"/>

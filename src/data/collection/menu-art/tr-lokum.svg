@@ -1,0 +1,9 @@
+<!-- ロクム：粉砂糖をまぶした色とりどりの四角いお菓子を積んだ皿 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="148" rx="82" ry="22"/>
+<ellipse class="det" cx="100" cy="146" rx="57" ry="14"/>
+<g transform="translate(-18 -20) scale(1.2)"><path class="o c-pink" d="M40 103L62 114L62 134L40 123Z"/><path class="o c-pink" d="M62 114L84 103L84 123L62 134Z"/><path class="o c-foam" d="M62 92L84 103L62 114L40 103Z"/>
+<path class="o c-matcha" d="M96 99L118 110L118 130L96 119Z"/><path class="o c-matcha" d="M118 110L140 99L140 119L118 130Z"/><path class="o c-foam" d="M118 88L140 99L118 110L96 99Z"/>
+<path class="o c-yellow" d="M68 117L90 128L90 148L68 137Z"/><path class="o c-yellow" d="M90 128L112 117L112 137L90 148Z"/><path class="o c-foam" d="M90 106L112 117L90 128L68 117Z"/>
+<path class="o c-pink" d="M68 95L90 106L90 126L68 115Z"/><path class="o c-pink" d="M90 106L112 95L112 115L90 126Z"/><path class="o c-foam" d="M90 84L112 95L90 106L68 95Z"/>
+<path class="det" d="M84 90L86 91M96 94L98 95M60 100L62 101M116 98L118 99M124 94L126 95M88 112L90 113M98 116L100 117"/></g>

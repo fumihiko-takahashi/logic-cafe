@@ -1,0 +1,15 @@
+<!-- チャイ：チューリップ形のグラスの紅茶、角砂糖とスプーン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="66" ry="15"/>
+<ellipse class="det" cx="100" cy="150" rx="40" ry="7.5"/>
+
+
+
+<rect class="o c-white" x="40" y="146" width="12" height="10" rx="1.5"/><rect class="o c-white" x="52" y="148" width="12" height="10" rx="1.5"/>
+<path class="o c-foam" d="M64 62C60 90 76 100 80 112C82 124 78 138 84 146Q100 152 116 146C122 138 118 124 120 112C124 100 140 90 136 62Z"/>
+<path class="o c-brick" d="M66 80C64 94 78 100 82 112C84 124 80 138 86 145Q100 150 114 145C120 138 116 124 118 112C122 100 136 94 134 80A34 7 0 0 1 66 80Z"/>
+<ellipse class="o c-roof" cx="100" cy="80" rx="34" ry="7"/>
+<ellipse class="pen" cx="100" cy="62" rx="36" ry="7"/>
+<path class="hl" d="M70 70C68 84 78 94 82 104"/>
+<path class="hatch" d="M118 100L116 120M123 96L120 112M113 106L111 126"/>
+<path class="steam" d="M90 50C84 42 96 36 90 28M110 50C104 42 116 36 110 28"/>

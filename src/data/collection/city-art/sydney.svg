@@ -1,0 +1,26 @@
+<!-- シドニー：港に立つオペラハウスの白い貝殻屋根と、ハーバーブリッジ、水辺の席 -->
+<rect class="f c-sky" width="200" height="118"/>
+<rect class="f c-sea" y="92" width="200" height="26"/>
+<path class="pen" d="M0 96Q40 40 84 96"/>
+<path class="pen" d="M0 96H84"/>
+<path class="det" d="M12 82V96M24 70V96M36 64V96M48 62V96M60 66V96M72 78V96"/>
+<path class="o c-stone2" d="M0 96H4V104H0ZM80 96H84V104H80Z"/>
+<rect class="o c-stone" x="50" y="106" width="144" height="10"/>
+<path class="o c-white" d="M78 108C82 74 100 50 128 38C124 62 128 88 136 108Z"/>
+<path class="o c-white" d="M62 108C65 82 80 62 104 52C100 72 104 92 112 108Z"/>
+<path class="o c-white" d="M144 108C146 88 158 74 176 68C174 84 176 96 182 108Z"/>
+<path class="o c-white" d="M162 108C164 94 174 84 190 80C188 92 190 100 194 108Z"/>
+<path class="det" d="M96 106C100 84 112 62 128 40M88 106C92 88 104 66 118 50M118 106C118 84 122 64 126 46M80 106C84 88 94 74 104 54M70 106C74 90 84 74 98 62M156 106C160 90 168 80 176 70M170 106C174 94 182 86 190 82"/>
+<path class="hatch" d="M126 50L132 100M122 58L128 100M116 70L120 100M138 76L142 104M146 82L150 104"/>
+<path class="hl" d="M79 104C82 80 98 58 124 42"/>
+<path class="hatch" d="M10 108h24M60 124h20M120 122h24"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M8 124h14M70 132h18M100 126h14M170 128h16"/>
+<path class="o c-yellow" d="M110 126Q128 106 146 126Z"/>
+<path class="pen" d="M128 116V139"/>
+<path class="det" d="M118 120L128 126M138 120L128 126"/>
+<rect class="o c-wood" x="116" y="130" width="24" height="3"/>
+<path class="o c-cream" d="M124 124h6v3c0 2-1.2 2.6-3 2.6s-3-.6-3-2.6z"/>
+<path class="o c-red" d="M26 124h10v10H26z"/>
+<path class="pen" d="M26 134V139M36 134V139"/>

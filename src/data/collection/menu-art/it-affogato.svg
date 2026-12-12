@@ -1,0 +1,15 @@
+<!-- アフォガート：グラスにバニラのジェラートとエスプレッソ、ウエハース -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="72" ry="15"/>
+<ellipse class="det" cx="100" cy="150" rx="36" ry="6"/>
+<path class="o c-sand" d="M118 70L152 42L160 52L130 82Z"/>
+<path class="det" d="M126 66L141 55M132 72L147 61M121 76L129 69M140 60L146 66"/>
+<path class="o c-white" d="M52 94C54 128 72 148 100 148C128 148 146 128 148 94Z"/>
+<path class="hl" d="M58 104C60 118 66 128 74 135"/>
+<ellipse class="o c-white" cx="100" cy="94" rx="48" ry="11"/>
+<ellipse class="o c-dark" cx="100" cy="95" rx="42" ry="8.5"/>
+<circle class="o c-foam" cx="100" cy="80" r="26"/>
+<path class="o c-coffee" d="M78 86C79 96 83 96 84 90C85 98 90 99 91 91C92 100 96 100 97 92L116 90C117 98 121 98 122 90C124 94 126 92 125 84C116 90 86 90 78 86Z"/>
+<path class="hl" d="M86 68C90 62 96 60 102 60"/>
+<path class="hatch" d="M112 78L108 90M118 74L114 86M104 82L101 92"/>
+<path class="steam" d="M60 76C54 68 66 62 60 52"/>

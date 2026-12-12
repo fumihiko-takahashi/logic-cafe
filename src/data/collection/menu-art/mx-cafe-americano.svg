@@ -1,0 +1,15 @@
+<!-- カフェ・アメリカーノ：青い飾り帯の背の高い白いカップと受け皿、スプーン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="46" ry="8"/>
+<path class="ln c-metal" d="M138 152L170 146"/><path class="lnin" d="M138 152L170 146"/>
+<path class="ln c-white" d="M139 96C170 92 172 134 134 136"/><path class="lnin" d="M139 96C170 92 172 134 134 136"/>
+<path class="o c-white" d="M58 80L63 136Q65 152 100 152Q135 152 137 136L142 80Z"/>
+<path class="o c-blue" d="M59 98Q100 110 141 98L140 112Q100 124 60 112Z"/>
+<path class="det" d="M70 105l6 3 6-3M88 109l6 3 6-3M106 109l6 3 6-3M124 105l6 3 6-3"/>
+<path class="hatch" d="M126 122L124 144M131 120L129 138M121 126L119 146"/>
+<path class="hl" d="M66 86L69 130"/>
+<ellipse class="o c-white" cx="100" cy="80" rx="42" ry="11"/>
+<ellipse class="o c-dark" cx="100" cy="81" rx="36" ry="8"/>
+<path class="hl" d="M78 82Q88 86 100 86"/>
+<path class="steam" d="M84 62C76 52 92 44 84 32M104 60C96 50 112 42 104 28M122 64C116 56 128 50 122 42"/>

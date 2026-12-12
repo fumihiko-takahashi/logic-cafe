@@ -1,0 +1,30 @@
+<!-- 台北：台北101と象山の緑、手前の屋台カフェのパラソル -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-green" d="M0 104Q30 70 66 86Q100 68 140 82Q172 70 200 92V118H0Z"/>
+<path class="hatch" d="M20 90l8 10M26 88l8 10M32 88l8 10M150 82l8 10M156 82l8 10"/>
+<rect class="o c-stone" x="70" y="98" width="60" height="18"/>
+<path class="det" d="M80 98V116M90 98V116M110 98V116M120 98V116"/>
+<path class="o c-blue" d="M88 98H112L116 88H84Z"/>
+<path class="o c-blue" d="M88.8 88H111.2L115.2 78H84.8Z"/>
+<path class="o c-blue" d="M89.6 78H110.4L114.4 68H85.6Z"/>
+<path class="o c-blue" d="M90.4 68H109.6L113.6 58H86.4Z"/>
+<path class="o c-blue" d="M91.2 58H108.8L112.8 48H87.2Z"/>
+<path class="o c-blue" d="M92 48H108L112 38H88Z"/>
+<path class="o c-blue" d="M92.8 38H107.2L111.2 28H88.8Z"/>
+<path class="o c-blue" d="M93.6 28H106.4L110.4 18H89.6Z"/>
+<path class="o c-gold" d="M93 18L96 11H104L107 18Z"/>
+<path class="pen" d="M100 11V2"/>
+<path class="det" d="M100 98V18M88 93h24M88.8 83h22.4M89.6 73h20.8M90.4 63h19.2M91.2 53h17.6M92 43h16M92.8 33h14.4M93.6 23h12.8"/>
+<path class="hatch" d="M108 97L112 89M105.5 97L109.5 89M107.2 87L111.2 79M104.7 87L108.7 79M106.4 77L110.4 69M103.9 77L107.9 69M105.6 67L109.6 59M103.1 67L107.1 59M104.8 57L108.8 49M102.3 57L106.3 49M104 47L108 39M101.5 47L105.5 39M103.2 37L107.2 29M100.7 37L104.7 29M102.4 27L106.4 19M99.9 27L103.9 19"/>
+<path class="hl" d="M91 94L87 22M92.6 84L89 70"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h14M40 134h16M130 126h14M170 134h14"/>
+<path class="o c-red" d="M20 126Q40 104 60 126Z"/>
+<path class="det" d="M30 120L40 126M50 120L40 126"/>
+<path class="pen" d="M40 114V138"/>
+<path class="o c-wood" d="M152 118h30v3h-30z"/>
+<path class="pen" d="M156 121V137M178 121V137"/>
+<path class="o c-cream" d="M162 112h8v4c0 2-1.6 3-4 3s-4-1-4-3z"/>
+<path class="det" d="M170 113c2.4 0 2.4 2.8 0 2.8"/>
+<path class="steam" d="M164 109c-2-2 2-4 0-6M168 109c-2-2 2-4 0-6"/>

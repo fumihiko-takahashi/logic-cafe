@@ -1,0 +1,12 @@
+<!-- コロ：素焼きの器に盛った香ばしい焙煎大麦とピーナッツ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="156" rx="72" ry="13"/>
+
+<path class="o c-roof" d="M40 108C40 140 64 156 100 156C136 156 160 140 160 108Z"/>
+<path class="hatch" d="M142 120L134 146M150 116L142 138M134 126L126 150"/>
+<path class="hl" d="M48 118C52 130 58 140 66 146"/>
+<ellipse class="o c-roof" cx="100" cy="108" rx="60" ry="15"/>
+<ellipse class="o c-sand" cx="100" cy="108" rx="52" ry="11"/>
+<path class="o c-wood" d="M52 104C60 84 84 72 100 72C116 72 140 84 148 104C136 112 64 112 52 104Z"/>
+<path class="det" d="M68 96L74 94M82 88L88 90M96 84L102 86M110 90L116 88M124 94L130 96M76 102L82 100M92 98L98 100M108 100L114 98M120 104L126 102M100 92L104 94M86 95L90 97"/>
+<ellipse class="o c-gold" cx="84" cy="84" rx="5" ry="3.5"/><ellipse class="o c-gold" cx="116" cy="82" rx="5" ry="3.5"/><ellipse class="o c-gold" cx="134" cy="94" rx="5" ry="3.5"/><ellipse class="o c-gold" cx="66" cy="94" rx="5" ry="3.5"/>

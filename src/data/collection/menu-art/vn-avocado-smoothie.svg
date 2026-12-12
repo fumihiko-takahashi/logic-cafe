@@ -1,0 +1,15 @@
+<!-- アボカドスムージー：ストロー入りの緑のグラスと、割ったアボカド -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="160" rx="66" ry="10"/>
+<path class="o c-white" d="M66 52L74 150Q100 160 126 150L134 52Z"/>
+<path class="o c-leaf" d="M69 70L75 146Q100 155 125 146L131 70Q100 78 69 70Z"/>
+<path class="det" d="M80 100Q100 106 122 100"/>
+<path class="hatch" d="M118 88L121 134M123 88L126 130M113 90L116 126"/>
+<path class="hl" d="M74 82L80 134"/>
+<ellipse class="o c-white" cx="100" cy="52" rx="34" ry="7"/>
+<ellipse class="o c-foam" cx="100" cy="60" rx="30" ry="5"/>
+<path class="ln c-red" d="M112 22L104 90"/><path class="lnin" d="M112 22L104 90"/>
+<path class="o c-green2" d="M142 132C132 116 142 98 160 98C178 98 188 116 178 132C170 152 150 152 142 132Z"/>
+<path class="o c-leaf" d="M147 131C140 118 148 104 160 104C172 104 180 118 173 131C167 145 153 145 147 131Z"/>
+<circle class="o c-choco" cx="160" cy="124" r="11"/>
+<path class="hl" d="M155 119Q157 116 161 116"/>

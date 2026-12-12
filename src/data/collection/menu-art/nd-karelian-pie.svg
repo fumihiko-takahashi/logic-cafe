@@ -1,0 +1,13 @@
+<!-- カレリアパイ：ライ麦の皮に米粥を包み、卵バターをのせて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+
+<path class="o c-wood2" d="M36 108L36 118C36 134 64 146 100 146C136 146 164 134 164 118L164 108Z"/>
+<ellipse class="o c-wood" cx="100" cy="106" rx="64" ry="32"/>
+<path class="det" d="M40 100L46 102M46 88L52 92M58 78L63 83M74 72L78 78M92 68L94 75M110 68L108 75M126 72L122 78M142 78L137 83M154 88L148 92M160 100L154 102M40 114L46 112M46 124L52 120M60 132L64 126M76 137L79 131M94 140L95 133M112 140L111 133M128 137L125 131M144 132L140 126M156 124L150 120M160 114L154 112"/>
+<ellipse class="o c-foam" cx="100" cy="106" rx="50" ry="23"/>
+<ellipse class="o c-yellow" cx="100" cy="106" rx="30" ry="12"/>
+<path class="det" d="M78 104L82 105M92 100L96 101M110 102L114 103M120 108L124 109M96 111L100 112M84 110L88 111"/>
+<path class="hatch" d="M146 126L142 138M152 122L148 134M140 130L137 140"/>
+<path class="hl" d="M50 96C56 86 66 80 78 77"/>

@@ -1,0 +1,16 @@
+<!-- フラットホワイト：チューリップ模様のラテアートが入った、手のひらサイズのカップ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="150" rx="74" ry="16"/>
+<ellipse class="det" cx="100" cy="148" rx="42" ry="7"/>
+<path class="ln c-white" d="M148 98C174 94 176 128 144 132"/><path class="lnin" d="M148 98C174 94 176 128 144 132"/>
+<path class="o c-white" d="M48 88C50 126 68 148 100 148C132 148 150 126 152 88Z"/>
+<path class="det" d="M56 120Q100 134 146 120"/>
+<path class="hatch" d="M138 106L133 132M143 100L139 122M133 112L129 136"/>
+<path class="hl" d="M58 102C60 116 64 128 72 136"/>
+<ellipse class="o c-white" cx="100" cy="88" rx="52" ry="13"/>
+<ellipse class="o c-coffee" cx="100" cy="89" rx="46" ry="10"/>
+<ellipse class="o c-foam" cx="100" cy="89.5" rx="40" ry="8"/>
+<ellipse class="o c-coffee" cx="100" cy="92.5" rx="22" ry="4"/>
+<ellipse class="o c-coffee" cx="100" cy="88.5" rx="15" ry="3.2"/>
+<ellipse class="o c-coffee" cx="100" cy="85.5" rx="8" ry="2.4"/>
+<path class="steam" d="M86 68C78 58 94 50 86 38M106 66C98 56 114 48 106 34M124 70C118 62 130 56 124 48"/>

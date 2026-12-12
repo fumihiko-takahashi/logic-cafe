@@ -1,0 +1,12 @@
+<!-- マジック：小さな脚のないグラスに入った二層のミルクコーヒー -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="150" rx="70" ry="15"/>
+<ellipse class="det" cx="100" cy="148" rx="40" ry="7"/>
+<path class="o c-white" d="M58 80L66 146Q100 154 134 146L142 80Z"/>
+<path class="o c-coffee" d="M64 124L67 144Q100 152 133 144L136 124Q100 132 64 124Z"/>
+<path class="o c-milk" d="M61 96L64 124Q100 132 136 124L139 96Q100 104 61 96Z"/>
+<path class="hatch" d="M126 100L129 140M121 102L124 142"/>
+<path class="hl" d="M66 90L70 138"/>
+<ellipse class="o c-white" cx="100" cy="80" rx="42" ry="9"/>
+<ellipse class="o c-foam" cx="100" cy="82" rx="36" ry="6"/>
+<path class="steam" d="M88 66C80 58 94 50 88 40M110 64C102 56 116 48 110 38"/>

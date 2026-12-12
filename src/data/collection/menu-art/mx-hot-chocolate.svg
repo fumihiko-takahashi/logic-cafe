@@ -1,0 +1,18 @@
+<!-- メキシカン・ホットチョコレート：泡立ったココアのカップとモリニージョ（木の泡立て棒） -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+<path class="ln c-red" d="M146 104C174 100 177 134 143 138"/><path class="lnin" d="M146 104C174 100 177 134 143 138"/>
+<path class="o c-cream" d="M48 90C48 128 66 152 100 152C134 152 152 128 152 90Z"/>
+<path class="o c-red" d="M49 106Q100 120 151 106L150 118Q100 132 50 118Z"/>
+<path class="det" d="M60 112l5 3 5-3M76 116l5 3 5-3M92 118l5 3 5-3M108 118l5 3 5-3M124 116l5 3 5-3M138 112l4 2"/>
+<path class="hatch" d="M140 126L134 140M146 122L141 134M134 132L130 144"/>
+<path class="hl" d="M56 124C60 134 66 142 72 146"/>
+<ellipse class="o c-cream" cx="100" cy="90" rx="52" ry="14"/>
+<ellipse class="o c-choco" cx="100" cy="91" rx="45" ry="10.5"/>
+<ellipse class="o c-milk" cx="100" cy="92" rx="36" ry="7"/>
+<path class="det" d="M72 91Q86 96 98 93M110 94Q122 92 130 90"/>
+<path class="ln c-wood2" d="M112 92L130 38"/><path class="lnin" d="M112 92L130 38"/>
+<path class="o c-wood" d="M114 66Q125 62 132 70Q124 76 116 74Z"/>
+<path class="o c-wood" d="M112 76Q124 72 130 80Q122 85 114 83Z"/>
+<path class="steam" d="M78 72C70 62 86 54 78 44M94 70C86 60 100 52 94 42"/>

@@ -1,0 +1,13 @@
+<!-- トルティージャ：皿の上の厚いジャガイモのオムレツと、切り分けた一切れ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="148" rx="84" ry="23"/>
+<ellipse class="det" cx="100" cy="146" rx="59" ry="15"/>
+
+<path class="o c-gold" d="M42 96L42 110C42 120 68 128 100 128C132 128 158 120 158 110L158 96Z"/>
+<ellipse class="o c-yellow" cx="100" cy="96" rx="58" ry="19"/>
+<path class="det" d="M60 94Q80 90 98 92M110 88Q132 88 146 96M72 102Q96 106 124 102"/>
+<path class="hl" d="M52 104C56 110 62 114 70 117"/>
+<path class="o c-cream" d="M70 128L112 144L112 156L70 140Z"/>
+<path class="det" d="M80 134L82 135M92 140L94 141M100 144L102 145M76 136L77 137M104 148L106 149"/>
+<path class="o c-gold" d="M112 144Q160 140 156 124L156 136Q158 152 112 156Z"/>
+<path class="o c-yellow" d="M70 128L156 124Q160 140 112 144Z"/>

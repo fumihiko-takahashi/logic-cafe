@@ -1,0 +1,20 @@
+<!-- トルココーヒー：デミタスカップと、長い柄のジェズヴェ（小鍋） -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="156" rx="80" ry="13"/>
+<path class="ln c-wood2" d="M62 112L30 92"/><path class="lnin" d="M62 112L30 92"/>
+<path class="o c-orange" d="M46 82L54 78L80 78L88 82L92 130C92 144 80 150 70 150C60 150 46 144 46 130Z" transform="translate(-2 0)"/>
+<path class="det" d="M48 96Q68 104 90 96"/>
+<ellipse class="o c-orange" cx="66" cy="80" rx="21" ry="5"/>
+<ellipse class="o c-dark" cx="66" cy="80.5" rx="16" ry="3.4"/>
+<path class="o c-orange" d="M42 78L52 84L52 78Z"/>
+<path class="hl" d="M54 100L56 128"/>
+<ellipse class="o c-cream" cx="130" cy="150" rx="48" ry="11"/>
+<ellipse class="det" cx="130" cy="149" rx="28" ry="6"/>
+<path class="ln c-cream" d="M154 120C172 118 172 142 152 144"/><path class="lnin" d="M154 120C172 118 172 142 152 144"/>
+<path class="o c-cream" d="M100 112C101 134 112 148 130 148C148 148 158 134 160 112Z"/>
+<path class="o c-blue" d="M104 126Q130 138 156 126L155 132Q130 144 105 132Z"/>
+<path class="hatch" d="M148 116L144 134M153 114L150 128"/>
+<ellipse class="o c-cream" cx="130" cy="112" rx="30" ry="8"/>
+<ellipse class="o c-dark" cx="130" cy="112.5" rx="25" ry="5.8"/>
+<ellipse class="o c-coffee" cx="130" cy="113" rx="19" ry="3.6"/>
+<path class="steam" d="M120 98C114 90 126 84 120 74M138 98C132 90 144 84 138 74"/>

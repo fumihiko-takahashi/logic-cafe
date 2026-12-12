@@ -1,11 +1,13 @@
-import { useState } from 'preact/hooks';
-import { getData, isSolved, recordSolve, saveProgress, useData } from '../store/store';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { getData, isSolved, markSeen, recordSolve, saveProgress, useData } from '../store/store';
 import { link, navigate } from '../app/router';
 import { genreOfPuzzle, nextPuzzleId } from '../puzzles/registry';
 import { Back, RoastBadge, StampSlot } from '../components/parts';
 import { cardState, stamps, STAMPS_PER_CARD } from '../progress/rules';
 import type { SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
+import { collectionState } from '../progress/collection';
+import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
 
 interface Done extends SolvedResult {
   stamped: boolean;
@@ -30,6 +32,15 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
   const card = cardState(all);
   const latest = all[all.length - 1];
   const filledNow = done?.stamped && card.current.length === 0 && card.completed > 0;
+  const coll = useMemo(() => collectionState(all, d.journey), [d.solves, d.journey]);
+  // 図鑑に新しく加わったカード（街は行き先を選んだときに見ているので除く）。答え合わせ画面に 1 行ずつ出す
+  const [fresh, setFresh] = useState<string[]>([]);
+  useEffect(() => {
+    if (!done) return;
+    const ids = [...coll.menus, ...coll.beans].map((o) => o.id).filter((cid) => !getData().seenCards.includes(cid));
+    setFresh(ids);
+    markSeen(ids);
+  }, [done]);
 
   const next = () => {
     const nid = nextPuzzleId(genre.id, meta.roast, new Set(getData().solves.map((s) => s.puzzleId)), id);
@@ -72,6 +83,21 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
             </div>
           ) : (
             <p class="lead">解き直しのため、スタンプはありません。</p>
+          )}
+          {fresh.map((cid) => {
+            const series = seriesOf(cid);
+            return (
+              <p key={cid} class="got-card">
+                <a href={link(`zukan/card/${cid}`)}>
+                  図鑑（{series ? SERIES_NAME[series] : ''}）に「{cardName(cid)}」が加わりました ›
+                </a>
+              </p>
+            );
+          })}
+          {done.stamped && coll.tickets > 0 && (
+            <p class="got-card">
+              <a href={link('zukan/trip')}>スタンプカードが埋まったので、次の旅の行き先を選べます ›</a>
+            </p>
           )}
           {done.explanation && <p class="explain">{done.explanation}</p>}
           <div class="row">

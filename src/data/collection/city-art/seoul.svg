@@ -1,0 +1,28 @@
+<!-- ソウル：南山のNソウルタワーと、手前の韓屋の瓦屋根 -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-green" d="M60 112Q100 76 134 64Q168 76 200 100V116H60Z"/>
+<path class="hatch" d="M150 80l10 14M156 82l10 14M162 86l10 14M168 90l10 14"/>
+<path class="o c-stone" d="M137.2 66L138.6 42H141.4L142.8 66Z"/>
+<path class="o c-metal" d="M131 40Q140 36 149 40L146 48H134Z"/>
+<path class="det" d="M133 44h14M137 66h6"/>
+<path class="pen" d="M140 37V12"/>
+<path class="det" d="M138 22h4M139 28h2"/>
+<path class="hl" d="M138.4 46L138 62"/>
+<circle class="o c-leaf" cx="108" cy="104" r="7"/>
+<circle class="o c-leaf" cx="170" cy="100" r="8"/>
+<circle class="o c-leaf" cx="158" cy="106" r="6"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M110 124h14M150 130h16M180 124h12M96 134h12"/>
+<path class="o c-wall" d="M14 116V96H80V116Z"/>
+<path class="pen" d="M26 116V96M44 116V96M62 116V96"/>
+<path class="det" d="M30 100V112M34 100V112M38 100V112M48 100V112M52 100V112M56 100V112M66 100V112M70 100V112M74 100V112M30 106H40M48 106H58M66 106H76"/>
+<path class="o c-metal" d="M2 97Q18 96 22 84H72Q76 96 92 97Q80 100 12 100Z"/>
+<path class="det" d="M28 84V96M36 84V97M44 84V97M52 84V97M60 84V97M68 84V96"/>
+<path class="hatch" d="M16 99h60M18 102h56"/>
+<path class="hl" d="M26 86H68"/>
+<rect class="o c-wood" x="116" y="122" width="22" height="3"/>
+<path class="pen" d="M119 125V138M135 125V138"/>
+<path class="o c-cream" d="M123 116h8v3c0 2-1.6 3-4 3s-4-1-4-3z"/>
+<path class="det" d="M131 117c2.4 0 2.4 2.6 0 2.6"/>
+<path class="steam" d="M125 113c-2-2 2-4 0-6M129 113c-2-2 2-4 0-6"/>

@@ -1,0 +1,12 @@
+<!-- ミートパイ：トマトソースをかけた、湯気の立つ丸いパイ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="142" rx="78" ry="22"/>
+<path class="o c-wood" d="M48 112V128Q48 144 100 148Q152 144 152 128V112Z"/>
+<path class="det" d="M56 120L56 136M66 122L66 140M78 123L78 142M90 124L90 143M102 124L102 144M114 124L114 143M126 123L126 142M138 122L138 140M146 120L146 136"/>
+<ellipse class="o c-gold" cx="100" cy="112" rx="52" ry="22"/>
+<ellipse class="o c-orange" cx="100" cy="112" rx="42" ry="16"/>
+<path class="det" d="M90 106Q100 102 110 106"/>
+<path class="o c-red" d="M66 112Q76 104 86 112T106 112T126 108T136 114Q132 120 124 116T104 118T84 118T68 118Z"/>
+<path class="hatch" d="M140 124L148 130M134 130L142 136"/>
+<path class="hl" d="M58 106Q66 96 82 92"/>
+<path class="steam" d="M84 80C76 70 92 62 84 50M106 78C98 68 114 60 106 48M126 82C120 74 132 68 126 60"/>

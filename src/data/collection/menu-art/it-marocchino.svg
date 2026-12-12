@@ -1,0 +1,12 @@
+<!-- マロッキーノ：小さなグラスに、ココア・エスプレッソ・ミルクの泡の層 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="66" ry="14"/>
+<ellipse class="det" cx="100" cy="150" rx="34" ry="6"/>
+<path class="o c-white" d="M64 76L71 143Q100 154 129 143L136 76Z"/>
+<path class="o c-choco" d="M71.5 126L128.5 126L129 143Q100 154 71 143Z"/>
+<path class="o c-dark" d="M70 104L130 104L128.5 126L71.5 126Z"/>
+<path class="o c-foam" d="M66.5 86L133.5 86L131 104L69 104Z"/>
+<path class="hatch" d="M118 108L117 124M123 108L122 124M113 108L112 124"/>
+<path class="hl" d="M72 90L76 138"/>
+<ellipse class="o c-foam" cx="100" cy="76" rx="36" ry="7"/>
+<path class="det" d="M80 76C90 79 110 79 120 76M92 74L96 77M104 73L108 77"/>

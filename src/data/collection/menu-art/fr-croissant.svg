@@ -1,0 +1,14 @@
+<!-- クロワッサン：何層にも重なる生地の、ふくらんだ三日月形 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+
+<ellipse class="o c-gold" cx="44" cy="126" rx="12" ry="20" transform="rotate(38 44 126)"/>
+<ellipse class="o c-gold" cx="156" cy="126" rx="12" ry="20" transform="rotate(-38 156 126)"/>
+<ellipse class="o c-gold" cx="58" cy="104" rx="19" ry="30" transform="rotate(30 58 104)"/>
+<ellipse class="o c-gold" cx="142" cy="104" rx="19" ry="30" transform="rotate(-30 142 104)"/>
+<ellipse class="o c-gold" cx="80" cy="94" rx="22" ry="34" transform="rotate(10 80 94)"/>
+<ellipse class="o c-gold" cx="120" cy="94" rx="22" ry="34" transform="rotate(-10 120 94)"/>
+<ellipse class="o c-gold" cx="100" cy="98" rx="26" ry="36"/>
+<path class="det" d="M90 80Q100 88 110 80M88 98Q100 106 112 98M90 116Q100 124 110 116"/>
+<path class="hl" d="M88 68C96 64 104 64 112 68"/>

@@ -1,0 +1,14 @@
+<!-- スモーブロー：ライ麦パンに卵とエビ、野菜をのせたオープンサンド -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="80" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="50" ry="8"/>
+<path class="o c-dark" d="M42 106L42 124C42 134 68 142 100 142C132 142 158 134 158 124L158 106C158 118 132 124 100 124C68 124 42 118 42 106Z"/>
+<path class="o c-choco" d="M42 106C42 94 68 86 100 86C132 86 158 94 158 106C158 118 132 124 100 124C68 124 42 118 42 106Z"/>
+<ellipse class="o c-leaf" cx="100" cy="106" rx="46" ry="14"/>
+<ellipse class="o c-foam" cx="72" cy="104" rx="14" ry="8"/><ellipse class="o c-yellow" cx="72" cy="104" rx="6" ry="3.6"/>
+<ellipse class="o c-foam" cx="100" cy="98" rx="14" ry="8"/><ellipse class="o c-yellow" cx="100" cy="98" rx="6" ry="3.6"/>
+<ellipse class="o c-foam" cx="128" cy="104" rx="14" ry="8"/><ellipse class="o c-yellow" cx="128" cy="104" rx="6" ry="3.6"/>
+<path class="o c-orange" d="M56 114C60 108 68 110 70 114C68 118 60 118 56 114ZM90 116C94 110 102 112 104 116C102 120 94 120 90 116ZM124 116C128 110 136 112 138 116C136 120 128 120 124 116Z"/>
+<path class="det" d="M84 88L88 80M90 88L92 80M112 88L116 80M118 88L122 82M100 112L100 118"/>
+<path class="hatch" d="M136 128L134 138M142 126L140 134M130 130L128 139"/>
+<path class="hl" d="M54 100C58 96 62 94 68 93"/>

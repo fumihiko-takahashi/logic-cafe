@@ -1,0 +1,15 @@
+<!-- シャイ：スパイスを入れた紅茶、グラスにシナモンスティック、受け皿にクローブ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="64" ry="14"/>
+<ellipse class="det" cx="100" cy="150" rx="38" ry="7.0"/>
+
+<path class="f c-wood2" d="M42 150L45 147L48 150L45 153ZM148 152L151 149L154 152L151 155Z"/>
+<path class="ln c-foam" d="M128 100C152 96 154 132 126 134"/><path class="lnin" d="M128 100C152 96 154 132 126 134"/>
+<path class="o c-foam" d="M68 84L73 146Q98 153 124 146L130 84Z"/>
+<path class="o c-brick" d="M69 98L73 145Q98 152 123 145L127 98A29 6 0 0 1 69 98Z"/>
+<ellipse class="o c-roof" cx="98" cy="98" rx="29" ry="6"/>
+<path class="ln c-wood2" d="M104 96L120 56"/><path class="lnin" d="M104 96L120 56"/>
+<path class="ln c-wood2" d="M94 96L96 58"/><path class="lnin" d="M94 96L96 58"/>
+<ellipse class="pen" cx="98" cy="84" rx="31" ry="6.5"/>
+<path class="hl" d="M75 92L79 138"/>
+<path class="hatch" d="M114 106L112 134M119 104L117 128"/>

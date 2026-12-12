@@ -1,0 +1,17 @@
+<!-- パンプキンスパイスラテ：ホイップとシナモンをのせた秋のマグ、シナモンスティック -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+<path class="ln c-orange" d="M150 104C177 100 180 133 146 137"/><path class="lnin" d="M150 104C177 100 180 133 146 137"/>
+<path class="ln c-wood2" d="M104 74L142 36"/><path class="lnin" d="M104 74L142 36"/>
+<path class="o c-orange" d="M45 90C46 128 66 152 100 152C134 152 154 128 155 90Z"/>
+<path class="det" d="M62 142Q100 160 138 142"/>
+<path class="hatch" d="M141 108L135 136M147 100L142 126M135 116L131 140M151 96L148 114"/>
+<path class="hl" d="M56 104C58 120 64 132 72 139"/>
+<ellipse class="o c-orange" cx="100" cy="90" rx="55" ry="14"/>
+<ellipse class="o c-coffee" cx="100" cy="91" rx="48" ry="10.5"/>
+<path class="o c-foam" d="M66 90C64 76 80 70 90 68C94 62 108 62 112 68C124 70 136 76 134 90C128 98 72 98 66 90Z"/>
+<path class="det" d="M74 88Q100 96 126 88M84 80Q100 86 118 80"/>
+<path class="o c-wood2" d="M96 66Q100 64 104 66Q104 70 100 71Q96 70 96 66Z"/>
+<path class="hl" d="M78 78C82 74 86 72 90 71"/>
+<path class="ln c-wood2" d="M126 80L150 56"/><path class="lnin" d="M126 80L150 56"/>

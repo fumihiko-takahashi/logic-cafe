@@ -1,0 +1,14 @@
+<!-- アボカドトースト：つぶしたアボカドとポーチドエッグをのせた厚切りトースト -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="116" rx="86" ry="46"/>
+<ellipse class="det" cx="100" cy="116" rx="70" ry="35"/>
+<path class="o c-wood" d="M58 98Q58 82 76 82L124 82Q142 82 142 98L142 130Q142 144 124 144L76 144Q58 144 58 130Z"/>
+<path class="o c-gold" d="M64 98Q64 88 76 88L124 88Q136 88 136 98L136 128Q136 138 124 138L76 138Q64 138 64 128Z"/>
+<path class="o c-leaf" d="M68 100Q68 92 78 92L122 92Q132 92 132 100L132 126Q132 134 122 134L78 134Q68 134 68 126Z"/>
+<path class="det" d="M78 104Q88 100 96 106M108 128Q118 124 126 128M76 120Q82 118 88 122"/>
+<path class="o c-white" d="M84 102C78 112 88 128 106 126C126 126 130 106 116 98C104 92 90 94 84 102Z"/>
+<circle class="o c-yellow" cx="106" cy="111" r="9"/>
+<path class="hl" d="M102 107Q104 104 108 105"/>
+<path class="det" d="M76 96L78 97M120 124L122 125M80 128L82 129M124 108L126 109"/>
+<path class="o c-red" d="M118 122L121 120L122 123L119 125Z"/>
+<path class="hatch" d="M130 132L136 126M126 136L134 130"/>

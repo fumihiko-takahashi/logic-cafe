@@ -1,0 +1,14 @@
+<!-- スプリス：コーヒーと紅茶を重ねた小さなグラス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="62" ry="14"/>
+<ellipse class="det" cx="100" cy="150" rx="37" ry="7.0"/>
+
+<path class="ln c-foam" d="M126 96C152 92 154 130 124 132"/><path class="lnin" d="M126 96C152 92 154 130 124 132"/>
+<path class="o c-foam" d="M66 78L72 146Q98 154 124 146L130 78Z"/>
+<path class="o c-orange" d="M68 92L73 145Q98 153 123 145L128 92A30 6 0 0 1 68 92Z"/>
+<path class="o c-dark" d="M72 120Q98 128 124 120L123 145Q98 153 73 145Z"/>
+<ellipse class="o c-orange" cx="98" cy="92" rx="30" ry="6"/>
+<ellipse class="pen" cx="98" cy="78" rx="32" ry="6.5"/>
+<path class="hl" d="M74 86L78 138"/>
+<path class="hatch" d="M114 98L112 118M119 96L117 112"/>
+<path class="steam" d="M86 64C80 56 92 50 86 40M106 64C100 56 112 50 106 40"/>

@@ -1,0 +1,16 @@
+<!-- オルチャータ：氷とシナモンスティックの入った乳白色の冷たい飲み物 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-wood" cx="100" cy="152" rx="64" ry="14"/>
+<ellipse class="det" cx="100" cy="152" rx="54" ry="10"/>
+<path class="o c-white" d="M60 62L68 142Q69 152 80 152L120 152Q131 152 132 142L140 62Z"/>
+<path class="o c-sand" d="M62 80Q100 90 138 80L132 142Q131 150 120 150L80 150Q69 150 68 142Z"/>
+<ellipse class="o c-white" cx="100" cy="62" rx="40" ry="9"/>
+<ellipse class="o c-sand" cx="100" cy="80" rx="38" ry="8"/>
+<path class="pen" d="M82 80l3 0M94 83l3 0M108 82l3 0M120 80l3 0M100 78l3 0"/>
+<path class="o c-white" d="M70 98L84 94L88 108L74 112Z"/>
+<path class="o c-white" d="M106 104L120 100L124 114L110 118Z"/>
+<path class="o c-white" d="M84 126L98 122L102 136L88 140Z"/>
+<path class="hatch" d="M126 96L122 138M131 96L128 128M121 102L118 136"/>
+<path class="ln c-wood2" d="M96 82L88 38"/><path class="lnin" d="M96 82L88 38"/>
+<path class="ln c-wood2" d="M108 82L122 40"/><path class="lnin" d="M108 82L122 40"/>
+<path class="hl" d="M68 66L74 136"/>

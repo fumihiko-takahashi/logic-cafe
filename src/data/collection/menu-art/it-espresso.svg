@@ -1,0 +1,12 @@
+<!-- エスプレッソ：小さなデミタスカップと受け皿、表面にクレマ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="150" rx="68" ry="15"/>
+<ellipse class="det" cx="100" cy="148" rx="36" ry="6.5"/>
+<path class="ln c-cream" d="M138 112C162 108 164 134 134 138"/><path class="lnin" d="M138 112C162 108 164 134 134 138"/>
+<path class="o c-cream" d="M57 98C58 130 74 150 100 150C126 150 142 130 143 98Z"/>
+<path class="hatch" d="M130 106L125 132M136 102L131 124M124 112L120 134"/>
+<path class="hl" d="M66 106C67 119 72 130 79 137"/>
+<ellipse class="o c-cream" cx="100" cy="98" rx="43" ry="11"/>
+<ellipse class="o c-dark" cx="100" cy="99" rx="37" ry="8.5"/>
+<ellipse class="o c-coffee" cx="100" cy="99.5" rx="30" ry="6"/>
+<path class="steam" d="M90 80C84 72 96 66 90 56M108 80C102 72 114 66 108 54"/>

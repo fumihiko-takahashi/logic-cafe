@@ -1,0 +1,14 @@
+<!-- サーレップ：シナモンを振った温かい乳白色の飲み物と、シナモンスティック -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="68" ry="15"/>
+<ellipse class="det" cx="100" cy="150" rx="40" ry="8"/>
+<path class="ln c-cream" d="M144 104C170 102 170 136 142 138"/><path class="lnin" d="M144 104C170 102 170 136 142 138"/>
+<path class="o c-white" d="M54 88C54 128 70 152 100 152C130 152 146 128 146 88Z"/>
+<path class="hatch" d="M132 100L128 134M138 98L135 124M126 104L122 138"/>
+<path class="hl" d="M62 98C62 116 68 130 76 138"/>
+<ellipse class="o c-white" cx="100" cy="88" rx="46" ry="12"/>
+<ellipse class="o c-milk" cx="100" cy="89" rx="40" ry="9"/>
+<path class="f c-wood2" d="M72 88L74 89M80 92L82 93M90 86L92 87M100 91L102 92M110 86L112 87M120 90L122 91M128 88L130 89M96 95L98 96M84 86L86 87"/>
+<path class="ln c-wood2" d="M70 90L48 56"/><path class="lnin" d="M70 90L48 56"/>
+<path class="ln c-wood2" d="M82 88L64 52"/><path class="lnin" d="M82 88L64 52"/>
+<path class="steam" d="M96 72C90 64 102 58 96 48M114 72C108 64 120 58 114 48"/>

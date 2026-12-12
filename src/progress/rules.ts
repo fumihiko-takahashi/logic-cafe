@@ -1,12 +1,13 @@
 // 解答ログからスタンプを計算する。保存はせず、毎回ここで求める。
 import type { SolveRecord } from '../store/storage';
-import type { GenreId } from '../puzzles/types';
+import type { GenreId, Roast } from '../puzzles/types';
 
 export const STAMPS_PER_CARD = 10;
 
 export interface Stamp {
   puzzleId: string;
   genre: GenreId;
+  roast: Roast;
   daily: boolean;
   date: string;
 }
@@ -18,7 +19,7 @@ export function stamps(solves: SolveRecord[]): Stamp[] {
   for (const s of solves) {
     if (seen.has(s.puzzleId)) continue;
     seen.add(s.puzzleId);
-    out.push({ puzzleId: s.puzzleId, genre: s.genre, daily: s.daily, date: s.date });
+    out.push({ puzzleId: s.puzzleId, genre: s.genre, roast: s.roast, daily: s.daily, date: s.date });
   }
   return out;
 }

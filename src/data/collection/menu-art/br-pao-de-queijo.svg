@@ -1,0 +1,15 @@
+<!-- ポン・デ・ケージョ：かごに盛ったチーズ入りの丸いパン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="156" rx="64" ry="9"/>
+<ellipse class="o c-wood2" cx="100" cy="112" rx="54" ry="13"/>
+<circle class="o c-gold" cx="76" cy="96" r="21"/>
+<path class="det" d="M62 90Q70 84 76 92M70 104Q80 98 90 104M72 86Q76 80 84 82"/>
+<circle class="o c-gold" cx="124" cy="96" r="21"/>
+<path class="det" d="M112 92Q122 86 128 94M116 106Q126 100 136 104M120 84Q126 80 134 84"/>
+<circle class="o c-yellow" cx="100" cy="82" r="22"/>
+<path class="det" d="M86 80Q94 74 102 82M92 92Q102 86 112 90M98 70Q106 68 112 74"/>
+<path class="hl" d="M90 70C94 66 100 64 106 64"/>
+<path class="o c-wood" d="M46 112Q100 132 154 112L144 148Q142 156 130 156L70 156Q58 156 56 148Z"/>
+<path class="det" d="M52 124Q100 142 148 124M55 136Q100 152 145 136"/>
+<path class="det" d="M74 134L72 154M90 138L90 156M110 138L110 156M126 134L128 154"/>
+<path class="hatch" d="M130 130L136 126M134 140L141 136M128 146L135 142"/>

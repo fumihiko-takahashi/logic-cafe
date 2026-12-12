@@ -1,0 +1,39 @@
+<!-- ポルト：ドウロ川にかかるドン・ルイス1世橋と、河岸の家並み、ラベーロ船とカフェの席 -->
+<rect class="f c-sky" width="200" height="124"/>
+<path class="o c-wall2" d="M0 34H32L24 112H0Z"/>
+<path class="o c-sand" d="M200 34H168L176 112H200Z"/>
+<path class="hatch" d="M6 44L4 100M10 44L8 100M14 44L12 100M190 44L194 100M194 44L198 100"/>
+<rect class="f c-water" y="104" width="200" height="22"/>
+<path class="hatch" d="M70 112h14M120 116h16M90 120h12M150 110h10"/>
+<path class="o c-metal" d="M30 106Q100 -34 170 106L160 106Q100 -14 40 106Z"/>
+<path class="det" d="M55 65V98M70 49V98M85 40V98M115 40V98M130 49V98M145 65V98"/>
+<rect class="o c-metal" x="0" y="32" width="200" height="4"/>
+<path class="det" d="M55 36V65M70 36V49M85 36V40M115 36V40M130 36V49M145 36V65M10 32V36M20 32V36"/>
+<rect class="o c-metal" x="28" y="98" width="144" height="3"/>
+<path class="hatch" d="M60 101L58 106M66 101L64 106M134 101L136 106M140 101L142 106"/>
+<path class="hl" d="M44 90Q60 62 82 50"/>
+<path class="o c-red" d="M0 112V92H18V112Z"/>
+<path class="o c-roof" d="M0 92L9 84L18 92Z"/>
+<path class="o c-yellow" d="M18 112V86H36V112Z"/>
+<path class="o c-roof" d="M18 86L27 78L36 86Z"/>
+<path class="o c-pink" d="M36 112V96H52V112Z"/>
+<path class="o c-roof" d="M36 96L44 89L52 96Z"/>
+<path class="det" d="M5 98v6M12 98v6M23 92v6M30 92v6M23 102v6M30 102v6M41 100v6M47 100v6"/>
+<path class="o c-wall" d="M150 112V94H168V112Z"/>
+<path class="o c-roof" d="M148 94L159 85L170 94Z"/>
+<path class="o c-yellow" d="M168 112V84H186V112Z"/>
+<path class="o c-roof" d="M168 84L177 76L186 84Z"/>
+<path class="o c-red" d="M186 112V92H200V112Z"/>
+<path class="o c-roof" d="M186 92L193 85L200 92Z"/>
+<path class="det" d="M155 100v6M163 100v6M173 90v6M181 90v6M173 100v6M181 100v6M191 98v6M196 98v6"/>
+<path class="o c-wood2" d="M84 110H136L132 116Q126 118 112 118H92Q86 116 84 110Z"/>
+<path class="o c-white" d="M100 108V92H116V108Z"/>
+<path class="pen" d="M108 92V86"/>
+<path class="pen" d="M138 108L148 100"/>
+<rect class="f c-stone2" y="124" width="200" height="16"/>
+<path class="pen" d="M0 124H200"/>
+<path class="hatch" d="M70 130h14M120 134h16M170 130h12"/>
+<ellipse class="o c-white" cx="40" cy="130" rx="14" ry="3.6"/>
+<path class="pen" d="M40 133.6V139M33 139.5H47"/>
+<path class="o c-cream" d="M36 125.5h7v3c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M43 126.5c2 0 2 2.6-.2 2.6"/>

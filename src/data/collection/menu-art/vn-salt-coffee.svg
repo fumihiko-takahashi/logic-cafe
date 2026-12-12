@@ -1,0 +1,14 @@
+<!-- 塩コーヒー：塩味のクリームをのせたグラスと、小皿の塩 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="160" rx="62" ry="10"/>
+<path class="o c-white" d="M62 68L70 152Q96 160 122 152L130 68Z"/>
+<path class="o c-dark" d="M66 96L71 148Q96 156 121 148L126 96Q96 104 66 96Z"/>
+<path class="hatch" d="M114 108L117 142M109 110L112 144"/>
+<path class="hl" d="M70 106L74 140"/>
+<ellipse class="o c-white" cx="96" cy="68" rx="34" ry="7"/>
+<path class="o c-foam" d="M64 70C62 52 76 44 96 44C116 44 130 52 128 70Q96 82 64 70Z"/>
+<path class="det" d="M76 62Q88 56 100 60M106 58Q116 58 122 64"/>
+<ellipse class="o c-cream" cx="150" cy="152" rx="26" ry="9"/>
+<path class="o c-foam" d="M134 150C138 138 162 138 166 150Q150 156 134 150Z"/>
+<path class="det" d="M146 146L147 145M154 145L155 144M150 148L151 147"/>
+<path class="ln c-pink" d="M112 26L102 78"/><path class="lnin" d="M112 26L102 78"/>

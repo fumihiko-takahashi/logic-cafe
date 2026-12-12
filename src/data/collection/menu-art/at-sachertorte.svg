@@ -1,0 +1,11 @@
+<!-- ザッハトルテ：つやのあるチョコレートで覆った円いケーキ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+
+<path class="o c-dark" d="M42 100L42 126C42 138 70 146 100 146C130 146 158 138 158 126L158 100Z"/>
+<path class="o c-orange" d="M42 104C42 116 70 124 100 124C130 124 158 116 158 104L158 110C158 122 130 130 100 130C70 130 42 122 42 110Z"/>
+<path class="hatch" d="M140 128L138 142M146 126L144 138M134 130L132 143"/>
+<ellipse class="o c-choco" cx="100" cy="100" rx="58" ry="18"/>
+<ellipse class="det" cx="100" cy="100" rx="46" ry="12"/>
+<path class="hl" d="M58 98C66 90 80 86 96 85"/>

@@ -1,0 +1,21 @@
+<!-- サンパウロ：高層ビル群とX字の塔が立つ斜張橋（ポンテ・エスタイアーダ） -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-stone" d="M0 100V60H20V100ZM20 100V74H38V100ZM156 100V54H176V100ZM176 100V72H200V100Z"/>
+<path class="det" d="M5 66v28M11 66v28M26 80v18M32 80v18M162 60v34M168 60v34M182 78v18M190 78v18"/>
+<path class="o c-stone" d="M40 100V84H54V100ZM140 100V80H156V100Z"/>
+<rect class="f c-water" y="100" width="200" height="18"/>
+<path class="hatch" d="M10 108h18M50 112h22M130 110h20M170 106h16"/>
+<path class="o c-metal" d="M0 98L60 94Q100 96 140 94L200 90V100H0Z"/>
+<path class="det" d="M100 26L30 96M100 26L56 96M100 26L80 96M100 26L120 96M100 26L144 96M100 26L172 94"/>
+<path class="o c-metal" d="M82 100L104 14L110 16L90 100Z"/>
+<path class="o c-metal" d="M118 100L96 14L90 16L110 100Z"/>
+<path class="hl" d="M101 22L92 58"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 126h14M44 132h18M120 128h16"/>
+<path class="pen" d="M30 138V126"/>
+<path class="o c-red" d="M14 128Q30 114 46 128Z"/>
+<ellipse class="o c-white" cx="160" cy="126" rx="16" ry="4"/>
+<path class="pen" d="M160 130V138M152 139H168"/>
+<path class="o c-cream" d="M156 120h7v3.5c0 2-1.500 3-3.500 3s-3.500-1-3.500-3z"/>
+<path class="steam" d="M158 116c-2-2 2-4 0-7M162 115c-2-2 2-4 0-6"/>

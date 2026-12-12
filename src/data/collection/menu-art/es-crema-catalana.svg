@@ -1,0 +1,11 @@
+<!-- クレマ・カタラナ：素焼きの浅い器に焦がしカラメルのカスタード、スプーン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="150" rx="76" ry="14"/>
+<path class="ln c-metal" d="M132 104L172 82"/><path class="lnin" d="M132 104L172 82"/>
+<path class="o c-roof" d="M34 106C34 134 62 152 100 152C138 152 166 134 166 106Z"/>
+<path class="hatch" d="M142 118L134 144M150 114L142 136M136 126L128 148"/>
+<path class="hl" d="M42 114C46 126 52 134 60 140"/>
+<ellipse class="o c-roof" cx="100" cy="106" rx="66" ry="20"/>
+<ellipse class="o c-orange" cx="100" cy="106" rx="56" ry="15"/>
+<path class="det" d="M62 100L80 114M84 94L104 118M110 92L128 114M132 96L140 106M70 112L88 118"/>
+<path class="hl" d="M62 108C68 114 76 117 86 119"/>

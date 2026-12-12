@@ -1,0 +1,34 @@
+<!-- ホーチミン：赤れんがのサイゴン大教会と、広場のカフェのパラソル -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-green" d="M14 100Q10 80 28 76Q38 62 54 74Q66 74 64 96V116H20Z"/>
+<path class="o c-green" d="M186 100Q190 80 172 76Q162 62 146 74Q134 74 136 96V116H180Z"/>
+<rect class="o c-brick" x="66" y="48" width="22" height="68"/>
+<rect class="o c-brick" x="112" y="48" width="22" height="68"/>
+<rect class="o c-brick" x="88" y="64" width="24" height="52"/>
+<path class="o c-brick" d="M86 64L100 52L114 64Z"/>
+<circle class="o c-cream" cx="100" cy="70" r="5"/>
+<path class="det" d="M100 65V75M95 70H105"/>
+<path class="pen" d="M100 52V44M97 47H103"/>
+<rect class="o c-stone" x="64" y="40" width="26" height="8"/>
+<rect class="o c-stone" x="110" y="40" width="26" height="8"/>
+<path class="o c-metal" d="M66 40L77 4L88 40Z"/>
+<path class="o c-metal" d="M112 40L123 4L134 40Z"/>
+<path class="pen" d="M77 4V-0M123 4V-0"/>
+<path class="det" d="M77 14V40M123 14V40"/>
+<path class="pen" d="M72 58V52Q77 46 82 52V58M118 58V52Q123 46 128 52V58"/>
+<path class="pen" d="M72 74V66Q77 60 82 66V74M118 74V66Q123 60 128 66V74"/>
+<path class="pen" d="M94 116V100Q100 92 106 100V116"/>
+<path class="pen" d="M72 116V102Q77 94 82 102V116M118 116V102Q123 94 128 102V116"/>
+<path class="det" d="M66 82h22M112 82h22M66 90h22M112 90h22M88 80h24M88 90h24M66 108h22M112 108h22"/>
+<path class="hatch" d="M84 50V112M86 50V112M130 50V112M132 50V112M108 66V112"/>
+<path class="hl" d="M68 52V110"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M80 124h16M110 130h18M40 134h14M150 134h14"/>
+<path class="o c-yellow" d="M20 128Q40 108 60 128Z"/>
+<path class="pen" d="M40 118V138"/>
+<path class="o c-wood" d="M158 124h22v3h-22z"/>
+<path class="pen" d="M162 127V138M176 127V138"/>
+<path class="o c-cream" d="M164 118h7v3c0 2-1.4 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M171 119c2 0 2 2.6 0 2.6"/>
+<path class="steam" d="M166 115c-2-2 2-4 0-6M169 115c-2-2 2-4 0-6"/>

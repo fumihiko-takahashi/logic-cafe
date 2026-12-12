@@ -1,0 +1,11 @@
+<!-- ベーグル：ごまをのせたリング形のパン、木のボードの上 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<path class="o c-sand" d="M28 122Q28 108 42 108L158 108Q172 108 172 122L172 142Q172 156 158 156L42 156Q28 156 28 142Z"/>
+<path class="det" d="M40 148L160 148"/>
+<path class="o c-wood" d="M48 108L48 120A52 30 0 0 0 152 120L152 108Z"/>
+<ellipse class="o c-wood" cx="100" cy="110" rx="52" ry="30"/>
+<ellipse class="o c-gold" cx="100" cy="109" rx="42" ry="23"/>
+<ellipse class="o c-sand" cx="100" cy="109" rx="16" ry="8"/>
+<path class="hatch" d="M86 114L83 119M92 117L90 121M99 118L98 122M106 117L108 121M112 115L115 119"/>
+<path class="det" d="M68 108l3 1M78 96l3 2M92 89l3 1M110 88l3-1M124 94l3-2M134 104l3-2M70 120l3-1M84 128l3-1M112 131l3 1M126 124l3 1M104 96l3 0M60 112l3 0M118 100l3 0M80 108l3 0"/>
+<path class="hl" d="M62 106C66 98 74 92 84 88"/>

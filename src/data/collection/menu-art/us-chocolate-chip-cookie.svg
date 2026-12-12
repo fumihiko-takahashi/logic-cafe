@@ -1,0 +1,21 @@
+<!-- チョコチップクッキー：チョコの粒がのった大きなクッキー二枚、お皿の上 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="124" rx="80" ry="44"/>
+<ellipse class="det" cx="100" cy="122" rx="56" ry="29"/>
+<path class="o c-sand" d="M74 98L74 104A44 28 0 0 0 162 104L162 98Z"/>
+<ellipse class="o c-wood" cx="118" cy="98" rx="44" ry="28"/>
+<path class="o c-choco" d="M104 88L111 86L114 92L108 95Z"/>
+<path class="o c-choco" d="M130 92L137 91L138 97L132 98Z"/>
+<path class="o c-choco" d="M118 104L125 102L127 108L120 109Z"/>
+<path class="o c-choco" d="M100 102L106 101L107 106L101 107Z"/>
+<path class="o c-sand" d="M38 112L38 120A48 31 0 0 0 134 120L134 112Z"/>
+<ellipse class="o c-wood" cx="86" cy="112" rx="48" ry="31"/>
+<path class="o c-choco" d="M64 100L72 98L75 105L67 108Z"/>
+<path class="o c-choco" d="M88 96L96 95L98 102L90 103Z"/>
+<path class="o c-choco" d="M106 110L113 107L117 114L109 117Z"/>
+<path class="o c-choco" d="M76 118L84 117L86 124L78 126Z"/>
+<path class="o c-choco" d="M92 122L98 120L101 126L94 128Z"/>
+<path class="o c-choco" d="M56 116L62 115L63 121L57 122Z"/>
+<path class="det" d="M68 90Q74 86 82 88M104 98Q110 98 114 100"/>
+<path class="hatch" d="M110 132L116 128M116 134L124 128M122 132L129 127"/>
+<path class="hl" d="M46 108C48 100 54 94 62 91"/>

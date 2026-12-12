@@ -1,0 +1,15 @@
+<!-- コールドブリュー：氷とストローの入った背の高いグラス、コースター付き -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-wood" cx="100" cy="152" rx="62" ry="14"/>
+<ellipse class="det" cx="100" cy="152" rx="52" ry="10"/>
+<path class="o c-white" d="M66 58L74 146Q75 152 82 152L118 152Q125 152 126 146L134 58Z"/>
+<ellipse class="o c-white" cx="100" cy="58" rx="34" ry="8"/>
+<path class="o c-dark" d="M67.6 76Q100 84 132.4 76L126 146Q125 152 118 152L82 152Q75 152 74 146Z"/>
+<ellipse class="o c-coffee" cx="100" cy="76" rx="32.4" ry="7"/>
+<path class="o c-white" d="M78 74L92 70L98 80L84 84Z"/>
+<path class="o c-white" d="M104 76L120 72L124 84L108 88Z"/>
+<path class="o c-white" d="M84 110L98 106L102 120L88 124Z"/>
+<path class="o c-white" d="M106 124L120 120L123 134L109 138Z"/>
+<path class="hatch" d="M118 94L116 140M123 94L121 120M113 100L112 120"/>
+<path class="ln c-red" d="M114 36L96 126"/><path class="lnin" d="M114 36L96 126"/>
+<path class="hl" d="M72 70L78 138"/>

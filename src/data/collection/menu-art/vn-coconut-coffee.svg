@@ -1,0 +1,17 @@
+<!-- ココナッツコーヒー：ココナッツのスムージーを重ねたグラスと割ったココナッツ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="160" rx="64" ry="10"/>
+<path class="o c-white" d="M70 50L78 150Q104 160 130 150L138 50Z"/>
+<path class="o c-dark" d="M73 112L79 146Q104 155 129 146L135 112Q104 120 73 112Z"/>
+<path class="o c-foam" d="M72 68L77 112Q104 120 135 112L137 68Q104 76 72 68Z"/>
+<path class="det" d="M84 88Q96 84 108 90M110 98Q122 94 130 98"/>
+<path class="hatch" d="M126 122L128 142M121 124L123 144"/>
+<path class="hl" d="M78 70L82 100"/>
+<ellipse class="o c-white" cx="104" cy="50" rx="34" ry="7"/>
+<ellipse class="o c-foam" cx="104" cy="56" rx="30" ry="5"/>
+<path class="ln c-green" d="M118 22L110 92"/><path class="lnin" d="M118 22L110 92"/>
+<path class="o c-wood2" d="M24 128Q24 164 52 166Q80 164 80 128Z"/>
+<ellipse class="o c-wood2" cx="52" cy="128" rx="28" ry="8"/>
+<ellipse class="o c-foam" cx="52" cy="128" rx="23" ry="5.5"/>
+<path class="det" d="M32 142L36 156M44 146L46 160M58 146L58 160M70 142L66 156"/>
+<path class="o c-foam" d="M84 132Q92 128 98 134Q92 140 84 132Z"/>

@@ -1,0 +1,12 @@
+<!-- アインシュペナー：濃いコーヒーに生クリームをのせた背の高いグラス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="66" ry="14"/>
+<ellipse class="det" cx="100" cy="150" rx="34" ry="6"/>
+<path class="ln c-metal" d="M132 84C158 80 160 124 130 126"/><path class="lnin" d="M132 84C158 80 160 124 130 126"/>
+<path class="o c-white" d="M65 62L72 143Q100 154 128 143L135 62Z"/>
+<path class="o c-coffee" d="M69 102L131 102L128 142Q100 152 72 142Z"/>
+<path class="o c-foam" d="M65 62C64 50 84 44 100 46C116 44 136 50 135 62L134 102L66 102Z"/>
+<path class="det" d="M70 80C84 84 116 84 130 80"/>
+<path class="det" d="M84 56L86 58M100 62L102 64M116 56L118 58M92 72L94 74M110 70L112 72"/>
+<path class="hatch" d="M118 108L116 138M123 108L121 136M113 108L111 138"/>
+<path class="hl" d="M72 108L76 138"/>

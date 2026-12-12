@@ -1,0 +1,38 @@
+<!-- ナポリ：湾ごしのヴェズヴィオ山と、色とりどりの家並み、カフェの席 -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-mount" d="M20 98L66 54L82 44L96 42L106 50L124 36L132 38L184 98Z"/>
+<path class="hatch" d="M130 44L158 90M135 46L166 92M140 50L172 94M118 44L124 70"/>
+<path class="hl" d="M84 46L68 58"/>
+<path class="steam" d="M126 34c-3-4 3-8 0-12c-2-3 2-6 1-9"/>
+<rect class="f c-sea" y="94" width="200" height="26"/>
+<path class="pen" d="M0 94H20M184 94H200"/>
+<path class="hatch" d="M84 104h12M110 108h14M92 112h10"/>
+<path class="o c-white" d="M100 98L100 82L112 96Z"/>
+<path class="o c-red" d="M96 98H116L112 102H100Z"/>
+<path class="pen" d="M100 98V80"/>
+<path class="o c-yellow" d="M0 118V84H28V118Z"/>
+<path class="o c-roof" d="M0 84L2 80H26L28 84Z"/>
+<path class="det" d="M6 92v8M14 92v8M22 92v8M6 106v8M14 106v8M22 106v8"/>
+<path class="o c-pink" d="M28 118V92H56V118Z"/>
+<path class="o c-roof" d="M28 92L30 88H54L56 92Z"/>
+<path class="det" d="M34 100v8M42 100v8M50 100v8M34 112v6M50 112v6"/>
+<path class="o c-wall2" d="M56 118V98H80V118Z"/>
+<path class="o c-roof" d="M56 98L58 94H78L80 98Z"/>
+<path class="det" d="M62 104v8M71 104v8"/>
+<path class="o c-yellow" d="M120 118V94H148V118Z"/>
+<path class="o c-roof" d="M120 94L122 90H146L148 94Z"/>
+<path class="det" d="M126 102v8M134 102v8M142 102v8"/>
+<path class="o c-red" d="M148 118V80H176V118Z"/>
+<path class="o c-roof" d="M148 80L150 76H174L176 80Z"/>
+<path class="det" d="M154 88v8M162 88v8M170 88v8M154 102v8M162 102v8M170 102v8"/>
+<path class="o c-wall" d="M176 118V90H200V118Z"/>
+<path class="det" d="M182 98v8M190 98v8M182 110v6M190 110v6M178 100Q188 106 198 100"/>
+<path class="hatch" d="M72 100L72 116M75 100L75 116M168 82L168 116M171 82L171 116"/>
+<rect class="f c-stone2" y="118" width="200" height="22"/>
+<path class="pen" d="M0 118H200"/>
+<path class="hatch" d="M10 128h14M150 130h16M180 134h12M60 134h14"/>
+<ellipse class="o c-white" cx="100" cy="127" rx="15" ry="4"/>
+<path class="pen" d="M100 131V139M92 139.5H108"/>
+<path class="o c-cream" d="M96 122h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M103 123.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M98 119c-2-2 2-4 0-7M102 118c-2-2 2-4 0-6"/>

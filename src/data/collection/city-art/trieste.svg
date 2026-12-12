@@ -1,0 +1,34 @@
+<!-- トリエステ：海に開けたウニタ広場の市庁舎と、広場のカフェの席 -->
+<rect class="f c-sky" width="200" height="118"/>
+<rect class="f c-sea" y="78" width="200" height="40"/>
+<path class="hatch" d="M6 90h12M14 98h10M172 88h14M180 100h10"/>
+<path class="pen" d="M0 78H200"/>
+<path class="o c-white" d="M10 96L10 84L20 94Z"/>
+<path class="o c-red" d="M6 96H24L21 99H9Z"/>
+<path class="pen" d="M10 96V82"/>
+<rect class="o c-stone" x="36" y="64" width="128" height="52"/>
+<path class="o c-copper" d="M34 64L38 58H162L166 64Z"/>
+<rect class="o c-stone" x="38" y="42" width="20" height="22"/>
+<path class="o c-copper" d="M36 42L48 26L60 42Z"/>
+<rect class="o c-stone" x="142" y="42" width="20" height="22"/>
+<path class="o c-copper" d="M140 42L152 26L164 42Z"/>
+<rect class="o c-stone" x="86" y="30" width="28" height="30"/>
+<path class="o c-copper" d="M84 30L100 8L116 30Z"/>
+<circle class="o c-white" cx="100" cy="42" r="6"/>
+<path class="det" d="M100 38V42H103M95 52H105M100 8V3M48 46v7M152 46v7"/>
+<path class="det" d="M42 72h6M54 72h6M66 72h6M78 72h6M116 72h6M128 72h6M140 72h6M152 72h6M42 84h6M54 84h6M66 84h6M78 84h6M116 84h6M128 84h6M140 84h6M152 84h6M92 72h16M92 84h16"/>
+<path class="pen" d="M40 116V102Q46 94 52 102V116M58 116V102Q64 94 70 102V116M76 116V102Q82 94 88 102V116M94 116V102Q100 94 106 102V116M112 116V102Q118 94 124 102V116M130 116V102Q136 94 142 102V116M148 116V102Q154 94 160 102V116"/>
+<path class="hatch" d="M156 66L156 96M159 66L159 96M104 14L112 28M108 14L114 28"/>
+<path class="hl" d="M40 44V60"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M20 124h14M100 128h16M170 126h14M130 136h14"/>
+<path class="pen" d="M184 118V84"/>
+<circle class="o c-gold" cx="184" cy="82" r="3.5"/>
+<ellipse class="o c-white" cx="60" cy="126" rx="15" ry="4"/>
+<path class="pen" d="M60 130V138M52 139H68"/>
+<path class="o c-cream" d="M56 121h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M63 122.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M58 118c-2-2 2-4 0-7M62 117c-2-2 2-4 0-6"/>
+<path class="o c-wood2" d="M90 128h12v3H90z"/>
+<path class="pen" d="M90 131V139M102 131V139M90 128V117"/>

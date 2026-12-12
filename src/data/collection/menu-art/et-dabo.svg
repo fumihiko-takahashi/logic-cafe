@@ -1,0 +1,10 @@
+<!-- ダボ：丸く焼いたパンと、切り分けた二枚のスライス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="154" rx="76" ry="14"/>
+
+<path class="o c-wood" d="M34 112C34 76 64 62 96 62C128 62 158 76 158 112C158 138 130 148 96 148C62 148 34 138 34 112Z"/>
+<path class="det" d="M66 80Q84 92 78 112M96 72Q110 90 104 112M124 82Q138 94 134 112"/>
+<path class="hatch" d="M138 118L128 142M146 112L136 136M130 122L120 144"/>
+<path class="hl" d="M44 100C48 88 56 80 66 74"/>
+<path class="o c-sand" d="M112 110C112 98 132 96 146 100C160 106 164 128 150 138C138 146 116 142 112 128Z" transform="translate(6 6)"/>
+<path class="det" d="M126 112L140 110M124 122L142 120M128 132L142 130" transform="translate(6 6)"/>

@@ -1,0 +1,14 @@
+<!-- ネルドリップのブレンド：受け皿にのった白いカップの濃いコーヒー -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+<path class="ln c-cream" d="M150 104C177 100 180 133 146 137"/><path class="lnin" d="M150 104C177 100 180 133 146 137"/>
+<path class="o c-white" d="M45 90C46 128 66 152 100 152C134 152 154 128 155 90Z"/>
+<path class="det" d="M47 104Q100 114 153 104"/>
+<path class="hatch" d="M141 118L135 140M147 112L142 132M135 124L131 142"/>
+<path class="hl" d="M56 118C58 128 62 136 68 142"/>
+<ellipse class="o c-white" cx="100" cy="90" rx="55" ry="14"/>
+<ellipse class="o c-coffee" cx="100" cy="91" rx="48" ry="10.5"/>
+<ellipse class="o c-dark" cx="100" cy="91.5" rx="41" ry="8"/>
+<path class="hl" d="M72 91Q82 86 96 86"/>
+<path class="steam" d="M86 70C78 60 94 52 86 40M106 68C98 58 114 50 106 36M124 72C118 64 130 58 124 50"/>

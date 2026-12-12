@@ -1,0 +1,24 @@
+<!-- カルダモンブレッド：三つ編みにして焼いた、香り高い甘いパン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+<rect class="o c-gold" x="40" y="86" width="120" height="52" rx="22"/>
+<ellipse class="o c-gold" cx="58" cy="112" rx="13" ry="19" transform="rotate(36 58 112)"/>
+<ellipse class="o c-gold" cx="75" cy="112" rx="13" ry="19" transform="rotate(-36 75 112)"/>
+<ellipse class="o c-gold" cx="92" cy="112" rx="13" ry="19" transform="rotate(36 92 112)"/>
+<ellipse class="o c-gold" cx="109" cy="112" rx="13" ry="19" transform="rotate(-36 109 112)"/>
+<ellipse class="o c-gold" cx="126" cy="112" rx="13" ry="19" transform="rotate(36 126 112)"/>
+<ellipse class="o c-gold" cx="143" cy="112" rx="13" ry="19" transform="rotate(-36 143 112)"/>
+<path class="det" d="M52 100L62 124M70 124L80 100M86 100L96 124M104 124L114 100M120 100L130 124M138 124L146 104"/>
+<ellipse class="o c-foam" cx="60" cy="100" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="80" cy="118" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="100" cy="104" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="118" cy="120" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="136" cy="102" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="148" cy="118" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="90" cy="92" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="126" cy="92" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="70" cy="130" rx="3.4" ry="1.9"/>
+<ellipse class="o c-foam" cx="110" cy="132" rx="3.4" ry="1.9"/>
+<path class="hatch" d="M60 132L66 138M76 134L82 140M130 134L136 138M144 130L148 134"/>
+<path class="hl" d="M52 94C70 86 100 84 128 88"/>

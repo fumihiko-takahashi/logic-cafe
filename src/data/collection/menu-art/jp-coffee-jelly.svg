@@ -1,0 +1,17 @@
+<!-- コーヒーゼリー：脚付きグラスのゼリーに生クリームをのせたもの -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="50" ry="9"/>
+<ellipse class="o c-white" cx="100" cy="152" rx="36" ry="8"/>
+<path class="o c-white" d="M94 130L92 150Q100 154 108 150L106 130Z"/>
+<path class="o c-white" d="M56 66Q58 128 100 134Q142 128 144 66Z"/>
+<path class="o c-dark" d="M60 84Q64 124 100 130Q136 124 140 84Z"/>
+<path class="o c-choco" d="M70 86L88 82L92 98L74 102Z"/>
+<path class="o c-choco" d="M98 92L116 88L120 104L102 108Z"/>
+<path class="o c-choco" d="M80 108L96 106L98 120L84 122Z"/>
+<path class="o c-choco" d="M116 108L130 104L132 116L120 120Z"/>
+<path class="hl" d="M62 94Q64 110 74 120"/>
+<ellipse class="o c-white" cx="100" cy="66" rx="44" ry="10"/>
+<path class="o c-foam" d="M62 66C58 46 82 36 100 40C120 36 142 46 138 66Q100 78 62 66Z"/>
+<path class="det" d="M80 56Q90 50 100 54M108 52Q118 52 124 60"/>
+<path class="o c-leaf" d="M102 42C104 30 118 30 122 36C118 44 108 46 102 42Z"/>
+<path class="det" d="M104 41L118 35"/>

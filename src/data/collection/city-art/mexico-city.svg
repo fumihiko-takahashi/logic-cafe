@@ -1,0 +1,29 @@
+<!-- メキシコシティ：レフォルマ通りの独立記念塔（天使の像）と、パラソルのカフェ -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-wall2" d="M0 116V86H30V116ZM160 116V80H200V116Z"/>
+<path class="det" d="M6 94h5M16 94h5M6 104h5M16 104h5M166 88h5M176 88h5M186 88h5M166 98h5M176 98h5M186 98h5"/>
+<circle class="o c-green" cx="38" cy="90" r="18"/>
+<circle class="o c-pink" cx="14" cy="98" r="12"/>
+<circle class="o c-green" cx="148" cy="94" r="16"/>
+<path class="hatch" d="M42 96L48 102M44 90L50 98M140 100L146 106"/>
+<path class="o c-stone" d="M70 116V108H130V116Z"/>
+<path class="o c-stone" d="M78 108V98H122V108Z"/>
+<rect class="o c-stone" x="94" y="48" width="12" height="50"/>
+<rect class="o c-stone" x="91" y="44" width="18" height="5"/>
+<path class="det" d="M97 56V94M103 56V94"/>
+<path class="hatch" d="M106 54L106 96M108 54L108 96"/>
+<path class="o c-gold" d="M100 42L76 26Q90 26 100 36Q110 26 124 26Z"/>
+<path class="o c-gold" d="M96 44V30Q100 25 104 30V44Z"/>
+<circle class="o c-gold" cx="100" cy="22" r="3.5"/>
+<path class="pen" d="M104 31L110 20"/>
+<circle class="o c-leaf" cx="111" cy="18" r="3"/>
+<path class="hl" d="M95 60V92"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 128h14M40 134h18M100 130h16"/>
+<path class="pen" d="M160 138V108"/>
+<path class="o c-red" d="M142 114Q160 98 178 114Z"/>
+<path class="det" d="M160 100V114M151 106L154 114M169 106L166 114"/>
+<ellipse class="o c-white" cx="160" cy="132" rx="14" ry="3.5"/>
+<path class="o c-cream" d="M156 126h7v3c0 2-1.500 3-3.500 3s-3.500-1-3.500-3z"/>
+<path class="steam" d="M158 123c-2-2 2-4 0-6"/>

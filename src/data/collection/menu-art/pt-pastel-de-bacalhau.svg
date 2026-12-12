@@ -1,0 +1,14 @@
+<!-- パステル・デ・バカリャウ：楕円に揚げたコロッケ、中身が見える割れ目、パセリ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="148" rx="82" ry="22"/>
+<ellipse class="det" cx="100" cy="146" rx="57" ry="14"/>
+
+<path class="o c-orange" d="M40 118C40 100 66 94 88 100C110 106 118 124 98 134C76 144 40 138 40 118Z"/>
+<path class="hatch" d="M52 132L66 138M62 134L76 140M72 135L84 139"/>
+<path class="hl" d="M48 112C52 106 60 102 70 101"/>
+<path class="o c-orange" d="M96 112C98 96 126 90 148 98C166 106 160 130 138 136C116 142 94 130 96 112Z"/>
+<path class="o c-cream" d="M110 112C114 104 130 102 142 106C152 112 150 124 138 126C124 130 108 122 110 112Z"/>
+<path class="det" d="M120 112L122 113M130 108L132 109M136 118L138 118M124 120L126 121"/>
+<path class="f c-green2" d="M118 110L120 110M132 114L134 113M126 106L128 106"/>
+<path class="o c-leaf" d="M40 150C42 142 52 140 58 144C54 150 46 152 40 150Z"/>
+<path class="det" d="M42 149L54 144"/>

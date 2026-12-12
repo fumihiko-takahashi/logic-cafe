@@ -1,0 +1,15 @@
+<!-- カフェ・クレーム：白いカップと受け皿、スプーンを添えて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+
+<path class="o c-metal" d="M42 150L66 143L68 146L44 153Z"/>
+<path class="ln c-cream" d="M150 104C177 100 180 133 146 137"/><path class="lnin" d="M150 104C177 100 180 133 146 137"/>
+<path class="o c-cream" d="M45 90C46 128 66 152 100 152C134 152 154 128 155 90Z"/>
+<path class="hatch" d="M141 108L135 136M147 100L142 126M135 116L131 140M151 96L148 114"/>
+<path class="hl" d="M56 104C58 120 64 132 72 139"/>
+<ellipse class="o c-cream" cx="100" cy="90" rx="55" ry="14"/>
+<ellipse class="o c-dark" cx="100" cy="91" rx="48" ry="10.5"/>
+<ellipse class="o c-milk" cx="100" cy="91.5" rx="40" ry="8"/>
+<path class="det" d="M70 92C84 96 116 96 130 92"/>
+<path class="steam" d="M86 70C78 60 94 52 86 40M106 68C98 58 114 50 106 36M124 72C118 64 130 58 124 50"/>

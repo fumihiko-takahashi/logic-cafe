@@ -1,0 +1,12 @@
+<!-- ドリップコーヒー：ダイナーの厚手のマグ、青い帯 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="153" rx="68" ry="11"/>
+<path class="ln c-white" d="M145 98C178 94 178 138 143 137"/><path class="lnin" d="M145 98C178 94 178 138 143 137"/>
+<path class="o c-white" d="M54 86L56 138Q57 151 72 151L128 151Q143 151 144 138L146 86Z"/>
+<path class="o c-blue" d="M55 106Q100 120 145 106L144.5 120Q100 134 55.5 120Z"/>
+<path class="hatch" d="M130 130L136 124M126 136L136 126M122 141L134 129M118 146L130 134"/>
+<path class="hl" d="M62 94C63 112 64 126 67 140"/>
+<ellipse class="o c-white" cx="100" cy="86" rx="46" ry="12"/>
+<ellipse class="o c-dark" cx="100" cy="87" rx="40" ry="9"/>
+<path class="hl" d="M76 86Q90 82 104 82"/>
+<path class="steam" d="M86 66C78 56 94 48 86 36M106 64C98 54 114 46 106 32M124 68C118 60 130 54 124 46"/>

@@ -1,0 +1,14 @@
+<!-- モーニング：皿にのったトーストとゆで卵 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="116" rx="84" ry="46"/>
+<ellipse class="det" cx="100" cy="116" rx="68" ry="35"/>
+<path class="o c-wood" d="M44 122V98C34 86 44 68 66 68C76 60 102 60 112 68C134 68 144 86 134 98V122Q89 134 44 122Z"/>
+<path class="o c-gold" d="M52 116V100C45 92 52 80 68 80C78 74 100 74 110 80C126 80 133 92 126 100V116Q89 125 52 116Z"/>
+<path class="det" d="M64 104Q89 112 114 104"/>
+<path class="o c-yellow" d="M72 92L94 87L100 97L78 102Z"/>
+<path class="hl" d="M48 104L47 114"/>
+<path class="hatch" d="M118 110L114 120M123 108L120 118M128 106L126 114"/>
+<path class="o c-cream" d="M140 120Q140 136 156 136Q172 136 172 120Q156 126 140 120Z"/>
+<ellipse class="o c-wall2" cx="156" cy="104" rx="16" ry="21"/>
+<path class="hl" d="M147 95Q149 90 155 88"/>
+<path class="hatch" d="M164 100L167 112M168 102L169 108"/>

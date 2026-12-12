@@ -1,0 +1,16 @@
+<!-- マカロン：色とりどりの小さな菓子、クリームを挟んで -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="80" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="50" ry="8"/>
+
+<g transform="translate(-13 25) scale(0.75)"><path class="o c-matcha" d="M58 112C58 88 78 78 100 78C122 78 142 88 142 112Q100 120 58 112Z"/>
+<path class="o c-foam" d="M58 112Q100 120 142 112L142 122Q100 130 58 122Z"/>
+<path class="o c-matcha" d="M58 122Q100 130 142 122C142 134 124 142 100 142C76 142 58 134 58 122Z"/></g>
+<g transform="translate(63 25) scale(0.75)"><path class="o c-coffee" d="M58 112C58 88 78 78 100 78C122 78 142 88 142 112Q100 120 58 112Z"/>
+<path class="o c-foam" d="M58 112Q100 120 142 112L142 122Q100 130 58 122Z"/>
+<path class="o c-coffee" d="M58 122Q100 130 142 122C142 134 124 142 100 142C76 142 58 134 58 122Z"/></g>
+<g transform="translate(5 15) scale(0.95)"><path class="o c-pink" d="M58 112C58 88 78 78 100 78C122 78 142 88 142 112Q100 120 58 112Z"/>
+<path class="o c-foam" d="M58 112Q100 120 142 112L142 122Q100 130 58 122Z"/>
+<path class="o c-pink" d="M58 122Q100 130 142 122C142 134 124 142 100 142C76 142 58 134 58 122Z"/>
+<path class="det" d="M64 128Q100 136 136 128"/>
+<path class="hl" d="M68 100C72 92 80 87 90 85"/></g>

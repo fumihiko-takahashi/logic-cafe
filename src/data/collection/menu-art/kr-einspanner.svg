@@ -1,0 +1,13 @@
+<!-- アインシュペナー：コーヒーに生クリームをのせたガラスのマグ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="70" ry="15"/>
+<ellipse class="det" cx="100" cy="150" rx="42" ry="7"/>
+<path class="ln c-white" d="M146 82C178 80 178 124 144 128"/><path class="lnin" d="M146 82C178 80 178 124 144 128"/>
+<path class="o c-white" d="M54 78C54 120 70 150 100 150C130 150 146 120 146 78Z"/>
+<path class="o c-dark" d="M58 98C60 126 76 146 100 146C124 146 140 126 142 98Q100 108 58 98Z"/>
+<path class="hatch" d="M132 108L128 132M127 112L124 134M122 116L119 138"/>
+<path class="hl" d="M60 108C62 124 68 134 76 140"/>
+<ellipse class="o c-white" cx="100" cy="78" rx="46" ry="11"/>
+<path class="o c-foam" d="M54 78C52 52 74 40 100 40C126 40 148 52 146 78Q100 92 54 78Z"/>
+<path class="det" d="M70 66Q86 58 100 64M108 58Q124 56 134 66"/>
+<path class="det" d="M84 52L85 51M96 48L97 47M112 50L113 49M122 58L123 57M76 60L77 59"/>

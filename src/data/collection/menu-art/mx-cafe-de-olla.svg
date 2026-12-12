@@ -1,0 +1,14 @@
+<!-- カフェ・デ・オジャ：素焼きの土のカップにシナモンスティック、湯気 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="153" rx="66" ry="11"/>
+<path class="ln c-roof" d="M146 104C174 100 176 136 142 138"/><path class="lnin" d="M146 104C174 100 176 136 142 138"/>
+<path class="o c-roof" d="M50 92C52 128 70 152 100 152C130 152 148 128 150 92Z"/>
+<path class="det" d="M56 114Q100 126 144 114M62 128Q100 140 138 128"/>
+<path class="det" d="M72 138l3-2M84 144l3-2M98 146l3-1M112 145l3-1M125 142l3-2"/>
+<path class="hatch" d="M138 106L132 136M144 100L139 124M131 116L127 140"/>
+<path class="hl" d="M58 106C60 120 65 132 73 140"/>
+<ellipse class="o c-brick" cx="100" cy="92" rx="50" ry="13"/>
+<ellipse class="o c-dark" cx="100" cy="93" rx="43" ry="10"/>
+<path class="hl" d="M72 94Q84 100 98 100"/>
+<path class="ln c-wood2" d="M82 90L140 54"/><path class="lnin" d="M82 90L140 54"/>
+<path class="steam" d="M80 72C72 62 88 54 80 44M100 70C92 60 108 52 100 40"/>

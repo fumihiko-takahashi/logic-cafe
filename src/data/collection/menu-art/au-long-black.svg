@@ -1,0 +1,14 @@
+<!-- ロングブラック：クレマが浮かぶ黒いコーヒーのカップとビスケット -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="150" rx="76" ry="16"/>
+<ellipse class="det" cx="100" cy="148" rx="42" ry="7"/>
+<path class="o c-wood" d="M136 148L160 142L162 150L138 156Z"/>
+<path class="ln c-cream" d="M148 100C174 96 176 130 144 134"/><path class="lnin" d="M148 100C174 96 176 130 144 134"/>
+<path class="o c-cream" d="M46 86C48 126 66 148 100 148C134 148 152 126 154 86Z"/>
+<path class="hatch" d="M140 104L135 132M145 98L141 122M135 110L131 136"/>
+<path class="hl" d="M56 102C58 116 63 128 70 136"/>
+<ellipse class="o c-cream" cx="100" cy="86" rx="54" ry="13"/>
+<ellipse class="o c-dark" cx="100" cy="87" rx="47" ry="10"/>
+<ellipse class="o c-coffee" cx="100" cy="87.5" rx="38" ry="7.5"/>
+<path class="hl" d="M70 87Q80 82 96 82"/>
+<path class="steam" d="M86 68C78 58 94 50 86 38M106 66C98 56 114 48 106 34M124 70C118 62 130 56 124 48"/>

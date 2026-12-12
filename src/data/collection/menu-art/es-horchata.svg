@@ -1,0 +1,14 @@
+<!-- オルチャータ：背の高いグラスに白い冷たい飲み物、ストロー、ファルトン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="153" rx="66" ry="13"/>
+
+<path class="o c-sand" d="M122 140L172 122L176 132L128 150Z"/>
+<path class="det" d="M138 140L142 148M150 135L154 144M162 130L166 138"/>
+<path class="o c-foam" d="M72 62L77 146Q100 154 123 146L128 62Z"/>
+<path class="o c-cream" d="M74 78L77 146Q100 154 123 146L126 78A26 6 0 0 1 74 78Z"/>
+<path class="ln c-red" d="M110 48L98 136"/><path class="lnin" d="M110 48L98 136"/>
+<ellipse class="o c-foam" cx="100" cy="78" rx="26" ry="6"/>
+<ellipse class="pen" cx="100" cy="62" rx="28" ry="6.5"/>
+<path class="det" d="M88 100L90 102M108 112L110 114M94 126L96 128M114 98L116 100"/>
+<path class="hatch" d="M112 90L110 130M117 88L115 126"/>
+<path class="hl" d="M79 70L83 136"/>

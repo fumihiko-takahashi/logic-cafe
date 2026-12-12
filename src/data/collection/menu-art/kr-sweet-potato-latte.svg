@@ -1,0 +1,15 @@
+<!-- コグマラテ：サツマイモ色のラテのカップと、手前のサツマイモ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="147" rx="76" ry="16"/>
+<path class="ln c-cream" d="M150 100C177 96 180 129 146 133"/><path class="lnin" d="M150 100C177 96 180 129 146 133"/>
+<path class="o c-cream" d="M45 86C46 124 66 148 100 148C134 148 154 124 155 86Z"/>
+<path class="hatch" d="M141 104L135 132M147 96L142 122M135 112L131 136"/>
+<path class="hl" d="M56 100C58 116 64 128 72 135"/>
+<ellipse class="o c-cream" cx="100" cy="86" rx="55" ry="14"/>
+<ellipse class="o c-orange" cx="100" cy="87" rx="48" ry="10.5"/>
+<ellipse class="o c-foam" cx="100" cy="87.5" rx="40" ry="8.5"/>
+<path class="o c-orange" d="M100 94C90 89 85 84 93 81.5C97 80.5 99.5 82.5 100 84C100.5 82.5 103 80.5 107 81.5C115 84 110 89 100 94Z"/>
+<path class="o c-berry" d="M30 160Q28 144 48 142Q72 140 86 150Q90 160 74 164Q48 168 30 160Z"/>
+<path class="det" d="M42 150Q56 146 70 150M40 158Q58 156 76 158"/>
+<path class="hl" d="M36 152Q40 148 46 147"/>
+<path class="steam" d="M86 66C78 56 94 48 86 36M106 64C98 54 114 46 106 32M124 68C118 60 130 54 124 46"/>

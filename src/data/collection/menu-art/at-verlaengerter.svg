@@ -1,0 +1,15 @@
+<!-- フェアレンガーター：お湯で長くした軽やかなコーヒー、角砂糖を添えて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+
+<rect class="o c-white" x="146" y="144" width="9" height="9" rx="1.5"/><rect class="o c-white" x="157" y="146" width="9" height="9" rx="1.5" transform="rotate(10 161 150)"/>
+<path class="ln c-cream" d="M152 100C178 96 182 130 148 134"/><path class="lnin" d="M152 100C178 96 182 130 148 134"/>
+<path class="o c-cream" d="M42 88C44 124 64 150 98 150C132 150 152 124 154 88Z"/>
+<path class="o c-gold" d="M42.5 96Q98 112 153.5 96L153 100Q98 116 43 100Z"/>
+<path class="hatch" d="M140 108L135 134M146 100L141 124M134 114L130 138"/>
+<path class="hl" d="M54 102C56 118 62 130 70 137"/>
+<ellipse class="o c-cream" cx="98" cy="88" rx="56" ry="14"/>
+<ellipse class="o c-coffee" cx="98" cy="89" rx="49" ry="10.5"/>
+<ellipse class="o c-milk" cx="98" cy="89.5" rx="42" ry="8.5"/>
+<path class="steam" d="M84 70C77 60 91 52 84 42M104 68C97 58 111 50 104 38M122 72C116 64 128 58 122 50"/>

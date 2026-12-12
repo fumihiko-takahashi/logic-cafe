@@ -1,0 +1,14 @@
+<!-- ミックスジュース：ストローを差したグラスと、ふちのオレンジ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="56" ry="10"/>
+<path class="o c-white" d="M62 58L70 150Q100 160 130 150L138 58Z"/>
+<path class="o c-yellow" d="M65 72L72 146Q100 155 128 146L135 72Q100 80 65 72Z"/>
+<path class="det" d="M70 100Q100 108 130 100"/>
+<path class="hatch" d="M120 90L123 128M125 90L128 124M115 92L118 120"/>
+<path class="hl" d="M70 82L76 134"/>
+<ellipse class="o c-white" cx="100" cy="58" rx="38" ry="8"/>
+<ellipse class="o c-foam" cx="100" cy="68" rx="35" ry="6"/>
+<path class="ln c-red" d="M110 22L104 110"/><path class="lnin" d="M110 22L104 110"/>
+<circle class="o c-orange" cx="134" cy="60" r="19"/>
+<circle class="o c-yellow" cx="134" cy="60" r="14"/>
+<path class="det" d="M134 60L134 48M134 60L145 56M134 60L143 69M134 60L125 69M134 60L123 56"/>
