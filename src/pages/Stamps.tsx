@@ -10,10 +10,10 @@ export function Stamps() {
 
   return (
     <div class="page">
-      <Back>店内に戻る</Back>
+      <Back>トップに戻る</Back>
       <h1 class="page-title">スタンプカード</h1>
       <p class="lead">
-        1 問解くごとにスタンプを 1 つ。金色は本日のブレンドで押したものです。10 個で 1 枚が埋まり、ホルダーに綴じられます。
+        1 問解くごとにスタンプを 1 つ。金色は本日のおすすめの問題で押したものです。10 個で 1 枚が埋まり、下に並んでいきます。
       </p>
 
       <section class="section">
@@ -22,9 +22,9 @@ export function Stamps() {
       </section>
 
       <section class="section">
-        <h2>カードホルダー</h2>
+        <h2>埋まったカード</h2>
         {card.filled.length === 0 ? (
-          <p class="lead">まだ綴じられたカードはありません。最初の 1 枚が埋まると、ここに並びます。</p>
+          <p class="lead">まだ埋まったカードはありません。最初の 1 枚が埋まると、ここに並びます。</p>
         ) : (
           <div class="list">
             {[...card.filled].reverse().map((c, i) => {

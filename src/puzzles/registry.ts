@@ -1,15 +1,11 @@
 import type { Genre, GenreId, Roast } from './types';
 import { dailyPick } from '../lib/daily';
-import { deductionGenre, deductionList } from './deduction';
-import { nanpureGenre, nanpureId } from './nanpure';
+import { deductionGenre } from './deduction';
+import { nanpureGenre } from './nanpure';
+import { maskedGenre } from './masked-calc';
+import { insightGenre } from './insight';
 
-export const GENRES: Genre[] = [nanpureGenre, deductionGenre];
-
-/** メニューに「近日」として並べる、まだ用意中のジャンル */
-export const UPCOMING = [
-  { name: '覆面算', description: '文字や空欄に数字を当てはめて、筆算を完成させます。' },
-  { name: 'ひらめき問題', description: '図形やマッチ棒、言葉。見方を変えると答えが見えてきます。' },
-];
+export const GENRES: Genre[] = [nanpureGenre, deductionGenre, maskedGenre, insightGenre];
 
 export function getGenre(id: string): Genre | undefined {
   return GENRES.find((g) => g.id === id);
@@ -19,16 +15,25 @@ export function genreOfPuzzle(puzzleId: string): Genre | undefined {
   return getGenre(puzzleId.split('-')[0]);
 }
 
-/** 同じジャンル・焙煎度で、まだ解いていない次の問題 */
-export function nextPuzzleId(genre: GenreId, roast: Roast, solved: Set<string>, rng: () => number = Math.random): string | null {
-  if (genre === 'nanpure') return nanpureId(roast, Math.floor(rng() * 1e9));
-  return deductionList(roast).find((m) => !solved.has(m.id))?.id ?? deductionList().find((m) => !solved.has(m.id))?.id ?? null;
+/**
+ * 次の問題。自動生成の問題を解いた後は新しい問題を、手作りの問題の後は
+ * 同じ難しさのまだ解いていない問題（なければ別の難しさ）を出す
+ */
+export function nextPuzzleId(genre: GenreId, roast: Roast, solved: Set<string>, fromId: string, rng: () => number = Math.random): string | null {
+  const g = getGenre(genre);
+  if (!g) return null;
+  const seed = Math.floor(rng() * 1e9);
+  if (g.generator && (g.generator.isGenerated(fromId) || !g.list)) return g.generator.newId(roast, seed);
+  const pick = g.list?.(roast).find((m) => !solved.has(m.id)) ?? g.list?.().find((m) => !solved.has(m.id));
+  if (pick) return pick.id;
+  return g.generator ? g.generator.newId(roast, seed) : null;
 }
 
-/** 本日のブレンドの問題 ID */
+/** 本日のおすすめの問題の問題 ID */
 export function dailyPuzzleId(date: string): string {
-  const { genre, roast, seed } = dailyPick(date);
-  if (genre === 'nanpure') return nanpureId(roast, seed);
-  const pool = deductionList(roast);
-  return pool[seed % pool.length].id;
+  const { roast, seed } = dailyPick(date);
+  const g = GENRES[seed % GENRES.length];
+  if (g.generator) return g.generator.newId(roast, seed);
+  const pool = g.list!(roast);
+  return pool[Math.floor(seed / GENRES.length) % pool.length].id;
 }

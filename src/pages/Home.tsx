@@ -1,6 +1,6 @@
 import { useData } from '../store/store';
 import { link } from '../app/router';
-import { GENRES, UPCOMING, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
+import { GENRES, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
 import { RoastBadge, StampCardView } from '../components/parts';
 import { cardState, stamps } from '../progress/rules';
 import { todayString } from '../lib/date';
@@ -17,7 +17,7 @@ export function Home() {
   return (
     <div class="page">
       <section class="section">
-        <h2>本日のブレンド</h2>
+        <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
           <div class="card daily">
             <span class="kicker">{genreOfPuzzle(dailyId)?.name}</span>
@@ -27,10 +27,10 @@ export function Home() {
               <span class="lead">目安 {dailyMeta.estMinutes} 分</span>
             </div>
             {dailyDone ? (
-              <p class="done">本日のブレンドはいただきました。また明日どうぞ。</p>
+              <p class="done">本日のおすすめの問題は解き終わりました。また明日どうぞ。</p>
             ) : (
               <div class="row">
-                <a class="btn" href={link('daily')}>いただく</a>
+                <a class="btn" href={link('daily')}>解いてみる</a>
               </div>
             )}
           </div>
@@ -38,20 +38,13 @@ export function Home() {
       </section>
 
       <section class="section">
-        <h2>メニュー</h2>
+        <h2>パズルを選ぶ</h2>
         <div class="menu-grid">
           {GENRES.map((g) => (
             <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>
               <h3>{g.name}</h3>
               <p>{g.description}</p>
             </a>
-          ))}
-          {UPCOMING.map((g) => (
-            <div key={g.name} class="card genre soon" aria-disabled="true">
-              <span class="tag">近日お出しします</span>
-              <h3>{g.name}</h3>
-              <p>{g.description}</p>
-            </div>
           ))}
         </div>
       </section>

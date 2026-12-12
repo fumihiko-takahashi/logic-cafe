@@ -39,7 +39,7 @@ export function BackIcon() {
   );
 }
 
-/** 焙煎度を表すコーヒー豆の数 */
+/** 難しさを表すコーヒー豆の数 */
 export function Bean({ filled }: { filled: boolean }) {
   return (
     <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -54,10 +54,19 @@ export function StampMark({ genre }: { genre: GenreId }) {
   const motif =
     genre === 'nanpure' ? (
       <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" fill="none" stroke="currentColor" stroke-width="1.6" />
-    ) : (
+    ) : genre === 'deduction' ? (
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <circle cx="22.5" cy="22.5" r="6" />
         <path d="M27 27l5 5" />
+      </g>
+    ) : genre === 'masked' ? (
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />
+      </g>
+    ) : (
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 27c-2-1.6-3-3.6-3-6a7 7 0 0 1 14 0c0 2.4-1 4.4-3 6v3h-8z" />
+        <path d="M21 33h6" />
       </g>
     );
   return (

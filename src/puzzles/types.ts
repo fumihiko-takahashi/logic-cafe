@@ -1,13 +1,13 @@
 import type { ComponentType } from 'preact';
 
 export type Roast = 'light' | 'medium' | 'dark';
-export type GenreId = 'nanpure' | 'deduction';
+export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight';
 
 export const ROASTS: Roast[] = ['light', 'medium', 'dark'];
 export const ROAST_LABEL: Record<Roast, string> = {
-  light: 'ライト',
-  medium: 'ミディアム',
-  dark: 'ダーク',
+  light: 'やさしい',
+  medium: 'ふつう',
+  dark: 'むずかしい',
 };
 
 export interface PuzzleMeta {
@@ -38,4 +38,14 @@ export interface Genre {
   description: string;
   meta(id: string): PuzzleMeta | undefined;
   Play: ComponentType<PlayProps>;
+  /** 手作り問題の一覧（あれば） */
+  list?: (roast?: Roast) => PuzzleMeta[];
+  listTitle?: string;
+  /** 自動生成の問題（あれば） */
+  generator?: {
+    title: string;
+    note: Record<Roast, string>;
+    newId: (roast: Roast, seed: number) => string;
+    isGenerated: (id: string) => boolean;
+  };
 }

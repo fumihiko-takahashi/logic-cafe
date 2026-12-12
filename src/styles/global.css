@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; }
 .beans { display: inline-flex; gap: 2px; }
 .beans svg { width: 12px; height: 12px; }
 
-/* 本日のブレンド */
+/* 本日のおすすめの問題 */
 .daily { display: grid; gap: 10px; }
 .daily .kicker { color: var(--sub); font-size: 0.85rem; }
 .daily h3 { font-size: 1.4rem; }
@@ -172,7 +172,7 @@ button { font: inherit; color: inherit; }
 /* 正解パネル */
 .solved { margin-top: 24px; display: grid; gap: 14px; animation: rise 0.4s ease-out both; }
 .solved h2 { font-size: 1.4rem; color: var(--ok); }
-.solved .explain { font-size: 0.95rem; line-height: 1.9; }
+.solved .explain { font-size: 0.95rem; line-height: 1.9; white-space: pre-line; }
 .solved .stamp-line { display: flex; align-items: center; gap: 12px; color: var(--sub); font-size: 0.95rem; }
 .solved .stamp-line .slot { width: 56px; flex: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -228,4 +228,37 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* 覆面算・虫食い算 */
+.calc { max-width: 420px; margin: 18px auto 0; display: grid; gap: 2px; }
+.calc-row { display: grid; gap: 4px; align-items: center; padding: 2px 0; }
+.calc-row.rule { border-top: 2px solid var(--ink); padding-top: 6px; margin-top: 4px; }
+.calc .op { text-align: center; font-size: 1.3rem; color: var(--sub); }
+.calc .digit, .calc .hole, .calc .kana {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: clamp(1.1rem, 5vw, 1.5rem); font-variant-numeric: tabular-nums;
+}
+.calc .hole {
+  border: 1.5px dashed var(--accent); border-radius: 4px; background: var(--surface); cursor: pointer; color: var(--accent);
+}
+.calc .hole.on, .calc .kana.on { background: var(--select); border-style: solid; }
+.calc .kana {
+  flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); cursor: pointer; line-height: 1.1;
+}
+.calc .kana .k { font-family: var(--font-head); font-size: clamp(1rem, 4.6vw, 1.35rem); }
+.calc .kana .d { font-size: 0.8rem; color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 16px auto 0; max-width: 460px; }
+.chip { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed='true'] { border-color: var(--accent); background: var(--select); }
+
+/* ひらめき問題 */
+.figure-box { display: flex; justify-content: center; margin: 18px 0 4px; }
+.figure { width: min(100%, 240px); height: auto; }
+.figure.wide { width: min(100%, 380px); }
+.answer-input { display: flex; align-items: center; gap: 12px; }
+.answer-input span { font-family: var(--font-head); }
+.answer-input input {
+  width: 9em; min-height: 48px; padding: 0 14px; font-size: 1.15rem; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink);
 }
