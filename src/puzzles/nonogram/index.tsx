@@ -407,7 +407,7 @@ export const nonogramGenre: Genre = {
   list,
   listTitle: '絵が出る問題',
   generator: {
-    title: '新しい問題を作る',
+    title: '模様の問題',
     note: NOTE,
     newId: ids.make,
     isGenerated: (id) => ids.parse(id) !== null,

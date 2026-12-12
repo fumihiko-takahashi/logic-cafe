@@ -111,7 +111,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
             </p>
           )}
           <div class="row">
-            {!daily && <button class="btn" onClick={next}>{genre.generator?.isGenerated(id) ? '新しい問題へ' : '次の問題へ'}</button>}
+            {!daily && <button class="btn" onClick={next}>次の問題へ</button>}
             <a class={`btn${daily ? '' : ' ghost'}`} href={link(daily ? '' : `menu/${genre.id}`)}>
               {daily ? 'トップに戻る' : '問題一覧に戻る'}
             </a>

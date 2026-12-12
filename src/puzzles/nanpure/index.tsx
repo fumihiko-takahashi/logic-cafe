@@ -282,7 +282,7 @@ export const nanpureGenre: Genre = {
   meta,
   Play,
   generator: {
-    title: '新しい問題を作る',
+    title: 'むずかしさを選ぶ',
     note: NANPURE_ROAST_NOTE,
     newId: ids.make,
     isGenerated: (id) => parseId(id) !== null,
