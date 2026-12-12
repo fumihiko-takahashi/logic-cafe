@@ -1,42 +1,48 @@
-// ホーム画面用のアイコン（PNG）を作る。実行：node scripts/build-icons.ts → public/icons/
+// ホーム画面用のアイコン（PNG）と favicon.svg を作る。実行：node scripts/build-icons.ts → public/
+// 絵柄は「旅の消印」。形は src/components/postmarkShapes.ts を画面の消印と共有する。
 // maskable は端末が丸や角丸に切り抜いても欠けないよう、余白を広く取る。
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { loadPlaywright } from './lib/playwright.ts';
+import { CUP, MARK, STAMP, STAMP_RED, cupTransform } from '../src/components/postmarkShapes.ts';
 
-const require = createRequire(import.meta.url);
-let pw: typeof import('playwright');
-try {
-  pw = require('playwright');
-} catch {
-  pw = require(execSync('npm root -g').toString().trim() + '/playwright');
-}
+const PAPER = '#F5EFE6';
+const cup = (scale: number, width: number, steamWidth: number) => `<g transform="${cupTransform(scale)}">
+<path d="${CUP.body}" fill="#FBF8F3" stroke="#3B2F2A" stroke-width="${width}" stroke-linejoin="round"/>
+<path d="${CUP.handle}" fill="none" stroke="#3B2F2A" stroke-width="${width}" stroke-linecap="round"/>
+<path d="${CUP.steam}" fill="none" stroke="#6B4F3A" stroke-width="${steamWidth}" stroke-linecap="round"/></g>`;
 
-// 絵柄は「旅の消印」：朱の二重丸に LOGIC CAFE の文字とカップ（favicon.svg は文字を省いた小さい版）
-const RED = '#B4604C';
-const cup = `<path d="M14 26h30v8c0 10-7 16-15 16s-15-6-15-16z" fill="#FBF8F3" stroke="#3B2F2A" stroke-width="3" stroke-linejoin="round"/>
-<path d="M44 30c8 0 8 12-1 12" fill="none" stroke="#3B2F2A" stroke-width="3" stroke-linecap="round"/>
-<path d="M24 20c-3-4 3-6 0-10M34 20c-3-4 3-6 0-10" fill="none" stroke="#6B4F3A" stroke-width="2.5" stroke-linecap="round"/>`;
-const mark = `<circle cx="32" cy="32" r="25" fill="none" stroke="${RED}" stroke-width="2.6"/>
-<circle cx="32" cy="32" r="17" fill="none" stroke="${RED}" stroke-width="1.4"/>
-<path id="arc" d="M11.8 32a20.2 20.2 0 0 1 40.4 0" fill="none"/>
-<text font-family="Georgia,'Times New Roman',serif" font-size="4.6" letter-spacing="1.4" fill="${RED}" font-weight="bold"><textPath href="#arc" startOffset="50%" text-anchor="middle">LOGIC CAFE</textPath></text>
-<circle cx="14.5" cy="38" r="1.2" fill="${RED}"/><circle cx="49.5" cy="38" r="1.2" fill="${RED}"/>
-<g transform="translate(32 35) scale(.46) translate(-31 -34)">${cup}</g>`;
-// any：角丸の台紙に消印。maskable：全面の台紙に、中央 70% に消印
-const any = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F5EFE6"/>${mark}</svg>`;
-const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F5EFE6"/><g transform="translate(32 32) scale(0.72) translate(-32 -32)">${mark}</g></svg>`;
-const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F5EFE6"/><g transform="translate(32 32) scale(0.94) translate(-32 -32)">${mark}</g></svg>`;
+// 文字入りの消印（ホーム画面のアイコン）
+const stamp = `<circle cx="32" cy="32" r="${STAMP.outer}" fill="none" stroke="${STAMP_RED}" stroke-width="2.6"/>
+<circle cx="32" cy="32" r="${STAMP.inner}" fill="none" stroke="${STAMP_RED}" stroke-width="1.4"/>
+<path id="arc" d="${STAMP.topArc}" fill="none"/>
+<text font-family="Georgia,'Times New Roman',serif" font-size="4.6" letter-spacing="1.4" fill="${STAMP_RED}" font-weight="bold"><textPath href="#arc" startOffset="50%" text-anchor="middle">LOGIC CAFE</textPath></text>
+${STAMP.dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="${STAMP_RED}"/>`).join('')}
+${cup(STAMP.cupScale, 3, 2.5)}`;
+// 文字なしの小さな印（favicon）
+const mark = `<g fill="none" stroke="${STAMP_RED}"><circle cx="32" cy="32" r="${MARK.outer - 2}" stroke-width="4"/><circle cx="32" cy="32" r="${MARK.inner - 2}" stroke-width="2.2"/></g>
+${cup(0.58, 4, 3.2)}`;
 
-const out = new URL('../public/icons/', import.meta.url).pathname;
-const b = await pw.chromium.launch();
+const svg = (body: string, rounded: boolean) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64"${rounded ? ' rx="14"' : ''} fill="${PAPER}"/>${body}</svg>`;
+const scaled = (s: number) => `<g transform="translate(32 32) scale(${s}) translate(-32 -32)">${stamp}</g>`;
+
+const any = svg(stamp, true);
+const maskable = svg(scaled(0.72), false); // 中央 70% に消印
+const full = svg(scaled(0.94), false); // iOS は自分で角を丸めるので全面に
+
+const pub = new URL('../public/', import.meta.url).pathname;
+writeFileSync(pub + 'favicon.svg', svg(mark, true) + '\n');
+console.log('favicon.svg');
+
+const b = await loadPlaywright().chromium.launch();
 const p = await b.newPage();
-for (const [name, svg, size] of [
+for (const [name, body, size] of [
   ['icon-192.png', any, 192], ['icon-512.png', any, 512],
   ['maskable-512.png', maskable, 512], ['apple-touch-icon.png', full, 180],
 ] as const) {
   await p.setViewportSize({ width: size, height: size });
-  await p.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
-  await p.screenshot({ path: out + name, omitBackground: true });
+  await p.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${body}`);
+  await p.screenshot({ path: pub + 'icons/' + name, omitBackground: true });
   console.log(name);
 }
 await b.close();
