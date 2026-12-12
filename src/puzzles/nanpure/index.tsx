@@ -273,4 +273,10 @@ export const nanpureGenre: Genre = {
   description: '縦・横・ブロックに同じ数字が並ばないように。数字を一つずつ確かめながら埋めていきます。',
   meta,
   Play,
+  generator: {
+    title: '新しい一枚を淹れる',
+    note: NANPURE_ROAST_NOTE,
+    newId: nanpureId,
+    isGenerated: (id) => parseId(id) !== null,
+  },
 };

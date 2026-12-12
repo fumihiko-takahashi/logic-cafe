@@ -32,7 +32,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
   const filledNow = done?.stamped && card.current.length === 0 && card.completed > 0;
 
   const next = () => {
-    const nid = nextPuzzleId(genre.id, meta.roast, new Set(getData().solves.map((s) => s.puzzleId)));
+    const nid = nextPuzzleId(genre.id, meta.roast, new Set(getData().solves.map((s) => s.puzzleId)), id);
     navigate(nid ? `play/${nid}` : `menu/${genre.id}`);
   };
 
@@ -75,7 +75,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
           )}
           {done.explanation && <p class="explain">{done.explanation}</p>}
           <div class="row">
-            {!daily && <button class="btn" onClick={next}>{genre.id === 'nanpure' ? 'もう一枚淹れる' : '次の問題へ'}</button>}
+            {!daily && <button class="btn" onClick={next}>{genre.generator?.isGenerated(id) ? 'もう一枚淹れる' : '次の問題へ'}</button>}
             <a class={`btn${daily ? '' : ' ghost'}`} href={link(daily ? '' : `menu/${genre.id}`)}>
               {daily ? '店内に戻る' : 'メニューに戻る'}
             </a>

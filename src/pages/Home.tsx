@@ -1,6 +1,6 @@
 import { useData } from '../store/store';
 import { link } from '../app/router';
-import { GENRES, UPCOMING, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
+import { GENRES, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
 import { RoastBadge, StampCardView } from '../components/parts';
 import { cardState, stamps } from '../progress/rules';
 import { todayString } from '../lib/date';
@@ -45,13 +45,6 @@ export function Home() {
               <h3>{g.name}</h3>
               <p>{g.description}</p>
             </a>
-          ))}
-          {UPCOMING.map((g) => (
-            <div key={g.name} class="card genre soon" aria-disabled="true">
-              <span class="tag">近日お出しします</span>
-              <h3>{g.name}</h3>
-              <p>{g.description}</p>
-            </div>
           ))}
         </div>
       </section>

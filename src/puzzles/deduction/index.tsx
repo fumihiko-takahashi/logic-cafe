@@ -137,4 +137,5 @@ export const deductionGenre: Genre = {
   description: '正直者と嘘つき、そして犯人。証言を手がかりに、真実をひとつに絞り込みます。',
   meta,
   Play,
+  list: deductionList,
 };
