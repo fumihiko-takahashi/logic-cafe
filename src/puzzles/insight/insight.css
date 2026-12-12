@@ -1,0 +1,3 @@
+/* ひらめき問題の解説図 */
+.xfig { display: block; max-width: 100%; height: auto; flex: 0 1 auto; }
+.xfig text { font-family: inherit; }

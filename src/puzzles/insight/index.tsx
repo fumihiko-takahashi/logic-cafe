@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import data from '../../data/puzzles/insight.json';
 import { FigureView, type Figure } from './Figures';
+import { explainFigure } from './Explain';
+import './insight.css';
 import { HintActions, HintList } from '../../components/Hints';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 
@@ -54,7 +56,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     onSave(next);
   };
   const check = () => {
-    if (norm(st.input) === norm(p.answer)) onSolved({ hintsUsed: st.hints, explanation: p.explanation });
+    if (norm(st.input) === norm(p.answer)) onSolved({ hintsUsed: st.hints, explanation: p.explanation, explanationFigure: explainFigure(p.id) });
     else setWrong(true);
   };
 
