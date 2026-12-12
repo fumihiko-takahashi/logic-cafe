@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { ROAST_LABEL, type Roast } from '../puzzles/types';
-import { BackIcon, Bean, StampMark } from './icons';
+import { BackIcon, Bean, CupLogo, StampMark } from './icons';
 import { link } from '../app/router';
 import { STAMPS_PER_CARD, seasonOf, type Stamp } from '../progress/rules';
 
@@ -40,16 +40,23 @@ export function StampSlot({ stamp, fresh = false, half = false }: { stamp?: Stam
 export function StampCardView({ stamps, number, freshId }: { stamps: Stamp[]; number: number; freshId?: string }) {
   const season = seasonOf(stamps[0]?.date);
   return (
-    <div class={`card stampcard season-${season}`}>
+    <div class={`stampcard season-${season}`}>
       <header>
-        <h3>スタンプカード No.{number}</h3>
-        <span>{stamps.length} / {STAMPS_PER_CARD}</span>
+        <span class="brand">
+          <CupLogo />
+          Logic Cafe
+        </span>
+        <span class="no">STAMP CARD No.{number}</span>
       </header>
       <div class="slots">
         {Array.from({ length: STAMPS_PER_CARD }, (_, i) => (
           <StampSlot key={i} stamp={stamps[i]} half={i === 4} fresh={stamps[i]?.puzzleId === freshId} />
         ))}
       </div>
+      <footer>
+        <span>1 問解くごとにスタンプ 1 個</span>
+        <span class="count">{stamps.length} / {STAMPS_PER_CARD}</span>
+      </footer>
     </div>
   );
 }

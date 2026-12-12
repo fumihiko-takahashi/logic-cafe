@@ -42,7 +42,10 @@ export function Home() {
         <div class="menu-grid">
           {GENRES.map((g) => (
             <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>
-              <h3>{g.name}</h3>
+              <h3>
+                {g.name}
+                <span class="chev" aria-hidden="true">›</span>
+              </h3>
               <p>{g.description}</p>
             </a>
           ))}
@@ -50,10 +53,14 @@ export function Home() {
       </section>
 
       <section class="section">
-        <a href={link('stamps')} style={{ textDecoration: 'none' }} aria-label="スタンプカードを見る">
+        <div class="section-head">
+          <h2>スタンプカード</h2>
+          <a class="more" href={link('stamps')}>すべて見る ›</a>
+        </div>
+        <a class="stampcard-link" href={link('stamps')} aria-label="スタンプカードを見る">
           <StampCardView stamps={card.current} number={card.completed + 1} />
         </a>
-        <p class="lead" style={{ marginTop: '8px' }}>
+        <p class="lead" style={{ marginTop: '10px' }}>
           これまでに押したスタンプ {all.length} 個
           {card.completed > 0 && `・埋まったカード ${card.completed} 枚`}
         </p>
