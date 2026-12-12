@@ -262,7 +262,7 @@ button { font: inherit; color: inherit; }
 .pad .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .pad .tools button {
   min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius); background: transparent;
-  font-size: 0.85rem; cursor: pointer; color: var(--sub);
+  font-size: 0.85rem; cursor: pointer; color: var(--sub); padding: 0 2px; white-space: nowrap; letter-spacing: -0.02em;
 }
 .pad .tools button[aria-pressed='true'] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 

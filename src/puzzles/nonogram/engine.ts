@@ -205,6 +205,8 @@ export function lineOk(clue: number[], line: ArrayLike<number>): boolean {
 const DENSITY: Record<Roast, number> = { light: 0.5, medium: 0.44, dark: 0.42 };
 /** 1 本の線の数字の個数の上限（盤面を狭い画面に収めるため） */
 const MAX_RUNS: Record<Roast, number> = { light: 3, medium: 5, dark: 4 };
+/** 行（左の欄の幅になる）の数字の個数の上限。12×12 でも 320px の画面で 1 マス 20px 以上にするため */
+const MAX_ROW_RUNS: Record<Roast, number> = { light: 3, medium: 4, dark: 3 };
 
 function pattern(n: number, roast: Roast, rng: () => number): number[] {
   const cells = new Array<number>(n * n);
@@ -240,10 +242,9 @@ function pattern(n: number, roast: Roast, rng: () => number): number[] {
 }
 
 /** 線ごとの数字が読みやすい範囲か：空の線がなく、数字の個数も多すぎない */
-function tidy(n: number, clues: Clues, roast: Roast): boolean {
-  for (const set of [clues.rows, clues.cols]) {
-    for (const c of set) if (c.length === 0 || c.length > MAX_RUNS[roast]) return false;
-  }
+function tidy(clues: Clues, roast: Roast): boolean {
+  for (const c of clues.rows) if (c.length === 0 || c.length > MAX_ROW_RUNS[roast]) return false;
+  for (const c of clues.cols) if (c.length === 0 || c.length > MAX_RUNS[roast]) return false;
   return true;
 }
 
@@ -253,7 +254,7 @@ export function generate(roast: Roast, seed: number): Nonogram {
   for (let attempt = 0; attempt < 400; attempt++) {
     const solution = pattern(n, roast, rng);
     const clues = cluesOf(n, solution);
-    if (!tidy(n, clues, roast)) continue;
+    if (!tidy(clues, roast)) continue;
     const cand = { n, clues, solution };
     if (solve(n, clues).solved) return cand;
   }
