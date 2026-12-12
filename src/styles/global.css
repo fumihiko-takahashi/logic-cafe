@@ -375,6 +375,4 @@ ul.plain li, ol.flow li { line-height: 1.8; }
 .home .daily { border-left: 5px solid var(--stamp); }
 
 /* 余白のユーティリティ */
-.mt-s { margin-top: 8px; }
 .mt-m { margin-top: 14px; }
-.mt-l { margin-top: 22px; }

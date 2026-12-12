@@ -8,9 +8,14 @@
 
 ```bash
 npm install
-npm run dev
-npm test
-npm run build
+npm run dev              # 開発サーバー
+npm test                 # Vitest（tests/）
+npm run build            # 型チェック ＋ 本番ビルド
+npm run preview          # ビルドした結果の確認
+npm run build:artifact   # 確認用アーティファクト向けビルド（フォントは Google Fonts）
+npm run map              # 世界地図データ（world-map.json）を作り直す
+npm run icons            # アプリのアイコン（public/icons/）と public/favicon.svg を作る
+npm run art-sheet        # 図鑑イラストを並べて撮影する（下の「図鑑のカードを足す」参照）
 ```
 
 ## 図鑑のカードを足す

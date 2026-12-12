@@ -63,13 +63,11 @@
 
 ```
 ┌─────────────────────────────┐
-│  Logic Cafe          ☾  ⚙   │  ← ヘッダー（夜モード・設定）
+│  Logic Cafe       本  ⓘ  設定 │  ← ヘッダー（コーヒー図鑑・遊び方・設定）
 ├─────────────────────────────┤
-│  本日のおすすめの問題              │
+│  今いる街              地図を開く ›│
 │  ┌───────────────────────┐  │
-│  │ 推理パズル            │  │
-│  │ 「三人の証言」  ●●○  │  │  ← 難しさ（豆アイコン）
-│  │        [ いただく ]   │  │
+│  │ [写真] 東京  (消印)    │  │  ← 旅のノート風。テープで留めた写真
 │  └───────────────────────┘  │
 │                             │
 │  パズルを選ぶ                │
@@ -80,8 +78,15 @@
 │  │覆面算  │ │ひらめき│      │
 │  └────────┘ └────────┘      │
 │                             │
-│  スタンプカード ☕☕☕☕☕☕○○○○ │
-│  コーヒー図鑑 58 枚 · 6 地域  │
+│  本日のおすすめの問題          │
+│  ┌───────────────────────┐  │
+│  │ 推理パズル            │  │
+│  │ 「三人の証言」  ●○○  │  │  ← 難しさ（豆アイコン）
+│  │        [ 解いてみる ] │  │
+│  └───────────────────────┘  │
+│                             │
+│  スタンプカード      すべて見る ›│
+│  ☕☕☕☕☕☕○○○○             │
 └─────────────────────────────┘
 ```
 
@@ -91,21 +96,28 @@ GitHub Pages は SPA の深いリンクで 404 になるため、**ハッシュ�
 
 | ルート | 画面 | 主な要素 |
 | --- | --- | --- |
-| `#/` | トップ | 本日のおすすめの問題、パズルを選ぶ、スタンプカード、図鑑の枚数 |
-| `#/menu/:genre` | 問題一覧 | 難しさ別の並び、問題リスト（解いた問題に ☕ 印） |
-| `#/play/:genre/:id` | プレイ画面 | 問題、入力 UI、ヒント、メモ、答え合わせ |
+| `#/` | トップ | 今いる街、パズルを選ぶ、本日のおすすめの問題、スタンプカード（この順） |
+| `#/menu/:genre` | 問題一覧 | 難しさ別の並び、問題リスト（解いた問題に ☕ 印）、自動生成ジャンルは「新しい問題を作る」 |
+| `#/play/:id` | プレイ画面 | 問題、入力 UI、ヒント、メモ、答え合わせ（ジャンルは問題 ID から決まる） |
 | `#/daily` | 本日のおすすめの問題 | 日付から決まる 1 問 |
 | `#/stamps` | スタンプカード | 今のカード、満了したカードの綴じ込み |
-| `#/collection` | コーヒー図鑑 | シリーズ別のカード一覧、未入手はシルエットと条件 |
-| `#/settings` | 設定 | テーマ、文字サイズ、効果音、データ書き出し |
+| `#/zukan` | コーヒー図鑑（トップ） | 世界地図、訪れた街の数と集めたカードの枚数 |
+| `#/zukan/trip` | 旅の行き先 | 次の街の候補、地図から自由に選ぶ |
+| `#/zukan/cities` | 世界の街 | 街のカード一覧 |
+| `#/zukan/menus` | 世界のカフェメニュー | 地域別のメニュー一覧 |
+| `#/zukan/beans` | 世界の豆 | ジャンル × 難しさの豆の一覧 |
+| `#/zukan/card/:id` | カード | カード 1 枚の表面・裏面 |
+| `#/settings` | 設定 | テーマ、文字サイズ、効果音、ナンプレのミス表示、データ書き出し・読み込み |
 | `#/about` | 遊び方 | 遊び方、クレジット |
+
+ヘッダーのアイコンは、左から「コーヒー図鑑」（本）、「遊び方」（ⓘ）、「設定」。ルートにない URL は「見つかりません」の画面（`NotFound`）になる。
 
 ### プレイ画面の方針
 
 - **タイマーは置かない**。かかった時間も記録しない。評価するのは速さではなく、解いた量・幅・深さ
-- ヒントは 3 段階：「方向性 → 着眼点 → ほぼ答え」。使っても減点はしない
+- ヒントは最大 3 回（`MAX_HINTS = 3`）：「方向性 → 着眼点 → ほぼ答え」。使っても減点はしない。ヒントの見せ方は全ジャンル共通（`src/components/Hints.tsx`）
 - 間違えても「もう一度考えてみましょう」と穏やかに返すだけ
-- 正解時は、湯気が立つ小さなアニメーションと一言の解説。続けてスタンプが押される（→ 7 章）
+- 正解時は、一言の解説が下から静かに現れ、続けてスタンプが押される（→ 7 章）。湯気のアニメーションは入れていない
 - 途中経過は自動保存し、いつでも中断・再開できる
 - ナンプレには候補メモ・元に戻す / やり直し・ミス表示 ON/OFF
 
@@ -132,8 +144,8 @@ GitHub Pages は SPA の深いリンクで 404 になるため、**ハッシュ�
 
 - 見出し：**Zen Old Mincho**（明朝で喫茶店らしい品のある雰囲気）
 - 本文・UI：**Zen Kaku Gothic New**（読みやすさ優先）
-- 盤面の数字：等幅の欧文書体（例：IBM Plex Mono）
-- フォントは自前でホストし、使う文字だけに絞って軽くする
+- 盤面の数字：専用の書体は使わず、本文と同じ Zen Kaku Gothic New
+- フォントは `@fontsource`（`@fontsource/zen-old-mincho` の 700、`@fontsource/zen-kaku-gothic-new` の 400・500）を npm から入れ、公開サイトで自前配信する（`src/fonts.ts`）。外部のフォントサービスには頼らない。確認用アーティファクトのビルド（`npm run build:artifact`）だけ Google Fonts を使う
 - 本文 16px 以上、行間 1.8。設定で「大きめ」に切り替え可能
 
 ### 質感・動き
@@ -145,7 +157,7 @@ GitHub Pages は SPA の深いリンクで 404 になるため、**ハッシュ�
   - トップの並びは「今いる街 → パズルを選ぶ → 本日のおすすめの問題 → スタンプカード」
   - トップのパズルのカードは ±0.35° だけ傾ける
   - 朱色（`--stamp`）は消印と飾りだけに使い、文字には使わない
-- アプリのアイコンは「旅の消印」：朱の二重丸に LOGIC CAFE とカップ。ヘッダーと favicon は文字なしの小さい版（`scripts/build-icons.ts` で PNG を作る）
+- アプリのアイコンは「旅の消印」：朱の二重丸に LOGIC CAFE とカップ。ヘッダーと favicon は文字なしの小さい版（`npm run icons` で `public/icons/` の PNG と `public/favicon.svg` を作る）
 - 画面の中のアイコンは線画の単色（カップ、豆、ペン）
 - アニメーションは 200〜400ms の ease-out のみ。`prefers-reduced-motion` で無効化
 - 効果音（カップを置く音・ページをめくる音）はデフォルト OFF。音の素材は持たず、Web Audio でその場で合成する（`src/lib/sound.ts`）
@@ -158,16 +170,16 @@ GitHub Pages は SPA の深いリンクで 404 になるため、**ハッシュ�
 
 | 要素 | 決まりごと |
 | --- | --- |
-| 輪郭 | 揺らさない、くっきりしたペン線。色 `#3B2F2A`、太さ 1.5（細部の線は 1、陰影の斜線は 0.7） |
+| 輪郭 | 揺らさない、くっきりしたペン線。色 `#3B2F2A`、太さ 1.4（描き込みの細い線は 0.9、陰影の斜線は 0.6。詳しくは `docs/ART.md`） |
 | 陰影 | 光は左上から。右下側に細い斜線を数本入れる |
 | 塗り | 線の内側をやさしい色で均一に塗る。グラデーションや光沢は使わない |
 | ハイライト | 左上に白い短い線を 1 本だけ |
-| 背景 | 紙色の台（昼 `#F8F2E8`／夜 `#E4D9C7`）に、淡い色の丸を 1 つ敷く |
+| 背景 | 紙色の台（昼夜とも `var(--plate)` = `#F8F2E8`）に、淡い色の丸を 1 つ敷く |
 | 構図 | 200 × 200 の正方形に、対象を 1 つだけ中央に大きく描く |
 | 基本の色 | 赤 `#D98A74`・葉 `#A9B486`・木 `#D3AD86`・濃い木 `#A97F5E`・金属 `#C3BEB5`・クリーム `#F4ECDF`・泡 `#FFFBF4`・コーヒー `#B08A69` |
 
 - 1 枚を「色の層」と「ペンの層」の 2 枚重ねで描く。ペンの層は乗算で重ね、白い部分から下の色が見えるようにする
-- 夜モードでも絵の台は紙色のままにする（印刷されたカードのように見せる）
+- 夜モードでも絵の台は同じ紙色のままにする（夜用の台の色はない。印刷されたカードのように見せる）
 - 対象ごとに使う色が増えるときは、上の色と同じくらいの明るさ・彩度に揃える
 
 ---
@@ -183,7 +195,7 @@ GitHub Pages は SPA の深いリンクで 404 になるため、**ハッシュ�
 | ルーティング | 自作の小さなハッシュルーター | 依存を増やさない |
 | 保存 | `localStorage`（バージョン付き JSON） | サーバー不要 |
 | オフライン | PWA（`vite-plugin-pwa`） | ホーム画面に追加、電車内でも遊べる。アプリ本体と図鑑のイラストは最初に開いたときに保存し、文字のフォント（数百の小さなファイル）は使った分だけ保存する。新しい版は次に開いたときに自動で入れ替わる |
-| テスト | Vitest（ロジック）、Playwright（主要導線） | |
+| テスト | Vitest（ロジックの単体テスト、`tests/`） | ブラウザでの確認は手作業と使い捨てのスクリプトで行い、自動の E2E テストは持たない |
 | 公開 | GitHub Actions → GitHub Pages | `main` へ push で自動デプロイ |
 
 外部 API・解析タグ・広告は入れない（静かさとプライバシーのため）。
@@ -193,41 +205,47 @@ GitHub Pages は SPA の深いリンクで 404 になるため、**ハッシュ�
 ```
 logic-cafe/
 ├─ index.html
-├─ vite.config.ts            # base: '/logic-cafe/'
+├─ vite.config.ts            # base: '/logic-cafe/'、PWA の設定
 ├─ public/
-│  ├─ fonts/                 # 文字を絞ったフォント
-│  └─ icons/                 # PWA アイコン
+│  ├─ favicon.svg            # npm run icons で作る
+│  └─ icons/                 # ホーム画面用の PNG（同上）
+├─ scripts/
+│  ├─ build-map.ts           # 世界地図データ → src/data/collection/world-map.json
+│  ├─ build-icons.ts         # アイコン PNG と favicon.svg
+│  ├─ art-sheet.ts           # 図鑑イラストの一覧撮影
+│  └─ lib/playwright.ts      # 撮影用。Playwright は依存に入れず、端末にあるものを使う
 ├─ src/
-│  ├─ main.tsx
-│  ├─ app/
-│  │  ├─ router.ts           # ハッシュルーター
-│  │  └─ App.tsx
-│  ├─ pages/                 # Home, Menu, Play, Daily, Stamps, Collection, Settings, About
-│  ├─ components/            # Card, Button, RoastBadge, HintPanel, Modal ...
+│  ├─ main.tsx               # 入口。フォントは fonts.ts を読み込む
+│  ├─ fonts.ts               # @fontsource のフォント読み込み
+│  ├─ app/                   # App.tsx（ヘッダーと画面の切り替え）、router.ts（ハッシュルーター）
+│  ├─ pages/
+│  │  ├─ Home, Menu, Play, Stamps, Settings, About, NotFound
+│  │  └─ zukan/              # Zukan（入口）、Top、Trip、Cities、Menus、Beans、CardPage、WorldMap、hooks
+│  ├─ components/            # parts（共通部品）、icons、Hints（ヒント UI）、DigitPad、
+│  │                         # Art（図鑑イラスト）、Postmark / postmarkShapes（消印）、JourneyCard
 │  ├─ puzzles/
-│  │  ├─ types.ts            # 共通インターフェース
-│  │  ├─ registry.ts         # ジャンル登録
-│  │  ├─ nanpure/            # generator.ts / solver.ts / Board.tsx
-│  │  ├─ deduction/          # 推理パズル
-│  │  ├─ masked-calc/        # 覆面算
-│  │  └─ insight/            # ひらめき問題
+│  │  ├─ types.ts            # 共通インターフェース（Genre・PuzzleMeta・MAX_HINTS）
+│  │  ├─ registry.ts         # ジャンル登録・本日のおすすめの問題の決定
+│  │  ├─ seeded.ts           # シード付き問題 ID の作成・解析
+│  │  ├─ nanpure/            # engine.ts（生成・解く）、index.tsx（画面）
+│  │  ├─ deduction/          # engine.ts、index.tsx
+│  │  ├─ masked-calc/        # alphametic.ts / mushikui.ts（ロジック）、AlphaPlay.tsx / MushiPlay.tsx、index.tsx
+│  │  └─ insight/            # matchsticks.ts、Figures.tsx（図形）、index.tsx
 │  ├─ progress/
-│  │  └─ rules.ts            # 解答ログ → スタンプ・図鑑の計算（純粋関数）
+│  │  ├─ rules.ts            # 解答ログ → スタンプ・スタンプカード（純粋関数）
+│  │  ├─ collection.ts       # スタンプ・旅程 → 図鑑のカード（純粋関数）
+│  │  └─ useProgress.ts      # 画面から使う共通フック
+│  ├─ collection/            # 図鑑データの読み込みと絵の組み立て（data.ts、art.ts、placeArt.ts、svg.ts）
 │  ├─ data/
-│  │  ├─ puzzles/            # 手作り問題の JSON（ジャンル別）
-│  │  └─ collection/         # cities.json / menu/<地域>.json / beans.json
+│  │  ├─ puzzles/            # 手作り問題の JSON（deduction / alphametic / insight）
+│  │  └─ collection/         # regions.json / cities.json / menus.json / beans.json / world-map.json、
+│  │                         # city-art/ menu-art/ scene-art/（SVG）、beans-art.ts
 │  ├─ store/
-│  │  ├─ progress.ts         # 解答ログ・途中経過
-│  │  ├─ settings.ts
-│  │  └─ storage.ts          # localStorage ラッパー（移行処理つき）
-│  ├─ lib/
-│  │  ├─ random.ts           # シード付き乱数
-│  │  └─ daily.ts            # 日付 → 今日の問題
-│  ├─ assets/cards/          # 図鑑カードの線画 SVG
-│  └─ styles/
-│     ├─ tokens.css          # 色・余白・フォントの変数
-│     └─ global.css
-├─ tests/
+│  │  ├─ storage.ts          # localStorage の読み書き・形の確認・移行
+│  │  └─ store.ts            # 小さな自前ストアと、解答の記録などの更新関数
+│  ├─ lib/                   # random（シード付き乱数）、daily（日付 → 今日の問題）、date、geo、sound
+│  └─ styles/                # tokens.css（色・書体・余白）、global.css、art.css（図鑑イラスト）、zukan.css
+├─ tests/                    # Vitest
 └─ .github/workflows/deploy.yml
 ```
 
@@ -235,81 +253,84 @@ logic-cafe/
 
 ## 6. パズルエンジン設計
 
-ジャンルを足しやすくするため、全ジャンルが同じインターフェースを実装する。
+ジャンルを足しやすくするため、全ジャンルが同じインターフェース（`Genre`）を実装し、`registry.ts` に登録する。判定や答えの持ち方はジャンルごとに違ってよく、画面（`Play`）が共通で必要とするものだけをここで決める。
 
 ```ts
-// src/puzzles/types.ts
-export type Roast = 'light' | 'medium' | 'dark';
+// src/puzzles/types.ts（要点）
+export type Roast = 'light' | 'medium' | 'dark';   // 画面では やさしい / ふつう / むずかしい
+export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight';
+export const MAX_HINTS = 3;                          // ヒントは最大 3 回
 
 export interface PuzzleMeta {
-  id: string;            // 例: "deduction-012" / "nanpure-9x9-medium-20261212"
+  id: string;            // 手作り: "deduction-001" / 自動生成: "nanpure-medium-<seed>"
   genre: GenreId;
   title: string;
   roast: Roast;
   estMinutes: number;    // 目安時間（表示は控えめに）
 }
 
-export interface PuzzleDefinition<P, S, A> {
-  meta: PuzzleMeta;
-  data: P;               // 問題本体（盤面・証言・式など）
+export interface PlayProps {
+  id: string;
+  saved: unknown;                                   // 保存済みの途中経過
+  solved: boolean;
+  onSave: (state: unknown) => void;                 // 途中経過の自動保存
+  onSolved: (result: { hintsUsed: number; explanation?: string }) => void;
 }
 
-export interface Genre<P, S, A> {
+export interface Genre {
   id: GenreId;
-  name: string;                         // 表示名「推理パズル」
+  name: string;                                     // 表示名「推理パズル」
   description: string;
-  list(roast?: Roast): PuzzleMeta[];    // 手作り問題の一覧
-  load(id: string): PuzzleDefinition<P, S, A>;
-  generate?(seed: number, roast: Roast): PuzzleDefinition<P, S, A>; // 自動生成ジャンルのみ
-  initialState(def: PuzzleDefinition<P, S, A>): S;
-  check(def: PuzzleDefinition<P, S, A>, answer: A): CheckResult;
-  hints(def: PuzzleDefinition<P, S, A>): [string, string, string];
-  View: ComponentType<PlayProps<P, S, A>>;  // 盤面 UI
+  meta(id: string): PuzzleMeta | undefined;         // ID から問題の情報を引く
+  Play: ComponentType<PlayProps>;                   // 盤面 UI（入力・判定・ヒントはここで行う）
+  list?: (roast?: Roast) => PuzzleMeta[];           // 手作り問題の一覧
+  listTitle?: string;
+  generator?: {                                     // 自動生成のあるジャンルだけ
+    title: string;
+    note: Record<Roast, string>;
+    newId: (roast: Roast, seed: number) => string;
+    isGenerated: (id: string) => boolean;
+  };
 }
-
-export type CheckResult =
-  | { ok: true; explanation?: string }
-  | { ok: false; message?: string };
 ```
+
+- 問題 ID からジャンルが決まる（`genreOfPuzzle`）ので、ルートは `#/play/:id` だけでよい
+- 自動生成の ID は `seeded.ts` が `<接頭辞>-<roast>-<シード>` の形で作る・読む（例：`nanpure-medium-123456`）
+- 判定・ヒントは各ジャンルの `engine.ts` や `index.tsx` が持つ。ヒントの見せ方（回数の上限・ボタン）は共通の `src/components/Hints.tsx`
 
 ### 手作り問題のデータ例（推理パズル）
 
+`src/data/puzzles/deduction.json` は問題の配列。1 問は次の形（説明文は省略して載せる）。**答えは持たず、証言とルールから総当たりで解を求めて判定する**。
+
 ```json
 {
-  "meta": {
-    "id": "deduction-001",
-    "genre": "deduction",
-    "title": "三人の証言",
-    "roast": "light",
-    "estMinutes": 3
-  },
-  "data": {
-    "story": "A・B・C のうち一人だけが嘘をついています。",
-    "statements": [
-      { "who": "A", "text": "C は正直者です。" },
-      { "who": "B", "text": "A は嘘つきです。" },
-      { "who": "C", "text": "B は嘘つきです。" }
-    ],
-    "question": "嘘つきは誰？",
-    "choices": ["A", "B", "C"]
-  },
-  "answer": "B",
-  "hints": [
-    "一人ずつ「この人が嘘つきだったら」と仮定してみましょう。",
-    "A が嘘つきだと、A の発言から C も嘘つきになってしまいます。",
-    "B を嘘つきと仮定すると、すべての発言が矛盾なく収まります。"
+  "id": "deduction-001",
+  "title": "三人の証言",
+  "roast": "light",
+  "estMinutes": 3,
+  "story": "A・B・C の三人のうち、嘘つきはちょうど一人。…",
+  "people": [{ "id": "A", "name": "A" }, { "id": "B", "name": "B" }, { "id": "C", "name": "C" }],
+  "statements": [
+    { "who": "A", "text": "C は正直者です。", "expr": { "honest": "C" } },
+    { "who": "B", "text": "A は嘘つきです。", "expr": { "liar": "A" } },
+    { "who": "C", "text": "B は嘘つきです。", "expr": { "liar": "B" } }
   ],
-  "explanation": "A が嘘つきなら C も嘘つきになり一人を超える。C が嘘つきなら正直者の A が『C は正直者』と言うのは矛盾。B が嘘つきなら A・C の発言はどちらも正しく、B の発言だけが偽になる。"
+  "rules": [{ "count": { "kind": "liar", "op": "=", "n": 1 } }],
+  "hasCulprit": false,
+  "ask": "liars",
+  "question": "嘘つきは誰でしょう？",
+  "hints": ["…（方向性）", "…（着眼点）", "…（ほぼ答え）"],
+  "explanation": "…"
 }
 ```
 
-- 手作り問題は**ビルド時にスキーマ検証**（Zod など）し、推理系は総当たりで「解が一つだけ」かも自動テストする
+- 手作り問題の形の検証は専用のスキーマ（Zod など）ではなく、テスト（`tests/`）で行う。推理系は総当たりで「解が一つだけ」かも確かめる
 - 答えは JS に含まれるため見ようと思えば見られるが、個人の趣味アプリなので許容する
 
 ### ナンプレの自動生成
 
-1. シード付き乱数で完成盤面を作る（バックトラック）
-2. 対称性を保ちながらマスを消し、毎回ソルバーで**一意解**を確認
+1. シード付き乱数で完成盤面を作る（バックトラック）。やさしいは 6×6、ふつう・むずかしいは 9×9
+2. 180 度回転の対称を保ちながらマスを消し、毎回ソルバーで**一意解**を確認
 3. 解くのに必要な手筋（単純消去のみ / 候補の絞り込み / 高度な手筋）で難しさを判定
 4. 生成は最もむずかしい問題でも 1 問 30ms 程度なので、画面を開いたその場で作る（Web Worker は不要）
 
@@ -420,7 +441,10 @@ export type CheckResult =
   - 世界地図：`world-map.json`（`npm run map` で Natural Earth の陸地データから作る）
 - 街やメニューの追加は JSON に 1 件とイラストの SVG を 1 枚足すだけで済む。テストが ID の重複・地域・イラストの有無を確かめる
 - 図鑑の画面とイラストは、図鑑を開いたときに読み込む（トップやプレイ画面を軽く保つ）
-- `src/progress/rules.ts` で、解答ログ（→ 8 章）から「スタンプの数」「持っているカード」「各カードの進み具合」を計算する。副作用のない関数にしてテストしやすくする
+- 解答ログ（→ 8 章）からの計算は `src/progress` に集め、副作用のない関数にしてテストしやすくする
+  - `rules.ts`：解答ログ → スタンプ、スタンプカードの満了・季節
+  - `collection.ts`：スタンプと旅程 → 持っている図鑑カード、各カードの進み具合、旅の行き先の候補
+  - `useProgress.ts`：画面がこの計算結果を使うための共通フック
 - 「どの街を選んだか」の旅程だけは計算で出せないので保存する
 - 獲得したもの自体は保存せず、「手に入れた演出を見せたか」だけを保存する
 
@@ -433,14 +457,14 @@ export type CheckResult =
 ## 8. データ保存
 
 ```ts
-// localStorage key: "logic-cafe:v1"
+// localStorage key: "logic-cafe:v1"（src/store/storage.ts）
 interface SaveData {
   version: 1;
   settings: {
     theme: 'auto' | 'day' | 'night';
     fontScale: 1 | 1.15 | 1.3;
-    sound: boolean;
     nanpureMistakeHighlight: boolean;
+    sound: boolean;                 // 初期値は OFF
   };
   // 解き終えた記録（追記のみ。積み上げはすべてここから計算する）
   solves: {
@@ -451,7 +475,7 @@ interface SaveData {
     hintsUsed: number;        // 記録はするが評価には使わない
     daily: boolean;           // 本日のおすすめの問題として解いたか
   }[];
-  inProgress: { [puzzleId: string]: unknown };   // 途中経過
+  inProgress: { [puzzleId: string]: unknown };   // 途中経過（解き終えると消す）
   journey: string[];          // 訪れた街の ID（旅した順）
   seenCards: string[];        // 「手に入れた」表示を見せ終えた図鑑カードの ID
 }
@@ -461,8 +485,10 @@ interface SaveData {
 - 同じ問題を解き直した場合もログには残すが、スタンプや図鑑の数には初回分だけを数える
 - 解答ログは消えると積み上げがすべて失われるため、データの書き出し・読み込みはフェーズ 3 で必ず入れる
 
-- `version` を持たせ、形が変わったときは移行関数で変換する
-- 設定画面から JSON の**書き出し・読み込み**ができるようにする（機種変更対策）
+- `version` を持たせ、形が変わったときは `normalize` で今の形に変換する
+- `normalize` は読み込んだ JSON を項目ごとに確かめる：設定は 1 項目ずつ、知らない値を初期値に戻す。`solves` は 1 件ずつ形（ジャンル・難しさ・日付・型）を確かめ、壊れた記録だけを捨てる。ほかの項目も形が違えば空に戻す
+- 設定画面から JSON の**書き出し・読み込み**ができる（機種変更対策）。読み込みは `looksLikeSave` で書き出したデータらしい形（`version` が 1 で `solves` が配列）か確かめ、違う内容は受け付けない
+- localStorage が使えない環境では保存せず、その場限りで遊べる
 
 ---
 
