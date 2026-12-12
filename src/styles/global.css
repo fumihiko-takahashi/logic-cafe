@@ -228,6 +228,7 @@ button { font: inherit; color: inherit; }
 .solved { margin-top: 24px; display: grid; gap: 14px; animation: rise 0.4s ease-out both; }
 .solved h2 { font-size: 1.4rem; color: var(--ok); }
 .solved .explain { font-size: 0.95rem; line-height: 1.9; white-space: pre-line; }
+.explain-figure { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 4px 0 8px; }
 .solved .stamp-line { display: flex; align-items: center; gap: 12px; color: var(--sub); font-size: 0.95rem; }
 .solved .stamp-line .slot { width: 56px; flex: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

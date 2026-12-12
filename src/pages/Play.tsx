@@ -82,6 +82,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
         <section class="card solved" aria-live="polite">
           <h2>お見事です</h2>
           {done.explanation && <p class="explain">{done.explanation}</p>}
+          {done.explanationFigure && <div class="explain-figure">{done.explanationFigure}</div>}
           {done.stamped && latest ? (
             <div class="stamp-line">
               <StampSlot stamp={latest} fresh />
