@@ -1,4 +1,4 @@
-import { ROASTS, type GenreId, type Roast } from '../puzzles/types';
+import { GENRE_IDS, ROASTS, type GenreId, type Roast } from '../puzzles/types';
 
 export interface SolveRecord {
   puzzleId: string;
@@ -39,7 +39,6 @@ export function defaultData(): SaveData {
   };
 }
 
-const GENRE_IDS: readonly GenreId[] = ['nanpure', 'deduction', 'masked', 'insight'];
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 

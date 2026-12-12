@@ -33,16 +33,13 @@ export function Home() {
 
       <section class="section puzzles-section">
         <h2>パズルを選ぶ</h2>
-        <div class="menu-grid">
+        <div class="genre-tiles">
           {GENRES.map((g) => (
-            <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>
+            <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}>
               <span class="genre-badge"><GenreIcon genre={g.id} /></span>
-              <span class="genre-body">
-                <h3>
-                  {g.name}
-                  <span class="chev" aria-hidden="true">›</span>
-                </h3>
-                <p>{g.description}</p>
+              <span class="genre-tile-body">
+                <h3>{g.name}</h3>
+                <span class="genre-short">{g.short}</span>
               </span>
             </a>
           ))}

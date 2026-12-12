@@ -1,7 +1,8 @@
 import type { ComponentType } from 'preact';
 
 export type Roast = 'light' | 'medium' | 'dark';
-export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight';
+export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight' | 'loop' | 'nonogram' | 'bridges';
+export const GENRE_IDS: readonly GenreId[] = ['nanpure', 'deduction', 'masked', 'insight', 'loop', 'nonogram', 'bridges'];
 
 /** ヒントを使える最大回数 */
 export const MAX_HINTS = 3;
@@ -38,6 +39,8 @@ export interface PlayProps {
 export interface Genre {
   id: GenreId;
   name: string;
+  /** トップの小さなカードに添える一言 */
+  short: string;
   description: string;
   meta(id: string): PuzzleMeta | undefined;
   Play: ComponentType<PlayProps>;

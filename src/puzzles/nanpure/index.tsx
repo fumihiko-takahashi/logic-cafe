@@ -277,6 +277,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 export const nanpureGenre: Genre = {
   id: 'nanpure',
   name: 'ナンプレ',
+  short: '数字を埋める',
   description: '縦・横・ブロックに同じ数字が並ばないように。数字を一つずつ確かめながら埋めていきます。',
   meta,
   Play,

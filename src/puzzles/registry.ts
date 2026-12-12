@@ -4,8 +4,11 @@ import { deductionGenre } from './deduction';
 import { nanpureGenre } from './nanpure';
 import { maskedGenre } from './masked-calc';
 import { insightGenre } from './insight';
+import { loopGenre } from './loop';
+import { nonogramGenre } from './nonogram';
+import { bridgesGenre } from './bridges';
 
-export const GENRES: Genre[] = [nanpureGenre, deductionGenre, maskedGenre, insightGenre];
+export const GENRES: Genre[] = [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, deductionGenre, maskedGenre, insightGenre];
 
 export function getGenre(id: string): Genre | undefined {
   return GENRES.find((g) => g.id === id);
@@ -32,8 +35,9 @@ export function nextPuzzleId(genre: GenreId, roast: Roast, solved: Set<string>, 
 /** 本日のおすすめの問題の問題 ID */
 export function dailyPuzzleId(date: string): string {
   const { roast, seed } = dailyPick(date);
-  const g = GENRES[seed % GENRES.length];
+  const pickable = GENRES.filter((g) => g.generator || g.list?.(roast).length);
+  const g = pickable[seed % pickable.length];
   if (g.generator) return g.generator.newId(roast, seed);
   const pool = g.list!(roast);
-  return pool[Math.floor(seed / GENRES.length) % pool.length].id;
+  return pool[Math.floor(seed / pickable.length) % pool.length].id;
 }

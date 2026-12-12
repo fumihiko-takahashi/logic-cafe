@@ -107,6 +107,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 export const insightGenre: Genre = {
   id: 'insight',
   name: 'ひらめき問題',
+  short: '見方を変えて',
   description: '数列、図形、マッチ棒、時計。見方を少し変えると、答えがふっと見えてきます。',
   meta,
   Play,
