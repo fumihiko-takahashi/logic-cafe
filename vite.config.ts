@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => {
         transformIndexHtml: (html: string) =>
           html.replace(
             '</head>',
+            '  <meta name="claude:search" content="Logic Cafe の動作確認版。ナンプレ、推理パズル、覆面算・虫食い算、ひらめき問題を遊べる、落ち着いた喫茶店風のパズル集。解くたびにスタンプカードにスタンプが押される。" />\n' +
             '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@700&display=swap" />\n</head>',
           ),
       },
