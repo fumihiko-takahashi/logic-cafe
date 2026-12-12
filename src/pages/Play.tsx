@@ -3,10 +3,11 @@ import { getData, isSolved, markSeen, recordSolve, saveProgress, useData } from 
 import { link, navigate } from '../app/router';
 import { genreOfPuzzle, nextPuzzleId } from '../puzzles/registry';
 import { Back, RoastBadge, StampSlot } from '../components/parts';
-import { GenreIcon } from '../components/icons';
+import { GenreIcon, MemoIcon } from '../components/icons';
 import { STAMPS_PER_CARD } from '../progress/rules';
 import type { Genre, PuzzleMeta, SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
+import { MemoPad } from '../components/MemoPad';
 import { useProgress } from '../progress/useProgress';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
 import { playCup, playPage } from '../lib/sound';
@@ -25,6 +26,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
 function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; genre: Genre; meta: PuzzleMeta }) {
   const d = useData();
   const [done, setDone] = useState<Done | null>(null);
+  const [memo, setMemo] = useState(false);
   const solvedBefore = isSolved(d, id);
 
   const onSolved = (r: SolvedResult) => {
@@ -66,6 +68,9 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
         <div class="row">
           <RoastBadge roast={meta.roast} />
           {solvedBefore && !done && <span class="status solved">解いたことがある問題です（スタンプは初回のみ）</span>}
+          <button class="memo-toggle" aria-expanded={memo} onClick={() => setMemo((m) => !m)}>
+            <MemoIcon /> メモ帳
+          </button>
         </div>
       </header>
 
@@ -119,6 +124,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
           </div>
         </section>
       )}
+      <MemoPad id={id} open={memo} onClose={() => setMemo(false)} />
     </div>
   );
 }

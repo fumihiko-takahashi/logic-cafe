@@ -473,3 +473,43 @@ ul.plain li, ol.flow li { line-height: 1.8; }
 
 /* 余白のユーティリティ */
 .mt-m { margin-top: 14px; }
+
+/* メモ帳（手書き）。スマートフォンでは下半分、広い画面では右側に出す */
+.memo-toggle {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--accent); font: inherit; font-size: 0.85rem; cursor: pointer;
+}
+.memo-toggle[aria-expanded='true'] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.memo-pad {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: 46vh; min-height: 240px;
+  display: flex; flex-direction: column; background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); padding-bottom: env(safe-area-inset-bottom);
+}
+html.memo-open .page { padding-bottom: calc(46vh + 24px); }
+.memo-bar { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.memo-bar h2 { outline: none; }
+.memo-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.memo-tools .memo-close { margin-left: auto; }
+.memo-tools button {
+  min-height: 38px; min-width: 38px; padding: 0 9px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: transparent; color: var(--sub); font: inherit; font-size: min(0.82rem, 13.5px); cursor: pointer; white-space: nowrap;
+}
+/* 道具は 1 列に収める（狭い画面で文字を大きくしても折り返さない） */
+.memo-tools { flex-wrap: nowrap; }
+.memo-tools button[aria-pressed='true'] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.memo-tools button:disabled { opacity: 0.35; cursor: default; }
+.memo-tools .memo-close { color: var(--accent); }
+.memo-paper {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: crosshair;
+  --grid: color-mix(in srgb, var(--line) 55%, transparent);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px; background-color: var(--surface);
+}
+.memo-paper.erasing { cursor: cell; }
+.memo-paper svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.memo-paper path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1100px) {
+  .memo-pad { left: auto; top: 76px; right: 16px; bottom: 16px; width: 360px; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  html.memo-open .page { padding-bottom: 64px; }
+  html.memo-open main { padding-right: 380px; }
+}
