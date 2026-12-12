@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import '../styles/art.css';
 import { Art } from './Art';
+import { Postmark } from './Postmark';
 import { link } from '../app/router';
 import { loadPlaceArt } from '../collection/placeArt';
 import { BEANS, CITIES, MENUS, cityById, regionById } from '../collection/data';
@@ -25,7 +26,10 @@ export function JourneyCard({ coll, stampsOnCard }: { coll: CollectionState; sta
 
   return (
     <a class="card card-link journey" href={link(to)}>
-      <div class="journey-art">{art && <Art markup={art} wide label={city ? `${city.name}の風景` : '旅の支度をしたテーブル'} />}</div>
+      <div class="journey-photo">
+        <div class="journey-art">{art && <Art markup={art} wide label={city ? `${city.name}の風景` : '旅の支度をしたテーブル'} />}</div>
+        <Postmark class="journey-pm" top={(city?.id ?? 'tokyo').replace(/-/g, ' ').toUpperCase()} waves />
+      </div>
       <div class="journey-body">
         <p class="journey-place">
           <strong>{city ? city.name : '東京'}</strong>

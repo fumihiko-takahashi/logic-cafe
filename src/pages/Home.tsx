@@ -19,7 +19,7 @@ export function Home() {
   const coll = collectionState(all, d.journey);
 
   return (
-    <div class="page">
+    <div class="page home">
       <h1 class="sr-only">Logic Cafe トップ</h1>
       <p class="tagline">謎を解いて、世界のカフェをめぐる旅へ。</p>
       <section class="section journey-section">

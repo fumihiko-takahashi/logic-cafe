@@ -12,6 +12,13 @@
   --soft: #EFE6DA;
   --select: #E9DCC8;
   --shadow: 0 1px 2px rgb(59 47 42 / 0.06);
+  /* 旅のノート：紙の地、消印の朱、貼った写真の台紙、紙のカードの影 */
+  --stamp: #B4604C;
+  --photo: #FFFDF9;
+  --tape: rgb(226 204 158 / 0.78);
+  --grain-a: 0.09;
+  --paper-shadow: 0 1px 0 rgb(59 47 42 / 0.05), 0 8px 18px -12px rgb(59 47 42 / 0.45);
+  --card-border: transparent;
 
   --font-head: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
@@ -33,6 +40,12 @@
   --soft: #332B26;
   --select: #45392F;
   --shadow: none;
+  --stamp: #D9907E;
+  --photo: #332B26;
+  --tape: rgb(201 162 126 / 0.4);
+  --grain-a: 0.05;
+  --paper-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.7);
+  --card-border: #3A322C;
   color-scheme: dark;
 }
 
@@ -50,6 +63,12 @@
     --soft: #332B26;
     --select: #45392F;
     --shadow: none;
+  --stamp: #D9907E;
+  --photo: #332B26;
+  --tape: rgb(201 162 126 / 0.4);
+  --grain-a: 0.05;
+  --paper-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.7);
+  --card-border: #3A322C;
     color-scheme: dark;
   }
 }
