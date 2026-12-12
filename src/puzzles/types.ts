@@ -3,6 +3,9 @@ import type { ComponentType } from 'preact';
 export type Roast = 'light' | 'medium' | 'dark';
 export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight';
 
+/** ヒントを使える最大回数 */
+export const MAX_HINTS = 3;
+
 export const ROASTS: Roast[] = ['light', 'medium', 'dark'];
 export const ROAST_LABEL: Record<Roast, string> = {
   light: 'やさしい',

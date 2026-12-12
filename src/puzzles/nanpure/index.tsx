@@ -1,24 +1,19 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { boxDims, generate, nextStep, sizeForRoast, type Nanpure, type Step } from './engine';
 import { useData } from '../../store/store';
+import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 
-const ROAST_SET = new Set<Roast>(['light', 'medium', 'dark']);
 const EST: Record<Roast, number> = { light: 5, medium: 12, dark: 25 };
 
-export const NANPURE_ROAST_NOTE: Record<Roast, string> = {
+const NANPURE_ROAST_NOTE: Record<Roast, string> = {
   light: '6×6 の小さな盤面。はじめての方に。',
   medium: '9×9。一つずつ確実に決めていけば解けます。',
   dark: '9×9。候補を書き出して絞り込む一手が必要です。',
 };
 
-export const nanpureId = (roast: Roast, seed: number) => `nanpure-${roast}-${seed >>> 0}`;
-
-function parseId(id: string): { roast: Roast; seed: number } | null {
-  const m = /^nanpure-(light|medium|dark)-(\d+)$/.exec(id);
-  if (!m || !ROAST_SET.has(m[1] as Roast)) return null;
-  return { roast: m[1] as Roast, seed: Number(m[2]) };
-}
+const ids = seededId('nanpure');
+const parseId = ids.parse;
 
 function meta(id: string): PuzzleMeta | undefined {
   const p = parseId(id);
@@ -27,7 +22,7 @@ function meta(id: string): PuzzleMeta | undefined {
   return {
     id,
     genre: 'nanpure',
-    title: `${n}×${n} No.${String(p.seed % 10000).padStart(4, '0')}`,
+    title: `${n}×${n} ${ids.no(p.seed)}`,
     roast: p.roast,
     estMinutes: EST[p.roast],
   };
@@ -38,6 +33,11 @@ interface State {
   notes: number[];
   hints: number;
 }
+
+const isState = (v: unknown, n: number): v is State => {
+  const s = v as State | null;
+  return !!s && typeof s === 'object' && Array.isArray(s.values) && s.values.length === n && Array.isArray(s.notes) && s.notes.length === n && Number.isInteger(s.hints);
+};
 
 interface Hint {
   stage: 1 | 2;
@@ -68,7 +68,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const settings = useData().settings;
 
   const empty: State = { values: givens.map(() => 0), notes: givens.map(() => 0), hints: 0 };
-  const [st, setSt] = useState<State>((saved as State | undefined) ?? empty);
+  const [st, setSt] = useState<State>(isState(saved, givens.length) ? saved : empty);
   const [sel, setSel] = useState<number>(givens.findIndex((v) => v === 0));
   const [memo, setMemo] = useState(false);
   const [past, setPast] = useState<State[]>([]);
@@ -204,7 +204,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const selVal = sel >= 0 ? value(sel) : 0;
   const counts = Array.from({ length: size + 1 }, (_, n) => grid.filter((v) => v === n).length);
-  const noteCols = size === 9 ? 3 : 3;
+  const noteCols = 3;
 
   return (
     <div>
@@ -243,7 +243,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
       {!solved && (
         <div class="pad">
-          <div class="nums" style={{ gridTemplateColumns: `repeat(${size === 9 ? 9 : 6}, minmax(0, 1fr))` }}>
+          <div class="nums" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
             {Array.from({ length: size }, (_, k) => (
               <button key={k} onClick={() => input(k + 1)} disabled={!memo && counts[k + 1] >= size} aria-label={`${k + 1} を入れる`}>
                 {k + 1}
@@ -283,7 +283,7 @@ export const nanpureGenre: Genre = {
   generator: {
     title: '新しい問題を作る',
     note: NANPURE_ROAST_NOTE,
-    newId: nanpureId,
+    newId: ids.make,
     isGenerated: (id) => parseId(id) !== null,
   },
 };

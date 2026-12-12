@@ -1,9 +1,9 @@
 // ナンプレ（数独）エンジン。盤面は size*size の flat 配列（行優先）、0 = 空、値は 1..size。
 // 候補はビットマスク（bit v = 値 v が候補）で扱う。
 import { hashString, mulberry32, shuffle } from '../../lib/random';
+import type { Roast } from '../types';
 
 export type Size = 6 | 9;
-export type Roast = 'light' | 'medium' | 'dark';
 export type Level = 'singles' | 'advanced';
 export interface Nanpure {
   size: Size;
@@ -82,11 +82,6 @@ function layout(size: Size): Layout {
   };
   layouts.set(size, l);
   return l;
-}
-
-/** 行→列→ボックスの順で、全ユニットのセル添字を返す */
-export function units(size: Size): number[][] {
-  return layout(size).all.map((u) => u.slice());
 }
 
 function popcount(m: number): number {

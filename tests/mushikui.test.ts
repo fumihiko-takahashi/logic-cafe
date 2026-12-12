@@ -1,3 +1,4 @@
+import type { Roast } from '../src/puzzles/types';
 import { describe, it, expect } from 'vitest';
 import {
   generateMushikui,
@@ -5,7 +6,6 @@ import {
   hiddenCells,
   countSolutions,
   checkAnswer,
-  type Roast,
 } from '../src/puzzles/masked-calc/mushikui';
 
 const TARGET: Record<Roast, number> = { light: 5, medium: 9, dark: 14 };

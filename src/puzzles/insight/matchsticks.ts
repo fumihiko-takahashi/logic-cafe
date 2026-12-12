@@ -5,7 +5,7 @@
 // e   c
 //   d
 export type Seg = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g';
-export const SEGS: Seg[] = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+const SEGS: Seg[] = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
 
 export const DIGIT_SEGS: Record<string, Seg[]> = {
   '0': ['a', 'b', 'c', 'd', 'e', 'f'],
@@ -58,7 +58,7 @@ export function isTrue(expr: string): boolean {
 }
 
 /** マッチ棒を 1 本だけ動かしてできる式をすべて返す */
-export function oneMoveResults(expr: string): string[] {
+function oneMoveResults(expr: string): string[] {
   const base = parse(expr);
   const out = new Set<string>();
   const clone = () => base.map((s) => (s.kind === 'digit' ? { kind: 'digit' as const, segs: new Set(s.segs) } : { ...s }));

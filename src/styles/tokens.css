@@ -19,6 +19,12 @@
   --grain-a: 0.09;
   --paper-shadow: 0 1px 0 rgb(59 47 42 / 0.05), 0 8px 18px -12px rgb(59 47 42 / 0.45);
   --card-border: transparent;
+  --confirm-shadow: 0 6px 20px -10px rgb(59 47 42 / 0.45);
+  /* 絵の台紙（昼夜で同じ色） */
+  --plate: #F8F2E8;
+  /* マッチ棒 */
+  --match: #D9B98C;
+  --match-head: #B5523B;
 
   --font-head: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
@@ -28,6 +34,7 @@
 }
 
 :root[data-theme='night'] {
+  /* 注意：このブロックと、下の prefers-color-scheme: dark 内のブロックは同じ値を同じ順序で書く */
   --bg: #1F1A17;
   --surface: #2A2420;
   --ink: #E8DFD3;
@@ -45,10 +52,14 @@
   --tape: rgb(201 162 126 / 0.4);
   --grain-a: 0.05;
   --paper-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.7);
+  --confirm-shadow: 0 6px 20px -10px rgb(0 0 0 / 0.7);
   --card-border: #3A322C;
+  --match: #C9A27E;
+  --match-head: #D08A7C;
   color-scheme: dark;
 }
 
+/* 注意：下の夜の値は、上の :root[data-theme='night'] と同じ内容を、同じ順序で書くこと（片方だけ直さない） */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='day']) {
     --bg: #1F1A17;
@@ -63,12 +74,15 @@
     --soft: #332B26;
     --select: #45392F;
     --shadow: none;
-  --stamp: #D9907E;
-  --photo: #332B26;
-  --tape: rgb(201 162 126 / 0.4);
-  --grain-a: 0.05;
-  --paper-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.7);
-  --card-border: #3A322C;
+    --stamp: #D9907E;
+    --photo: #332B26;
+    --tape: rgb(201 162 126 / 0.4);
+    --grain-a: 0.05;
+    --paper-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.7);
+    --confirm-shadow: 0 6px 20px -10px rgb(0 0 0 / 0.7);
+    --card-border: #3A322C;
+    --match: #C9A27E;
+    --match-head: #D08A7C;
     color-scheme: dark;
   }
 }

@@ -4,10 +4,8 @@
 /** 地図の描画範囲（SVG の座標）。南極は切り落とす */
 export const MAP_WIDTH = 1000;
 export const MAP_HEIGHT = 440;
-const SCALE = 180;
-const OFFSET_Y = 254; // 北端（北緯 84 度）が上端から少し下、南米の先端が下端に収まる位置
 export const MAP_SCALE = 180;
-export const MAP_OFFSET_Y = OFFSET_Y;
+export const MAP_OFFSET_Y = 254; // 北端（北緯 84 度）が上端から少し下、南米の先端が下端に収まる位置
 
 /** 経度・緯度（度）を地図上の x, y に変換する */
 export function project(lon: number, lat: number): [number, number] {
@@ -17,7 +15,7 @@ export function project(lon: number, lat: number): [number, number] {
   const p4 = p2 * p2;
   const x = l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)));
   const y = p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
-  return [MAP_WIDTH / 2 + x * SCALE, OFFSET_Y - y * SCALE];
+  return [MAP_WIDTH / 2 + x * MAP_SCALE, MAP_OFFSET_Y - y * MAP_SCALE];
 }
 
 /** 2 地点間の大円距離（km） */

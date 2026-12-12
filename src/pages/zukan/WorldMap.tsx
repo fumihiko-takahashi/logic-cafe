@@ -13,7 +13,7 @@ interface Area {
   box?: [number, number, number, number];
 }
 
-export const AREAS: Area[] = [
+const AREAS: Area[] = [
   { id: 'world', name: '世界' },
   { id: 'europe', name: 'ヨーロッパ', box: [-12, 35, 32, 63] },
   { id: 'asia', name: 'アジア・オセアニア', box: [100, -40, 154, 46] },
@@ -67,7 +67,7 @@ function pressable(label: string, on: () => void, pressed?: boolean) {
   };
 }
 
-export interface MapProps {
+interface MapProps {
   state: CollectionState;
   /** 行き先を選ぶ画面：候補の街と、自由に選べるか */
   choose?: { candidates: string[]; free: boolean; selected: string | null; onSelect: (id: string) => void };
@@ -93,7 +93,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
   const vb = viewBoxOf(current);
   // 画面上の 1px が地図の何単位か。ピンや文字は画面上の大きさで決める
   const u = vb[2] / px;
-  const visited = state.cities.map((c) => cityById.get(c.id)!).filter(Boolean);
+  const visited = state.cities.map((c) => cityById.get(c.id)!);
   const route = [project(HOME.lon, HOME.lat), ...visited.map((c) => project(c.lon, c.lat))];
   const showNames = current.id !== 'world';
   const candidates = new Set(choose?.candidates ?? []);

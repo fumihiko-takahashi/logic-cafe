@@ -1,11 +1,11 @@
 import type { ComponentChildren } from 'preact';
-import { ROAST_LABEL, type Roast } from '../puzzles/types';
+import { ROASTS, ROAST_LABEL, type Roast } from '../puzzles/types';
 import { BackIcon, Bean, CupLogo, StampMark } from './icons';
 import { link } from '../app/router';
 import { STAMPS_PER_CARD, seasonOf, type Stamp } from '../progress/rules';
 
 export function RoastBadge({ roast }: { roast: Roast }) {
-  const n = roast === 'light' ? 1 : roast === 'medium' ? 2 : 3;
+  const n = ROASTS.indexOf(roast) + 1;
   return (
     <span class="roast">
       <span class="beans">

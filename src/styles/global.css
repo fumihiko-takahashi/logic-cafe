@@ -30,9 +30,9 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   max-width: 760px; margin: 0 auto; padding: 14px 16px;
 }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-.brand svg { width: 30px; height: 30px; }
-.brand span { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
+.top .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.top .brand svg { width: 30px; height: 30px; }
+.top .brand span { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
 .top nav { display: flex; gap: 4px; }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -100,11 +100,9 @@ button { font: inherit; color: inherit; }
 .genre { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
 .genre-body { display: grid; gap: 6px; }
 .genre h3 { font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.genre .chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
+.chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
 .card-link:hover .chev { color: var(--accent); }
 .genre p { color: var(--sub); font-size: 0.9rem; line-height: 1.7; }
-.genre.soon { opacity: 0.55; }
-.genre .tag { font-size: 0.8rem; color: var(--sub); }
 
 /* 問題一覧 */
 .list { display: grid; gap: 8px; }
@@ -123,7 +121,7 @@ button { font: inherit; color: inherit; }
   background: var(--paper);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 1px 0 rgb(59 47 42 / 0.08), 0 6px 16px -8px rgb(59 47 42 / 0.35);
+  box-shadow: var(--paper-shadow);
 }
 .stampcard header {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -260,7 +258,6 @@ button { font: inherit; color: inherit; }
   font-size: 0.85rem; cursor: pointer; color: var(--sub);
 }
 .pad .tools button[aria-pressed='true'] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
-.brewing { text-align: center; color: var(--sub); padding: 48px 0; }
 
 /* 設定 */
 .field { display: grid; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -311,18 +308,14 @@ textarea {
   background: var(--surface); color: var(--ink);
 }
 
-/* コーヒー図鑑：トップと答え合わせ画面 */
-.zukan-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
-.zukan-counts div { display: grid; gap: 2px; }
-.zukan-counts dt { color: var(--sub); font-size: 0.78rem; }
-.zukan-counts dd { margin: 0; font-family: var(--font-head); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+/* コーヒー図鑑：答え合わせ画面 */
 .solved .got-card { margin: 0; }
 .solved .got-card a { color: var(--accent); font-weight: 500; text-decoration: none; }
 .solved .got-card a:hover { text-decoration: underline; }
-ul.plain { margin: 10px 0; padding-left: 1.2em; display: grid; gap: 6px; }
-ul.plain li { line-height: 1.8; }
-ol.flow { margin: 10px 0; padding-left: 1.4em; display: grid; gap: 6px; }
-ol.flow li { line-height: 1.8; }
+ul.plain, ol.flow { margin: 10px 0; display: grid; gap: 6px; }
+ul.plain { padding-left: 1.2em; }
+ol.flow { padding-left: 1.4em; }
+ul.plain li, ol.flow li { line-height: 1.8; }
 
 /* 画面には出さず、読み上げにだけ使う文字 */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -356,7 +349,7 @@ ol.flow li { line-height: 1.8; }
 }
 .card-link.journey:hover { transform: none; }
 .journey-photo { position: relative; }
-.journey-art { aspect-ratio: 200 / 140; background: #F8F2E8; border-radius: 1px; }
+.journey-art { aspect-ratio: 200 / 140; background: var(--plate); border-radius: 1px; }
 .journey-pm {
   position: absolute; right: -16px; bottom: -14px; width: 58px; height: auto;
   color: var(--stamp); opacity: 0.9; transform: rotate(-10deg); pointer-events: none;
@@ -380,3 +373,8 @@ ol.flow li { line-height: 1.8; }
 .home .menu-grid .card-link:nth-child(even) { transform: rotate(-0.35deg); }
 .home .menu-grid .card-link:hover { transform: none; }
 .home .daily { border-left: 5px solid var(--stamp); }
+
+/* 余白のユーティリティ */
+.mt-s { margin-top: 8px; }
+.mt-m { margin-top: 14px; }
+.mt-l { margin-top: 22px; }

@@ -4,6 +4,18 @@ import { looksLikeSave, normalize, type Settings as S } from '../store/storage';
 import { Back } from '../components/parts';
 import { playCup } from '../lib/sound';
 
+function Seg<T extends string | number | boolean>({ value, options, onChange, label }: {
+  value: T; options: [T, string][]; onChange: (v: T) => void; label: string;
+}) {
+  return (
+    <span class="seg" role="group" aria-label={label}>
+      {options.map(([v, t]) => (
+        <button key={String(v)} aria-pressed={value === v} onClick={() => onChange(v)}>{t}</button>
+      ))}
+    </span>
+  );
+}
+
 export function Settings() {
   const d = useData();
   const s = d.settings;
@@ -34,14 +46,6 @@ export function Settings() {
     }
   };
 
-  const seg = <T extends string | number | boolean>(value: T, options: [T, string][], on: (v: T) => void, label: string) => (
-    <span class="seg" role="group" aria-label={label}>
-      {options.map(([v, t]) => (
-        <button key={String(v)} aria-pressed={value === v} onClick={() => on(v)}>{t}</button>
-      ))}
-    </span>
-  );
-
   return (
     <div class="page">
       <Back>トップに戻る</Back>
@@ -49,23 +53,23 @@ export function Settings() {
 
       <div class="field">
         <span>画面の色</span>
-        {seg(s.theme, [['auto', '端末に合わせる'], ['day', '明るい'], ['night', '暗い']], (v) => set({ theme: v }), '画面の色')}
+        <Seg value={s.theme} options={[['auto', '端末に合わせる'], ['day', '明るい'], ['night', '暗い']]} onChange={(v) => set({ theme: v })} label="画面の色" />
       </div>
 
       <div class="field">
         <span>文字の大きさ</span>
-        {seg(s.fontScale, [[1, '標準'], [1.15, '大きめ'], [1.3, 'もっと大きく']], (v) => set({ fontScale: v }), '文字の大きさ')}
+        <Seg value={s.fontScale} options={[[1, '標準'], [1.15, '大きめ'], [1.3, 'もっと大きく']]} onChange={(v) => set({ fontScale: v })} label="文字の大きさ" />
       </div>
 
       <div class="field">
         <span>効果音</span>
-        {seg(s.sound, [[false, '鳴らさない'], [true, '鳴らす']], (v) => { set({ sound: v }); if (v) playCup(true); }, '効果音')}
+        <Seg value={s.sound} options={[[false, '鳴らさない'], [true, '鳴らす']]} onChange={(v) => { set({ sound: v }); if (v) playCup(true); }} label="効果音" />
         <small>問題を解いたときにカップを置く音、図鑑にカードが加わったときにページをめくる音がします。</small>
       </div>
 
       <div class="field">
         <span>ナンプレの間違いを知らせる</span>
-        {seg(s.nanpureMistakeHighlight, [[false, '知らせない'], [true, '知らせる']], (v) => set({ nanpureMistakeHighlight: v }), 'ナンプレの間違い')}
+        <Seg value={s.nanpureMistakeHighlight} options={[[false, '知らせない'], [true, '知らせる']]} onChange={(v) => set({ nanpureMistakeHighlight: v })} label="ナンプレの間違い" />
         <small>「知らせる」にすると、答えと違う数字に波線が付きます。</small>
       </div>
 

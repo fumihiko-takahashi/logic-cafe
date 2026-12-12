@@ -1,11 +1,12 @@
 // 世界の豆のイラスト。麻袋に産地名を刷り、手前に豆を置いた絵を、データから組み立てる。
 // 描き方の決まりは docs/ART.md（ペン ＋ 淡彩）。
+import type { Roast } from '../../puzzles/types';
 
 export interface BeanArtSpec {
   id: string;
   label: string;
   accent: string;
-  roast: 'light' | 'medium' | 'dark';
+  roast: Roast;
 }
 
 const BEAN_COLOR = { light: 'wood', medium: 'coffee', dark: 'dark' } as const;

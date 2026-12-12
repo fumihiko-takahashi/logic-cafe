@@ -27,7 +27,6 @@
 .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .series { display: grid; gap: 6px; }
 .series h3 { font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; }
-.series .chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
 .series .count { margin: 0; color: var(--sub); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .series .count strong { font-family: var(--font-head); font-size: 1.3rem; color: var(--ink); margin-right: 2px; }
 .series .sub { margin: 0; color: var(--sub); font-size: 0.8rem; }
@@ -37,9 +36,10 @@
 
 .trip-item { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .trip-item.on { border-color: var(--accent); background: var(--select); }
+.trip-item.on .meta, .trip-item.on .status { color: var(--ink); }
 .free-toggle { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--sub); font-size: 0.9rem; min-height: 44px; cursor: pointer; }
 .free-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
-.trip-confirm { position: sticky; bottom: 12px; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 6px 20px -10px rgb(59 47 42 / 0.45); }
+.trip-confirm { position: sticky; bottom: 12px; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--confirm-shadow); }
 .trip-confirm p { margin: 0; }
 .trip-confirm.empty { box-shadow: var(--shadow); }
 
@@ -66,4 +66,3 @@ a.zcard:hover { border-color: var(--accent); }
 .zdetail h1 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
 .zdetail .zsub { margin: 0; font-size: 0.85rem; }
 .zdetail .zbody { margin: 10px 0 0; line-height: 1.95; white-space: pre-line; }
-.trip-item.on .meta, .trip-item.on .status { color: var(--ink); }

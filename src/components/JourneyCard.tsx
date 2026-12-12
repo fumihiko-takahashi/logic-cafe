@@ -5,7 +5,7 @@ import { Art } from './Art';
 import { Postmark } from './Postmark';
 import { link } from '../app/router';
 import { loadPlaceArt } from '../collection/placeArt';
-import { MENUS, cityById, regionById } from '../collection/data';
+import { HOME, MENUS, cityById, regionById } from '../collection/data';
 import { STAMPS_PER_CARD } from '../progress/rules';
 import type { CollectionState } from '../progress/collection';
 
@@ -28,11 +28,11 @@ export function JourneyCard({ coll, stampsOnCard }: { coll: CollectionState; sta
     <a class="card card-link journey" href={link(to)}>
       <div class="journey-photo">
         <div class="journey-art">{art && <Art markup={art} wide label={city ? `${city.name}の風景` : '旅の支度をしたテーブル'} />}</div>
-        <Postmark class="journey-pm" top={(city?.id ?? 'tokyo').replace(/-/g, ' ').toUpperCase()} />
+        <Postmark class="journey-pm" top={(city?.id ?? HOME.id).replace(/-/g, ' ').toUpperCase()} />
       </div>
       <div class="journey-body">
         <p class="journey-place">
-          <strong>{city ? city.name : '東京'}</strong>
+          <strong>{city ? city.name : HOME.name}</strong>
           <span>{city ? city.country : '出発地'}</span>
         </p>
         {coll.tickets > 0 ? (

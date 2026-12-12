@@ -1,7 +1,7 @@
 // 虫食い算（Worm-eaten arithmetic）: 一部の数字を隠した筆算を復元する。解は一意。
 import { mulberry32, shuffle } from '../../lib/random';
+import type { Roast } from '../types';
 
-export type Roast = 'light' | 'medium' | 'dark';
 export type Kind = 'add' | 'mul';
 export interface Cell {
   digit: number;
