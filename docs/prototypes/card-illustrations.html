@@ -4,20 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logic Cafe 図鑑カード試作</title>
-<meta name="claude:search" content="パズルアプリ Logic Cafe のコーヒー図鑑カードのイラスト試作。ケニアの豆、カプチーノ、手回しミルの3枚を、ペン画・版画・淡彩・フラットの4つのタッチで描き比べている。生成りの紙と焙煎色の落ち着いた喫茶店風の見本帳。">
+<meta name="claude:search" content="パズルアプリ Logic Cafe のコーヒー図鑑カードのイラスト試作の第2案。ケニアの豆、カプチーノ、手回しミルの3枚を、くっきりしたペン画の線に色を付けた3つの塗り方（淡彩、色鉛筆、版ずれ）で描き比べている。生成りの紙と焙煎色の落ち着いた喫茶店風の見本帳。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F5EFE6,#1F1A17);--card:light-dark(#FBF8F3,#2A2420);--ink:light-dark(#3B2F2A,#E8DFD3);
---sub:light-dark(#7A6A5E,#A89888);--acc:light-dark(#6B4F3A,#C9A27E);--line:light-dark(#E3D9CC,#3A322C);
---w-red:light-dark(#C56A55,#B9634F);--w-green:light-dark(#8C9A6A,#7F8C61);--w-wood:light-dark(#BE916A,#A37A56);
---w-wood2:light-dark(#96694A,#7E5A40);--w-metal:light-dark(#ABA59C,#8D877F);--w-cream:light-dark(#F1E7D7,#D9CDBB);
---w-foam:light-dark(#FBF6EC,#EFE6D8);--w-coffee:light-dark(#9A7353,#8A6548);--w-steam:light-dark(#BDB3A8,#7A6E64);
---f-red:light-dark(#A0574A,#D08A7C);--f-green:light-dark(#5E6B4F,#8FA07A);--f-wood:light-dark(#8A6446,#A9825F);
---f-wood2:light-dark(#5C4332,#7E5D44);--f-metal:light-dark(#B8AFA4,#7B726A);--f-cream:light-dark(#E6DACA,#4B4038);
---f-foam:light-dark(#FFFDF8,#E8DFD3);--f-coffee:light-dark(#6B4F3A,#C9A27E)}
+--sub:light-dark(#7A6A5E,#A89888);--line:light-dark(#E3D9CC,#3A322C);
+--paper:light-dark(#F8F2E8,#E4D9C7);--pen:#3B2F2A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -27,7 +22,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",
 header{border-bottom:1px solid var(--line)}
 h1,h2,h3{font-family:"Zen Old Mincho",serif;font-weight:700;line-height:1.2;margin:0}
 h1{font-size:clamp(30px,5vw,44px)}
-header p{color:var(--sub);margin:.8em 0 0;max-width:40em}
+header p{color:var(--sub);margin:.8em 0 0;max-width:42em}
 section{border-bottom:1px solid var(--line)}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em 1em;margin-bottom:20px}
 h2{font-size:clamp(24px,3.4vw,30px)}
@@ -40,57 +35,62 @@ h3{font-size:22px;font-weight:500;margin:2px 0 6px}
 .card p{margin:0;font-size:14px;line-height:1.7}
 .date{display:block;margin-top:10px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
 footer{color:var(--sub);font-size:14px}
+.plate{fill:var(--paper)}
 
-/* 共通の描き方 */
-.o{fill:var(--f);stroke:var(--os);stroke-width:var(--osw);stroke-linejoin:round}
-.ln{fill:none;stroke:var(--ln);stroke-width:var(--lnw);stroke-linecap:round;stroke-linejoin:round}
-.stem{fill:none;stroke:var(--ln);stroke-width:var(--stw);stroke-linecap:round}
-.det{fill:none;stroke:var(--det);stroke-width:var(--detw);stroke-linecap:round}
-.hatch{fill:none;stroke:var(--hatch);stroke-width:.8;stroke-linecap:round}
-.hl{fill:none;stroke:var(--hl);stroke-width:2;stroke-linecap:round}
-.steam{fill:none;stroke:var(--steam);stroke-width:var(--stmw);stroke-linecap:round}
-.hout{fill:none;stroke:var(--hout);stroke-width:11;stroke-linecap:round}
-.hin{fill:none;stroke:var(--hin);stroke-width:var(--hinw);stroke-linecap:round}
-.wash{fill:var(--wash)}
+/* 色の層 */
+.fills .o{fill:var(--f);stroke:none}
+.fills .ln{fill:none;stroke:var(--wood2);stroke-width:6;stroke-linecap:round}
+.fills .hout{fill:none;stroke:var(--cream);stroke-width:10;stroke-linecap:round}
+.fills .hl{fill:none;stroke:rgb(255 255 255/.7);stroke-width:2.2;stroke-linecap:round}
+.fills .wash{fill:var(--wash)}
+.fills :is(.lnin,.stem,.det,.hatch,.steam,.hin){display:none}
+/* ペンの層（白は下の色をそのまま見せる） */
+.lines{mix-blend-mode:multiply}
+.lines .o{fill:#fff;stroke:var(--pen);stroke-width:1.5;stroke-linejoin:round}
+.lines .ln{fill:none;stroke:var(--pen);stroke-width:6.4;stroke-linecap:round}
+.lines .lnin{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round}
+.lines .stem{fill:none;stroke:var(--pen);stroke-width:1.2;stroke-linecap:round}
+.lines .det{fill:none;stroke:var(--pen);stroke-width:1;stroke-linecap:round}
+.lines .hatch{fill:none;stroke:var(--pen);stroke-width:.7;stroke-linecap:round;opacity:.75}
+.lines .steam{fill:none;stroke:var(--pen);stroke-width:1.2;stroke-linecap:round}
+.lines .hout{fill:none;stroke:var(--pen);stroke-width:11;stroke-linecap:round}
+.lines .hin{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.lines :is(.hl,.wash){display:none}
 .c-red{--f:var(--red)}.c-green{--f:var(--green)}.c-wood{--f:var(--wood)}.c-wood2{--f:var(--wood2)}
 .c-metal{--f:var(--metal)}.c-cream{--f:var(--cream)}.c-foam{--f:var(--foam)}.c-coffee{--f:var(--coffee)}
 
-/* ペン画 */
-.t-pen{--red:var(--card);--green:var(--card);--wood:var(--card);--wood2:var(--card);--metal:var(--card);--cream:var(--card);--foam:var(--card);--coffee:var(--card);
---os:var(--ink);--osw:1.5;--ln:var(--ink);--lnw:2.2;--stw:1.2;--det:var(--ink);--detw:1;--hatch:var(--ink);--hl:transparent;
---steam:var(--ink);--stmw:1.2;--hout:var(--ink);--hin:var(--card);--hinw:8;--wash:transparent}
-.t-pen .c-coffee{--f:var(--ink)}
-/* 版画 */
-.t-block{--red:var(--acc);--green:var(--acc);--wood:var(--acc);--wood2:var(--acc);--metal:var(--acc);--cream:var(--acc);--foam:var(--card);--coffee:var(--acc);
---os:none;--osw:0;--ln:var(--acc);--lnw:6;--stw:2.4;--det:var(--card);--detw:2.2;--hatch:transparent;--hl:var(--card);
---steam:var(--acc);--stmw:3.6;--hout:var(--acc);--hin:transparent;--hinw:0;--wash:transparent}
-.t-block .art{filter:url(#rough)}
-/* 淡彩 */
-.t-wash{--red:var(--w-red);--green:var(--w-green);--wood:var(--w-wood);--wood2:var(--w-wood2);--metal:var(--w-metal);--cream:var(--w-cream);--foam:var(--w-foam);--coffee:var(--w-coffee);
---os:color-mix(in srgb,var(--ink) 55%,transparent);--osw:.9;--ln:var(--w-wood2);--lnw:3.2;--stw:1.4;--det:color-mix(in srgb,var(--ink) 45%,transparent);--detw:.8;
---hatch:transparent;--hl:rgb(255 255 255/.75);--steam:var(--w-steam);--stmw:2;--hout:color-mix(in srgb,var(--ink) 55%,transparent);--hin:var(--w-cream);--hinw:9;
---wash:color-mix(in srgb,var(--w-wood) 18%,transparent)}
-.t-wash .art{filter:url(#wobble)}
-/* フラット */
-.t-flat{--red:var(--f-red);--green:var(--f-green);--wood:var(--f-wood);--wood2:var(--f-wood2);--metal:var(--f-metal);--cream:var(--f-cream);--foam:var(--f-foam);--coffee:var(--f-coffee);
---os:none;--osw:0;--ln:var(--f-wood2);--lnw:6;--stw:2.4;--det:rgb(0 0 0/.16);--detw:2;--hatch:transparent;--hl:rgb(255 255 255/.55);
---steam:var(--f-metal);--stmw:4;--hout:var(--f-cream);--hin:transparent;--hinw:0;--wash:color-mix(in srgb,var(--f-green) 12%,transparent)}
+/* 淡彩：やさしい色をそのまま */
+.v-wash{--red:#D98A74;--green:#A9B486;--wood:#D3AD86;--wood2:#A97F5E;--metal:#C3BEB5;--cream:#F4ECDF;--foam:#FFFBF4;--coffee:#B08A69;--wash:rgb(214 190 160/.22)}
+/* 色鉛筆：紙目の粒が残る塗り */
+.v-pencil{--red:#C9644E;--green:#8E9C67;--wood:#C79567;--wood2:#99694A;--metal:#AFA99F;--cream:#EEE2CF;--foam:#FFFAF1;--coffee:#9A7151;--wash:rgb(201 170 130/.26)}
+.v-pencil .fills{filter:url(#grain)}
+/* 版ずれ：少しずれて重なる刷りの色 */
+.v-riso{--red:#D0654C;--green:#7F8E58;--wood:#D29B5B;--wood2:#9A6740;--metal:#A9A49A;--cream:#F0DFC4;--foam:#FFF7EA;--coffee:#9A6740;--wash:rgb(127 142 88/.16)}
+.v-riso .fills{filter:url(#speck)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
-  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.35 1.6" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.75" result="a"/>
+    <feComposite in="SourceGraphic" in2="a" operator="in"/>
+  </filter>
+  <filter id="speck" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="a"/>
+    <feComposite in="SourceGraphic" in2="a" operator="in"/>
+  </filter>
 </svg>
 
 <header class="band"><div class="wrap">
-  <h1>図鑑カード イラスト試作</h1>
-  <p>同じ 3 枚のカードを、4 つのタッチで描き分けました。どれがお好みか選んでください。混ぜ合わせ（例：ペン画の線に淡彩の色）も可能です。</p>
+  <h1>図鑑カード イラスト試作 第 2 案</h1>
+  <p>くっきりしたペン画の線はそのままに、色の塗り方を 3 通り試しました。どれも輪郭は揺らさず、ツルツルしすぎない質感にしています。</p>
 </div></header>
 
 <main id="tastes"></main>
 
-<footer class="band"><div class="wrap">カードの文章と日付は見本です。夜モードでの見え方は、表示を暗い配色に切り替えると確認できます。</div></footer>
+<footer class="band"><div class="wrap">カードの文章と日付は見本です。絵の部分は印刷物のように紙色の台に描いているので、夜モードでも同じ色味で見えます。</div></footer>
 
 <script>
 {
@@ -100,8 +100,9 @@ const cherry=(x,y)=>`<circle class="o c-red" cx="${x}" cy="${y}" r="10"/>
 const leaf=(x,y,r,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">
 <path class="o c-green" d="M0 0C12 -12 38 -14 56 0C38 14 12 12 0 0Z"/>
 <path class="det" d="M3 0L50 0M18 0L26 -7M30 0L38 -6M18 0L26 7M30 0L38 6"/></g>`;
+const tube=d=>`<path class="ln" d="${d}"/><path class="lnin" d="${d}"/>`;
 
-const kenya=`<path class="ln" d="M22 52C70 58 120 78 178 150"/>
+const kenya=`${tube("M22 52C70 58 120 78 178 150")}
 ${leaf(44,54,-35)}${leaf(104,82,-72)}${leaf(150,119,-22,.85)}
 <path class="stem" d="M81 69L75 84M81 69L91 86M81 69L83 98M128 98L121 114M128 98L138 111M128 98L130 128"/>
 ${cherry(74,88)}${cherry(92,90)}${cherry(83,104)}${cherry(120,118)}${cherry(139,115)}${cherry(130,132)}`;
@@ -114,7 +115,8 @@ const cappuccino=`<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
 <path class="hatch" d="M141 108L135 136M147 100L142 126M135 116L131 140M151 96L148 114"/>
 <path class="hl" d="M56 104C58 120 64 132 72 139"/>
 <ellipse class="o c-cream" cx="100" cy="90" rx="55" ry="14"/>
-<ellipse class="o c-foam" cx="100" cy="91" rx="48" ry="10.5"/>
+<ellipse class="o c-coffee" cx="100" cy="91" rx="48" ry="10.5"/>
+<ellipse class="o c-foam" cx="100" cy="91.5" rx="40" ry="8.5"/>
 <path class="o c-coffee" d="M100 98C90 93 85 88 93 85.5C97 84.5 99.5 86.5 100 88C100.5 86.5 103 84.5 107 85.5C115 88 110 93 100 98Z"/>
 <path class="steam" d="M86 70C78 60 94 52 86 40M106 68C98 58 114 50 106 36M124 72C118 64 130 58 124 50"/>`;
 
@@ -128,7 +130,7 @@ const mill=`<rect class="o c-wood2" x="50" y="166" width="100" height="9" rx="2"
 <path class="o c-metal" d="M66 92L134 92L124 74L76 74Z"/>
 <path class="det" d="M71 86L129 86"/><path class="hl" d="M82 78L76 89"/>
 <rect class="o c-metal" x="97" y="58" width="6" height="16"/>
-<path class="ln" d="M100 60L151 50"/>
+${tube("M100 60L151 50")}
 <circle class="o c-metal" cx="100" cy="60" r="6.5"/>
 <rect class="o c-wood2" x="145" y="31" width="12" height="22" rx="6"/>`;
 
@@ -138,13 +140,14 @@ const cards=[
  {art:mill,ser:"道具",name:"手回しミル",note:"豆は淹れる直前に挽くと、香りがよく立つ。",date:"2026.12.12"}
 ];
 const tastes=[
- {cls:"t-pen",name:"ペン画",note:"細い線と斜線の陰影。古い喫茶店のメニューの挿絵のような雰囲気。"},
- {cls:"t-block",name:"版画",note:"焙煎色の一色刷り。スタンプカードとの相性がよく、印を押したような手ざわり。"},
- {cls:"t-wash",name:"淡彩",note:"にじんだ淡い色と細い輪郭。水彩の絵はがきのようなやわらかさ。"},
- {cls:"t-flat",name:"フラット",note:"輪郭線なしの落ち着いた色面。小さく表示しても見分けやすい。"}
+ {cls:"v-wash",name:"ペン ＋ 淡彩",note:"線の内側をやさしい色で均一に。いちばん素直で、明るい印象。",off:""},
+ {cls:"v-pencil",name:"ペン ＋ 色鉛筆",note:"塗りに紙目の粒と筆圧のむらを残す。手描きのぬくもり。",off:""},
+ {cls:"v-riso",name:"ペン ＋ 版ずれ",note:"色を線から少しずらして刷ったような味わい。古い紙ものの雰囲気。",off:' transform="translate(2.6 2.2)"'}
 ];
 const svg=(t,c)=>`<svg class="${t.cls}" viewBox="0 0 200 200" role="img" aria-label="${c.name}（${t.name}）">
-<circle class="wash" cx="100" cy="104" r="78"/><g class="art">${c.art}</g></svg>`;
+<rect class="plate" width="200" height="200"/>
+<g class="fills"${t.off}><circle class="wash" cx="100" cy="104" r="78"/>${c.art}</g>
+<g class="lines">${c.art}</g></svg>`;
 document.getElementById("tastes").innerHTML=tastes.map(t=>`<section class="band"><div class="wrap">
 <div class="head"><h2>${t.name}</h2><p>${t.note}</p></div>
 <div class="grid">${cards.map(c=>`<article class="card">${svg(t,c)}
