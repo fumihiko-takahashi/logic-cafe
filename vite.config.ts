@@ -16,8 +16,8 @@ export default defineConfig(({ mode }) => {
           registerType: 'autoUpdate',
           includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
           manifest: {
-            name: 'Logic Cafe',
-            short_name: 'Logic Cafe',
+            name: 'Logic Cafe Travel',
+            short_name: 'Cafe Travel',
             description: '謎を解いて、世界のカフェをめぐる旅へ。大人がひと息つきながら頭をほぐす、静かなパズル集。',
             lang: 'ja',
             start_url: '.',
@@ -50,7 +50,7 @@ export default defineConfig(({ mode }) => {
         transformIndexHtml: (html: string) =>
           html.replace(
             '</head>',
-            '  <meta name="claude:search" content="Logic Cafe の動作確認版。ナンプレ、推理パズル、覆面算・虫食い算、ひらめき問題を遊べる、旅とカフェがテーマのパズル集。トップには「今いる街」のイラストと次の街までのスタンプ数が出る。解くたびにスタンプカードにスタンプが押され、カードが埋まると世界地図で次の街へ旅をして、ペン画に淡い色を付けたイラストの「コーヒー図鑑」（世界の街・世界のカフェメニュー・世界の豆）が集まる。" />\n' +
+            '  <meta name="claude:search" content="Logic Cafe Travel の動作確認版。ナンプレ、推理パズル、覆面算・虫食い算、ひらめき問題を遊べる、旅とカフェがテーマのパズル集。トップには「今いる街」のイラストと次の街までのスタンプ数が出る。解くたびにスタンプカードにスタンプが押され、カードが埋まると世界地図で次の街へ旅をして、ペン画に淡い色を付けたイラストの「旅のノート」（世界の街・世界のカフェメニュー・世界の豆）が集まる。" />\n' +
             '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@700&display=swap" />\n</head>',
           ),
       },

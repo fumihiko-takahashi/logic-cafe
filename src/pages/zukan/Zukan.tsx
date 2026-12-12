@@ -1,4 +1,4 @@
-// コーヒー図鑑（設計書 7 章）。入口は世界地図。
+// 旅のノート（設計書 7 章）。入口は世界地図。
 import '../../styles/art.css';
 import '../../styles/zukan.css';
 import type { ZukanView } from '../../app/router';

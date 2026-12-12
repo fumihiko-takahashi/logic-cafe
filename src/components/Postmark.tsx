@@ -36,15 +36,15 @@ export function Postmark({ top, bottom = 'LOGIC CAFE', class: cls }: { top: stri
 
 const LOGO_CUP_STYLE: CSSProperties = { color: 'var(--ink)', '--pm-cup': 'var(--surface)' };
 
-/** ヘッダー用の小さな印（文字なし。小さくてもつぶれない形） */
-export function PostmarkLogo() {
+/** ヘッダー用の小さな印（文字なし。小さくてもつぶれない形）。mono は色の付いた帯の上で使う 1 色版 */
+export function PostmarkLogo({ mono = false }: { mono?: boolean }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true">
-      <g fill="none" stroke="var(--stamp)">
+      <g fill="none" stroke={mono ? 'currentColor' : 'var(--stamp)'}>
         <circle cx="32" cy="32" r={MARK.outer} stroke-width={MARK.outerWidth} />
         <circle cx="32" cy="32" r={MARK.inner} stroke-width={MARK.innerWidth} />
       </g>
-      <g style={LOGO_CUP_STYLE}><Cup scale={MARK.cupScale} /></g>
+      {mono ? <Cup scale={MARK.cupScale} /> : <g style={LOGO_CUP_STYLE}><Cup scale={MARK.cupScale} /></g>}
     </svg>
   );
 }

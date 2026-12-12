@@ -73,19 +73,22 @@ export function App() {
   }
 
   return (
-    <>
+    <div class={`shell route-${route.name}${route.name === 'home' ? ' wide' : ''}`}>
       <header class="top">
-        <a class="brand" href={link()} aria-label="Logic Cafe トップへ">
+        <a class="brand" href={link()}>
           <PostmarkLogo />
-          <span>Logic Cafe</span>
+          <span>
+            Logic Cafe <span class="brand-sub">Travel</span>
+            <span class="sr-only">（トップへ）</span>
+          </span>
         </a>
         <nav>
-          <a class="icon-btn" href={link('zukan')} aria-label="コーヒー図鑑"><BookIcon /></a>
+          <a class="icon-btn" href={link('zukan')} aria-label="旅のノート"><BookIcon /></a>
           <a class="icon-btn" href={link('about')} aria-label="遊び方"><InfoIcon /></a>
           <a class="icon-btn" href={link('settings')} aria-label="設定"><SettingsIcon /></a>
         </nav>
       </header>
       <main>{page}</main>
-    </>
+    </div>
   );
 }

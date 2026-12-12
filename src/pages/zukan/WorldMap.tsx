@@ -1,4 +1,4 @@
-// 図鑑の世界地図。陸地の形は scripts/build-map.ts で作った 1 本のパス。
+// 旅のノートの世界地図。陸地の形は scripts/build-map.ts で作った 1 本のパス。
 // 訪れた街にピン、旅した順に点線、まだ訪れていない街は淡い点（名前は伏せる）。
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import map from '../../data/collection/world-map.json';
@@ -51,6 +51,27 @@ export function areaOfCity(lat: number, lon: number): string {
 }
 
 /** 押せる点：マウス・指・キーボード（Enter / スペース）のどれでも選べる */
+type LabelPos = { x: number; y: number; anchor: 'start' | 'end' | 'middle' };
+
+/** 街の名前の置き場所。右に置いて、ほかの名前や点と重なるなら左、それでも重なるなら下へ（u は画面 1px あたりの地図座標） */
+function placeLabels(items: { id: string; x: number; y: number; name: string }[], u: number): Map<string, LabelPos> {
+  const out = new Map<string, LabelPos>();
+  const boxes: [number, number, number, number][] = items.map(({ x, y }) => [x - 7 * u, y - 7 * u, x + 7 * u, y + 7 * u]);
+  const hits = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3]);
+  for (const it of [...items].sort((a, b) => a.x - b.x)) {
+    const w = it.name.length * 12 * u;
+    const options: [LabelPos, [number, number, number, number]][] = [
+      [{ x: 9 * u, y: 4 * u, anchor: 'start' }, [it.x + 9 * u, it.y - 9 * u, it.x + 9 * u + w, it.y + 5 * u]],
+      [{ x: -9 * u, y: 4 * u, anchor: 'end' }, [it.x - 9 * u - w, it.y - 9 * u, it.x - 9 * u, it.y + 5 * u]],
+      [{ x: 0, y: 19 * u, anchor: 'middle' }, [it.x - w / 2, it.y + 8 * u, it.x + w / 2, it.y + 22 * u]],
+    ];
+    const [pos, box] = options.find(([, b]) => !hits(b)) ?? options[0];
+    out.set(it.id, pos);
+    boxes.push(box);
+  }
+  return out;
+}
+
 function pressable(label: string, on: () => void, pressed?: boolean) {
   return {
     role: 'button' as const,
@@ -97,6 +118,19 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
   const route = [project(HOME.lon, HOME.lat), ...visited.map((c) => project(c.lon, c.lat))];
   const showNames = current.id !== 'world';
   const candidates = new Set(choose?.candidates ?? []);
+  // 出発地の文字は、名前を出している街が近くにあるときは出さない（重なって読めなくなるため）
+  const [hx, hy] = route[0];
+  const labelled = CITIES.filter((c) => candidates.has(c.id) || choose?.selected === c.id).map((c) => project(c.lon, c.lat));
+  const homeLabel = showNames && visited.length === 0 && !labelled.some(([x, y]) => Math.hypot(x - hx, y - hy) / u < 60);
+  const named = showNames
+    ? CITIES.filter((c) => state.owned.has(c.id) || candidates.has(c.id) || choose?.selected === c.id)
+      .map((c) => { const [x, y] = project(c.lon, c.lat); return { id: c.id, x, y, name: c.name }; })
+    : [];
+  const labels = placeLabels(named, u);
+  const Name = ({ id, name }: { id: string; name: string }) => {
+    const l = labels.get(id);
+    return l ? <text class="name" x={l.x} y={l.y} text-anchor={l.anchor} style={{ fontSize: `${12 * u}px` }}>{name}</text> : null;
+  };
 
   return (
     <div class="worldmap">
@@ -116,7 +150,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
         {/* 出発地 */}
         <g transform={`translate(${route[0][0]} ${route[0][1]})`}>
           <rect class="home" x={-4 * u} y={-4 * u} width={8 * u} height={8 * u} style={{ strokeWidth: 1.4 * u }} />
-          {showNames && visited.length === 0 && <text class="name" x={7 * u} y={4 * u} style={{ fontSize: `${11 * u}px` }}>出発地</text>}
+          {homeLabel && <text class="name" x={0} y={16 * u} text-anchor="middle" style={{ fontSize: `${11 * u}px` }}>出発地</text>}
         </g>
         {/* まだ訪れていない街 */}
         {CITIES.filter((c) => !state.owned.has(c.id)).map((c) => {
@@ -128,10 +162,8 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
             <g key={c.id} transform={`translate(${x} ${y})`} class={`dot${isCand ? ' cand' : ''}${selected ? ' sel' : ''}${selectable ? ' tap' : ''}`}
               {...(selectable ? pressable(`${c.name}（${c.country}）を行き先に選ぶ`, () => choose!.onSelect(c.id), selected) : { 'aria-hidden': true })}>
               {selectable && <circle class="hit" r={14 * u} />}
-              <circle r={(isCand || selected ? 6 : choose?.free ? 4.5 : 3) * u} style={{ strokeWidth: 1.4 * u }} />
-              {(isCand || selected) && showNames && (
-                <text class="name" x={9 * u} y={4 * u} style={{ fontSize: `${12 * u}px` }}>{c.name}</text>
-              )}
+              <circle r={(isCand || selected ? 6 : choose?.free ? 5 : 3) * u} style={{ strokeWidth: 1.4 * u }} />
+              {(isCand || selected) && <Name id={c.id} name={c.name} />}
             </g>
           );
         })}
@@ -145,7 +177,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
               {onOpenCity && <circle class="hit" r={14 * u} />}
               {here && <circle class="ring" r={11 * u} style={{ strokeWidth: 1.4 * u }} />}
               <circle r={6 * u} style={{ strokeWidth: 1.8 * u }} />
-              {showNames && <text class="name" x={9 * u} y={4 * u} style={{ fontSize: `${12 * u}px` }}>{c.name}</text>}
+              <Name id={c.id} name={c.name} />
             </g>
           );
         })}

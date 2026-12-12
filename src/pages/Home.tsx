@@ -6,6 +6,7 @@ import { GenreIcon } from '../components/icons';
 import { todayString } from '../lib/date';
 import { useProgress } from '../progress/useProgress';
 import { JourneyCard } from '../components/JourneyCard';
+import { Ticket } from '../components/Ticket';
 
 export function Home() {
   const d = useData();
@@ -18,17 +19,19 @@ export function Home() {
 
   return (
     <div class="page home">
-      <h1 class="sr-only">Logic Cafe トップ</h1>
+      <h1 class="sr-only">Logic Cafe Travel トップ</h1>
       <p class="tagline">謎を解いて、世界のカフェをめぐる旅へ。</p>
+      {/* 広い画面では 2 列（左：今いる街・スタンプカード、右：パズル）。並び順は狭い画面と同じまま、CSS の grid で置き場所だけ変える */}
       <section class="section journey-section">
         <div class="section-head">
           <h2>今いる街</h2>
-          <a class="more" href={link('zukan')}>地図を開く ›</a>
+          <a class="more" href={link('zukan')}>旅のノート ›</a>
         </div>
         <JourneyCard coll={coll} stampsOnCard={card.current.length} />
+        <Ticket coll={coll} />
       </section>
 
-      <section class="section">
+      <section class="section puzzles-section">
         <h2>パズルを選ぶ</h2>
         <div class="menu-grid">
           {GENRES.map((g) => (
@@ -46,7 +49,7 @@ export function Home() {
         </div>
       </section>
 
-      <section class="section">
+      <section class="section daily-section">
         <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
           <div class="card daily">
@@ -70,7 +73,7 @@ export function Home() {
         )}
       </section>
 
-      <section class="section">
+      <section class="section stamps-section">
         <div class="section-head">
           <h2>スタンプカード</h2>
           <a class="more" href={link('stamps')}>すべて見る ›</a>
@@ -78,12 +81,11 @@ export function Home() {
         <a class="stampcard-link" href={link('stamps')}>
           <StampCardView stamps={card.current} number={card.completed + 1} />
         </a>
-        <p class="lead" style={{ marginTop: '10px' }}>
+        <p class="lead stamps-total">
           これまでに押したスタンプ {all.length} 個
-          {card.completed > 0 && `・埋まったカード ${card.completed} 枚`}
+          {card.completed > 0 && `・埋まったスタンプカード ${card.completed} 枚`}
         </p>
       </section>
-
     </div>
   );
 }

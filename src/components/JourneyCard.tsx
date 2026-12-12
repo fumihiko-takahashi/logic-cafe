@@ -36,14 +36,14 @@ export function JourneyCard({ coll, stampsOnCard }: { coll: CollectionState; sta
           <span>{city ? city.country : '出発地'}</span>
         </p>
         {coll.tickets > 0 ? (
-          <p class="journey-next go">次の行き先を選べます ›</p>
+          <p class="journey-next go">旅のきっぷがあります</p>
         ) : (
           <p class="journey-next">
-            {city ? '次の街へ' : '最初の旅へ'}：スタンプあと <strong>{left}</strong> 個
+            {city ? '次の街まで' : '最初の旅まで'} <span class="nowrap">スタンプ <strong>{left}</strong> 個</span>
           </p>
         )}
         <p class="journey-menu">
-          {region?.name}のカフェメニュー {regionGot} / {regionMenus.length}
+          {region?.name}のメニュー <span class="nowrap">{regionGot} / {regionMenus.length}</span>
         </p>
       </div>
     </a>

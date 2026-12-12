@@ -14,10 +14,10 @@ export function Beans() {
   const unseen = useUnseen(state);
   return (
     <div class="page">
-      <Back to="zukan">コーヒー図鑑に戻る</Back>
+      <Back to="zukan">旅のノートに戻る</Back>
       <h1 class="page-title">{SERIES_NAME.beans}</h1>
       <p class="lead">
-        パズルと難しさの組み合わせごとに、初めて解いた問題が 3 問・10 問・20 問になると 1 枚ずつ加わります。
+        パズルと難しさの組み合わせごとに、初めて解いた問題が {BEAN_TIERS.map((t) => `${t} 問`).join('・')}になると 1 枚ずつ加わります。
         推理パズルとひらめき問題は今のところ各 10 問なので、20 問の段階は問題を追加しながら開放していきます。
       </p>
       {GENRES.map((g) => (

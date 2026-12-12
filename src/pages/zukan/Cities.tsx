@@ -11,7 +11,7 @@ export function Cities() {
   const left = CITIES.length - state.cities.length;
   return (
     <div class="page">
-      <Back to="zukan">コーヒー図鑑に戻る</Back>
+      <Back to="zukan">旅のノートに戻る</Back>
       <h1 class="page-title">{SERIES_NAME.city}</h1>
       <p class="lead">旅した順に並んでいます。スタンプカードが 1 枚埋まるごとに、地図から次の行き先を選べます。</p>
       <div class="zukan-grid wide">

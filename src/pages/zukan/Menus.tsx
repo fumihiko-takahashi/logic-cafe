@@ -10,16 +10,22 @@ export function Menus() {
   const state = useCollection();
   const unseen = useUnseen(state);
   const dateOf = new Map(state.menus.map((m) => [m.id, m.date]));
+  // 手に入れたメニューがなく、今いる地域でもない地域は 1 行にまとめる
+  const regions = REGIONS.map((r) => ({ region: r, items: MENUS.filter((m) => m.region === r.id) })).filter((x) => x.items.length > 0);
+  const isStarted = (id: string, items: { id: string }[]) => id === state.here.region || items.some((m) => dateOf.has(m.id));
+  const started = regions.filter((x) => isStarted(x.region.id, x.items));
+  const untouched = regions.filter((x) => !isStarted(x.region.id, x.items)).map((x) => ({ name: x.region.name, count: x.items.length }));
   return (
     <div class="page">
-      <Back to="zukan">コーヒー図鑑に戻る</Back>
+      <Back to="zukan">旅のノートに戻る</Back>
       <h1 class="page-title">{SERIES_NAME.menu}</h1>
       <p class="lead">
         各スタンプカードの {MENU_STAMP} 個目のスタンプで 1 枚。今いる街の地域のメニューから、決まった順に加わります（集め終えた地域は、近い地域から）。
       </p>
-      {REGIONS.map((r) => {
-        const items = MENUS.filter((m) => m.region === r.id);
-        if (items.length === 0) return null;
+      {untouched.length > 0 && (
+        <p class="lead">まだ訪れていない地域：{untouched.map((r) => r.name).join('・')}（各 {untouched[0].count} 種）</p>
+      )}
+      {started.map(({ region: r, items }) => {
         const got = items.filter((m) => dateOf.has(m.id)).length;
         const done = regionComplete(r.id, state.owned);
         return (

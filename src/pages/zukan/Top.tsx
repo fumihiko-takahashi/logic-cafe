@@ -16,7 +16,7 @@ export function Top() {
   return (
     <div class="page">
       <Back>トップに戻る</Back>
-      <h1 class="page-title">コーヒー図鑑</h1>
+      <h1 class="page-title">旅のノート</h1>
       <p class="lead">
         スタンプカードが 1 枚埋まるごとに、地図から次の行き先を選んで旅に出られます。旅先では、その土地のカフェメニューも集まります。
       </p>
@@ -47,7 +47,7 @@ export function Top() {
           <SeriesLink to="zukan/menus" name={SERIES_NAME.menu} have={state.menus.length} total={MENUS.length}
             fresh={count(state.menus.map((m) => m.id))} sub={`各カードの ${MENU_STAMP} 個目のスタンプで 1 枚`} />
           <SeriesLink to="zukan/beans" name={SERIES_NAME.beans} have={state.beans.length} total={BEANS.length}
-            fresh={count(state.beans.map((b) => b.id))} sub={`パズルと難しさごとに ${BEAN_TIERS.join("・")} 問`} />
+            fresh={count(state.beans.map((b) => b.id))} sub={`パズルと難しさごとに ${BEAN_TIERS.join('・')} 問`} />
         </div>
         {state.menusWaiting > 0 && (
           <p class="lead" style={{ marginTop: '10px' }}>
@@ -56,7 +56,7 @@ export function Top() {
         )}
         {state.menusHeld > 0 && (
           <p class="lead" style={{ marginTop: '10px' }}>
-            今あるメニューはすべて集まりました。{state.menusHeld} 枚分をお預かりしていて、メニューが追加されたときにお渡しします。
+            今あるメニューはすべて集まりました。あと {state.menusHeld} 枚分は、メニューが追加されたときに加わります。
           </p>
         )}
       </section>

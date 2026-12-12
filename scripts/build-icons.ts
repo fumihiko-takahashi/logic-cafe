@@ -11,11 +11,13 @@ const cup = (scale: number, width: number, steamWidth: number) => `<g transform=
 <path d="${CUP.handle}" fill="none" stroke="#3B2F2A" stroke-width="${width}" stroke-linecap="round"/>
 <path d="${CUP.steam}" fill="none" stroke="#6B4F3A" stroke-width="${steamWidth}" stroke-linecap="round"/></g>`;
 
-// 文字入りの消印（ホーム画面のアイコン）
+// 文字入りの消印（ホーム画面のアイコン）。上に LOGIC CAFE、下に TRAVEL
 const stamp = `<circle cx="32" cy="32" r="${STAMP.outer}" fill="none" stroke="${STAMP_RED}" stroke-width="2.6"/>
 <circle cx="32" cy="32" r="${STAMP.inner}" fill="none" stroke="${STAMP_RED}" stroke-width="1.4"/>
 <path id="arc" d="${STAMP.topArc}" fill="none"/>
 <text font-family="Georgia,'Times New Roman',serif" font-size="4.6" letter-spacing="1.4" fill="${STAMP_RED}" font-weight="bold"><textPath href="#arc" startOffset="50%" text-anchor="middle">LOGIC CAFE</textPath></text>
+<path id="arc2" d="${STAMP.bottomArc}" fill="none"/>
+<text font-family="Georgia,'Times New Roman',serif" font-size="4.2" letter-spacing="1.6" fill="${STAMP_RED}" font-weight="bold"><textPath href="#arc2" startOffset="50%" text-anchor="middle">TRAVEL</textPath></text>
 ${STAMP.dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="${STAMP_RED}"/>`).join('')}
 ${cup(STAMP.cupScale, 3, 2.5)}`;
 // 文字なしの小さな印（favicon）

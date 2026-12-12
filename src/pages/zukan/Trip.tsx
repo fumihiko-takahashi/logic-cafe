@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { travelTo } from '../../store/store';
 import { navigate } from '../../app/router';
 import { Back } from '../../components/parts';
@@ -16,24 +16,29 @@ export function Trip() {
   const stampsOnCard = card.current.length;
   const [free, setFree] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const confirmRef = useRef<HTMLDivElement>(null);
+  const select = (id: string) => {
+    setSelected(id);
+    confirmRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
   const cands = tripCandidates(state);
   const [area, setArea] = useState(() => areaOfCity(state.here.lat, state.here.lon));
 
   if (state.tickets === 0) {
     return (
       <div class="page">
-        <Back to="zukan">コーヒー図鑑に戻る</Back>
+        <Back to="zukan">旅のノートに戻る</Back>
         <h1 class="page-title">次の行き先</h1>
-        <p class="lead">スタンプカードが 1 枚埋まると、次の行き先を選べます。今のカードはあと {STAMPS_PER_CARD - stampsOnCard} 個です。</p>
+        <p class="lead">スタンプカードが 1 枚埋まると、次の行き先を選べます。今のスタンプカードはあと {STAMPS_PER_CARD - stampsOnCard} 個です。</p>
       </div>
     );
   }
   if (unvisitedCities(state).length === 0) {
     return (
       <div class="page">
-        <Back to="zukan">コーヒー図鑑に戻る</Back>
+        <Back to="zukan">旅のノートに戻る</Back>
         <h1 class="page-title">次の行き先</h1>
-        <p class="lead">今ある街はすべて訪れました。新しい街が追加されたら、お預かりしている {state.tickets} 回分の旅に出られます。</p>
+        <p class="lead">今ある街はすべて訪れました。旅のきっぷが {state.tickets} 枚たまっています。新しい街が追加されたら使えます。</p>
       </div>
     );
   }
@@ -48,15 +53,20 @@ export function Trip() {
 
   return (
     <div class="page">
-      <Back to="zukan">コーヒー図鑑に戻る</Back>
+      <Back to="zukan">旅のノートに戻る</Back>
       <h1 class="page-title">次の行き先を選ぶ</h1>
-      <p class="lead">今いる場所（{state.here.name}）から近い街を 3 つ選びました。地図からほかの街を自由に選ぶこともできます。</p>
+      <p class="lead">今いる場所（{state.here.name}）から近い街を 3 つ選びました。「地図から選ぶ」で、ほかの街も選べます。</p>
 
       <section class="section">
+        <span class="seg trip-mode" role="group" aria-label="行き先の選び方">
+          <button aria-pressed={!free} onClick={() => setFree(false)}>近くの街から</button>
+          <button aria-pressed={free} onClick={() => setFree(true)}>地図から選ぶ</button>
+        </span>
+        {free && <p class="lead map-note">地図の点を押すと、その街を選べます。</p>}
         <div class="list">
           {cands.map((c) => (
             <button key={c.id} class={`item trip-item${selected === c.id ? ' on' : ''}`} aria-pressed={selected === c.id}
-              onClick={() => { setSelected(c.id); setArea(areaOfCity(c.lat, c.lon)); }}>
+              onClick={() => { select(c.id); setArea(areaOfCity(c.lat, c.lon)); }}>
               <span>
                 <span class="name">{c.name}</span>
                 <span class="meta">　{c.country}</span>
@@ -67,25 +77,21 @@ export function Trip() {
         </div>
       </section>
 
-      <section class="section">
-        <WorldMap state={state} area={area} onArea={setArea}
-          choose={{ candidates: cands.map((c) => c.id), free, selected, onSelect: setSelected }} />
-        <label class="free-toggle">
-          <input type="checkbox" checked={free} onChange={(e) => setFree(e.currentTarget.checked)} />
-          地図から自由に選ぶ（淡い点を押すと選べます）
-        </label>
-      </section>
-
-      <div class={`card trip-confirm${sel ? '' : ' empty'}`} aria-live="polite">
+      <div ref={confirmRef} class={`card trip-confirm${sel ? '' : ' empty'}`} aria-live="polite">
         {sel ? (
           <>
             <p><strong>{sel.name}</strong>（{sel.country}）へ旅立ちます。</p>
-            <button class="btn" onClick={go}>ここへ行く</button>
+            <button class="btn" onClick={go}>この街へ行く</button>
           </>
         ) : (
           <p class="lead">行き先を選んでください。</p>
         )}
       </div>
+
+      <section class="section">
+        <WorldMap state={state} area={area} onArea={setArea}
+          choose={{ candidates: cands.map((c) => c.id), free, selected, onSelect: select }} />
+      </section>
     </div>
   );
 }

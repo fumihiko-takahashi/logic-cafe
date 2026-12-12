@@ -253,8 +253,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <div class="tools">
             <button aria-pressed={memo} onClick={() => setMemo((m) => !m)}>メモ</button>
             <button onClick={erase}>消す</button>
-            <button onClick={undo} disabled={!past.length}>戻す</button>
-            <button onClick={redo} disabled={!future.length}>進める</button>
+            <button onClick={undo} disabled={!past.length}>元に戻す</button>
+            <button onClick={redo} disabled={!future.length}>やり直す</button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
             <button class="btn ghost" onClick={askHint}>
