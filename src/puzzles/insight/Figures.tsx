@@ -64,8 +64,8 @@ const SEG_POS: Record<Seg, [number, number, number, number]> = {
 function Stick({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#D9B98C" stroke-width="5" stroke-linecap="round" />
-      <circle cx={x1 < x2 || y1 < y2 ? x1 : x2} cy={x1 < x2 || y1 < y2 ? y1 : y2} r="3.6" fill="#B5523B" />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--match, #D9B98C)" stroke-width="5" stroke-linecap="round" />
+      <circle cx={x1 < x2 || y1 < y2 ? x1 : x2} cy={x1 < x2 || y1 < y2 ? y1 : y2} r="3.6" fill="var(--match-head, #B5523B)" />
     </g>
   );
 }

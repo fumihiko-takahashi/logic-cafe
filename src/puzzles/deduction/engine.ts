@@ -1,5 +1,6 @@
 // 推理パズル（正直者と嘘つき・犯人探し）の判定エンジン。
 // 証言を小さな論理式で表し、ありうる世界を総当たりして答えが一つに決まるかを調べる。
+import type { Roast } from '../types';
 
 export type Expr =
   | { liar: string }
@@ -27,7 +28,7 @@ export interface Statement {
 export interface DeductionPuzzle {
   id: string;
   title: string;
-  roast: 'light' | 'medium' | 'dark';
+  roast: Roast;
   estMinutes: number;
   story: string;
   people: Person[];

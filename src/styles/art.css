@@ -2,7 +2,7 @@
    同じ絵を 2 回重ねて描く：下の .fills は色だけ、上の .lines はペンの線だけ（白は乗算で消える）。
    絵の部分は印刷物のように紙色の台に描くので、暗い画面でも同じ色味で見える。 */
 .art { display: block; width: 100%; height: auto; border-radius: 3px; }
-.art .plate { fill: #F8F2E8; }
+.art .plate { fill: var(--plate); }
 
 .art {
   --sky: #D3E0E2; --dusk: #EED6BE; --water: #AFC7C8; --sea: #9DB9C4;

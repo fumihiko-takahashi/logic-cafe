@@ -5,7 +5,7 @@ import { Art } from './Art';
 import { Postmark } from './Postmark';
 import { link } from '../app/router';
 import { loadPlaceArt } from '../collection/placeArt';
-import { MENUS, cityById, regionById } from '../collection/data';
+import { HOME, MENUS, cityById, regionById } from '../collection/data';
 import { STAMPS_PER_CARD } from '../progress/rules';
 import type { CollectionState } from '../progress/collection';
 
@@ -28,22 +28,22 @@ export function JourneyCard({ coll, stampsOnCard }: { coll: CollectionState; sta
     <a class="card card-link journey" href={link(to)}>
       <div class="journey-photo">
         <div class="journey-art">{art && <Art markup={art} wide label={city ? `${city.name}の風景` : '旅の支度をしたテーブル'} />}</div>
-        <Postmark class="journey-pm" top={(city?.id ?? 'tokyo').replace(/-/g, ' ').toUpperCase()} />
+        <Postmark class="journey-pm" top={(city?.id ?? HOME.id).replace(/-/g, ' ').toUpperCase()} />
       </div>
       <div class="journey-body">
         <p class="journey-place">
-          <strong>{city ? city.name : '東京'}</strong>
+          <strong>{city ? city.name : HOME.name}</strong>
           <span>{city ? city.country : '出発地'}</span>
         </p>
         {coll.tickets > 0 ? (
-          <p class="journey-next go">次の行き先を選べます ›</p>
+          <p class="journey-next go">旅のきっぷがあります</p>
         ) : (
           <p class="journey-next">
-            {city ? '次の街へ' : '最初の旅へ'}：スタンプあと <strong>{left}</strong> 個
+            {city ? '次の街まで' : '最初の旅まで'} <span class="nowrap">スタンプ <strong>{left}</strong> 個</span>
           </p>
         )}
         <p class="journey-menu">
-          {region?.name}のカフェメニュー {regionGot} / {regionMenus.length}
+          {region?.name}のメニュー <span class="nowrap">{regionGot} / {regionMenus.length}</span>
         </p>
       </div>
     </a>

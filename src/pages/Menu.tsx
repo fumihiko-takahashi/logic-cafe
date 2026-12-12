@@ -8,7 +8,7 @@ import { NotFound } from './NotFound';
 import type { SaveData } from '../store/storage';
 
 function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
-  if (isSolved(d, m.id)) return <span class="status solved">☕ 解きました</span>;
+  if (isSolved(d, m.id)) return <span class="status solved">解きました</span>;
   if (d.inProgress[m.id]) return <span class="status">途中から</span>;
   return <span class="status">目安 {m.estMinutes} 分</span>;
 }
@@ -44,7 +44,7 @@ function Generator({ g }: { g: Genre }) {
               <br />
               <span class="meta">{gen.note[r]}</span>
             </span>
-            <span class="status">はじめる</span>
+            <span class="status">はじめる ›</span>
           </button>
         ))}
       </div>

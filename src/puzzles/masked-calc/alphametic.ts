@@ -1,10 +1,11 @@
 // 覆面算：同じ文字には同じ数字、違う文字には違う数字が入る足し算。
 // 文字はカタカナ一字ずつ（「ー」も一つの文字として扱う）。先頭の文字は 0 にならない。
+import type { Roast } from '../types';
 
 export interface Alphametic {
   id: string;
   title: string;
-  roast: 'light' | 'medium' | 'dark';
+  roast: Roast;
   estMinutes: number;
   addends: string[];
   result: string;

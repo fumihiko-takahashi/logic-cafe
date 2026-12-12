@@ -1,11 +1,12 @@
 import { useState } from 'preact/hooks';
 import data from '../../data/puzzles/deduction.json';
 import { answerKey, uniqueAnswer, solveWorlds, type DeductionPuzzle } from './engine';
+import { HintActions, HintList } from '../../components/Hints';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 
-export const deductionPuzzles = data as DeductionPuzzle[];
+const deductionPuzzles = data as DeductionPuzzle[];
 
-export function findDeduction(id: string): DeductionPuzzle | undefined {
+function findDeduction(id: string): DeductionPuzzle | undefined {
   return deductionPuzzles.find((p) => p.id === id);
 }
 
@@ -14,7 +15,7 @@ function meta(id: string): PuzzleMeta | undefined {
   return p && { id: p.id, genre: 'deduction', title: p.title, roast: p.roast, estMinutes: p.estMinutes };
 }
 
-export function deductionList(roast?: Roast): PuzzleMeta[] {
+function deductionList(roast?: Roast): PuzzleMeta[] {
   return deductionPuzzles.filter((p) => !roast || p.roast === roast).map((p) => meta(p.id)!);
 }
 
@@ -25,6 +26,11 @@ interface State {
   hints: number;
 }
 
+const isState = (v: unknown): v is State => {
+  const s = v as State | null;
+  return !!s && typeof s === 'object' && !!s.marks && typeof s.marks === 'object' && (s.choice === null || typeof s.choice === 'string') && Number.isInteger(s.hints);
+};
+
 function correctKey(p: DeductionPuzzle): string {
   // データはテストで一意解を確認済み。念のため実行時にも求める
   return uniqueAnswer(p) ?? answerKey(p, solveWorlds(p)[0]);
@@ -32,7 +38,7 @@ function correctKey(p: DeductionPuzzle): string {
 
 function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const p = findDeduction(id);
-  const init = (saved as State | undefined) ?? { marks: {}, choice: null, hints: 0 };
+  const init = (isState(saved) ? saved : { marks: {}, choice: null, hints: 0 });
   const [st, setSt] = useState<State>(init);
   const [wrong, setWrong] = useState(false);
   if (!p) return <p>この問題は見つかりませんでした。</p>;
@@ -107,24 +113,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         </div>
       )}
 
-      {st.hints > 0 && (
-        <div class="hints">
-          {p.hints.slice(0, st.hints).map((h, i) => (
-            <p class="hint" key={i}>
-              <b>ヒント {i + 1}</b>
-              {h}
-            </p>
-          ))}
-        </div>
-      )}
+      <HintList hints={p.hints} used={st.hints} />
 
       {!solved && (
-        <div class="actions">
+        <HintActions used={st.hints} onHint={() => set({ ...st, hints: st.hints + 1 })}>
           <button class="btn" disabled={!ready} onClick={check}>答え合わせ</button>
-          <button class="btn ghost" disabled={st.hints >= 3} onClick={() => set({ ...st, hints: st.hints + 1 })}>
-            {st.hints === 0 ? 'ヒントを見る' : st.hints < 3 ? 'もう少しヒントを' : 'ヒントは以上です'}
-          </button>
-        </div>
+        </HintActions>
       )}
       {wrong && <p class="notice" role="status" style={{ marginTop: '12px' }}>惜しいところです。もう一度、証言を順に確かめてみましょう。</p>}
     </div>

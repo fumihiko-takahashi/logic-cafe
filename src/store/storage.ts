@@ -1,4 +1,4 @@
-import type { GenreId, Roast } from '../puzzles/types';
+import { ROASTS, type GenreId, type Roast } from '../puzzles/types';
 
 export interface SolveRecord {
   puzzleId: string;
@@ -39,18 +39,50 @@ export function defaultData(): SaveData {
   };
 }
 
-/** 読み込んだ JSON を今の形にそろえる。形が変わったときはここで移行する */
+const GENRE_IDS: readonly GenreId[] = ['nanpure', 'deduction', 'masked', 'insight'];
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+function isSolve(v: unknown): v is SolveRecord {
+  if (!isObject(v)) return false;
+  return typeof v.puzzleId === 'string'
+    && GENRE_IDS.includes(v.genre as GenreId)
+    && ROASTS.includes(v.roast as Roast)
+    && typeof v.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date)
+    && typeof v.hintsUsed === 'number'
+    && typeof v.daily === 'boolean';
+}
+
+/** 設定は 1 項目ずつ確かめ、知らない値は初期値に戻す */
+function normalizeSettings(raw: unknown): Settings {
+  const base = defaultData().settings;
+  if (!isObject(raw)) return base;
+  const pick = <K extends keyof Settings>(key: K, allowed: readonly Settings[K][]): Settings[K] =>
+    allowed.includes(raw[key] as Settings[K]) ? (raw[key] as Settings[K]) : base[key];
+  return {
+    theme: pick('theme', ['auto', 'day', 'night']),
+    fontScale: pick('fontScale', [1, 1.15, 1.3]),
+    nanpureMistakeHighlight: pick('nanpureMistakeHighlight', [true, false]),
+    sound: pick('sound', [true, false]),
+  };
+}
+
+/** 書き出したデータらしい形か（設定画面の読み込みで、まったく別の文字を受け付けないため） */
+export function looksLikeSave(raw: unknown): boolean {
+  return isObject(raw) && raw.version === 1 && Array.isArray(raw.solves);
+}
+
+/** 読み込んだ JSON を今の形にそろえる。壊れた項目は捨てる。形が変わったときはここで移行する */
 export function normalize(raw: unknown): SaveData {
   const base = defaultData();
-  if (!raw || typeof raw !== 'object') return base;
-  const r = raw as Partial<SaveData>;
+  if (!isObject(raw)) return base;
   return {
     version: 1,
-    settings: { ...base.settings, ...(r.settings ?? {}) },
-    solves: Array.isArray(r.solves) ? r.solves : [],
-    inProgress: r.inProgress && typeof r.inProgress === 'object' ? r.inProgress : {},
-    journey: Array.isArray(r.journey) ? r.journey : [],
-    seenCards: Array.isArray(r.seenCards) ? r.seenCards : [],
+    settings: normalizeSettings(raw.settings),
+    solves: Array.isArray(raw.solves) ? raw.solves.filter(isSolve) : [],
+    inProgress: isObject(raw.inProgress) ? raw.inProgress : {},
+    journey: isStringArray(raw.journey) ? raw.journey : [],
+    seenCards: isStringArray(raw.seenCards) ? raw.seenCards : [],
   };
 }
 

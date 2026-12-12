@@ -1,4 +1,4 @@
-# Logic Cafe
+# Logic Cafe Travel
 
 謎を解いて、世界のカフェをめぐる旅へ。大人がひと息つきながら頭をほぐす、静かなパズル集。
 
@@ -8,12 +8,17 @@
 
 ```bash
 npm install
-npm run dev
-npm test
-npm run build
+npm run dev              # 開発サーバー
+npm test                 # Vitest（tests/）
+npm run build            # 型チェック ＋ 本番ビルド
+npm run preview          # ビルドした結果の確認
+npm run build:artifact   # 確認用アーティファクト向けビルド（フォントは Google Fonts）
+npm run map              # 世界地図データ（world-map.json）を作り直す
+npm run icons            # アプリのアイコン（public/icons/）と public/favicon.svg を作る
+npm run art-sheet        # 旅のノートイラストを並べて撮影する（下の「旅のノートのカードを足す」参照）
 ```
 
-## 図鑑のカードを足す
+## 旅のノートのカードを足す
 
 - 街：`src/data/collection/cities.json` に 1 件、`src/data/collection/city-art/<id>.svg` にイラストを 1 枚
 - メニュー：`src/data/collection/menus.json` に 1 件、`src/data/collection/menu-art/<id>.svg` にイラストを 1 枚

@@ -1,11 +1,12 @@
 import type { ComponentChildren } from 'preact';
-import { ROAST_LABEL, type Roast } from '../puzzles/types';
-import { BackIcon, Bean, CupLogo, StampMark } from './icons';
+import { ROASTS, ROAST_LABEL, type Roast } from '../puzzles/types';
+import { BackIcon, Bean, StampMark } from './icons';
+import { PostmarkLogo } from './Postmark';
 import { link } from '../app/router';
 import { STAMPS_PER_CARD, seasonOf, type Stamp } from '../progress/rules';
 
 export function RoastBadge({ roast }: { roast: Roast }) {
-  const n = roast === 'light' ? 1 : roast === 'medium' ? 2 : 3;
+  const n = ROASTS.indexOf(roast) + 1;
   return (
     <span class="roast">
       <span class="beans">
@@ -25,12 +26,21 @@ export function Back({ to = '', children }: { to?: string; children: ComponentCh
   );
 }
 
+/** 消印ごとの傾き（-14〜14°）。問題 ID から決めるので、開くたびに変わらない */
+function tiltOf(id: string): number {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  return (Math.abs(h) % 29) - 14;
+}
+
 export function StampSlot({ stamp, fresh = false, half = false }: { stamp?: Stamp; fresh?: boolean; half?: boolean }) {
   return (
     <div class={`slot${stamp ? ' on' : ''}${half && !stamp ? ' half' : ''}`}>
       {stamp && (
         <span class={`stamp${stamp.daily ? ' gold' : ''}${fresh ? ' fresh' : ''}`}>
-          <StampMark genre={stamp.genre} />
+          <span class="stamp-ink" style={{ transform: `rotate(${tiltOf(stamp.puzzleId)}deg)` }}>
+            <StampMark genre={stamp.genre} date={stamp.date} />
+          </span>
         </span>
       )}
     </div>
@@ -43,10 +53,10 @@ export function StampCardView({ stamps, number, freshId }: { stamps: Stamp[]; nu
     <div class={`stampcard season-${season}`}>
       <header>
         <span class="brand">
-          <CupLogo />
-          Logic Cafe
+          <PostmarkLogo mono />
+          スタンプカード
         </span>
-        <span class="no">STAMP CARD No.{number}</span>
+        <span class="no">{number} 枚目</span>
       </header>
       <div class="slots">
         {Array.from({ length: STAMPS_PER_CARD }, (_, i) => (
@@ -54,7 +64,7 @@ export function StampCardView({ stamps, number, freshId }: { stamps: Stamp[]; nu
         ))}
       </div>
       <footer>
-        <span>1 問解くごとにスタンプ 1 個</span>
+        <span>5 個目でメニュー、10 個で旅のきっぷ</span>
         <span class="count">{stamps.length} / {STAMPS_PER_CARD}</span>
       </footer>
     </div>

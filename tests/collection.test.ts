@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BEANS, BEAN_TIERS, CITIES, MENUS, REGIONS, menuById } from '../src/collection/data';
+import { BEANS, BEAN_TIERS, CITIES, HOME, MENUS, REGIONS, SERIES_ROUTE, cardDetail, menuById } from '../src/collection/data';
 import { collectionState, pickMenu, tripCandidates } from '../src/progress/collection';
 import { stamps } from '../src/progress/rules';
 import { GENRES } from '../src/puzzles/registry';
@@ -137,5 +137,25 @@ describe('世界の豆', () => {
   it('解き直しは数えない', () => {
     const again = [solve(1, 'insight', 'light'), solve(1, 'insight', 'light'), solve(1, 'insight', 'light')];
     expect(collectionState(stamps(again), []).solvedBy['insight:light']).toBe(1);
+  });
+});
+
+describe('カード詳細と出発地', () => {
+  it('cardDetail は街・メニュー・豆の文章を返し、未知の ID は null', () => {
+    const c = CITIES[0];
+    expect(cardDetail(c.id, '2026-12-01')?.title).toBe(c.name);
+    expect(cardDetail(c.id)?.body).toBe(c.description);
+    const m = MENUS[0];
+    expect(cardDetail(m.id)?.body).toBe(m.note);
+    const b = BEANS[0];
+    expect(cardDetail(b.id)?.body).toContain(`${b.tier} 問解いて手に入れました。`);
+    expect(cardDetail('nope')).toBeNull();
+  });
+  it('SERIES_ROUTE は全シリーズにある', () => {
+    expect(Object.keys(SERIES_ROUTE).sort()).toEqual(['beans', 'city', 'menu']);
+  });
+  it('HOME は japan 地域の座標', () => {
+    const j = REGIONS.find((r) => r.id === 'japan')!;
+    expect([HOME.lat, HOME.lon]).toEqual([j.lat, j.lon]);
   });
 });

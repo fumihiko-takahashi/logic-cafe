@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { getData, isSolved, markSeen, recordSolve, saveProgress, useData } from '../store/store';
 import { link, navigate } from '../app/router';
 import { genreOfPuzzle, nextPuzzleId } from '../puzzles/registry';
 import { Back, RoastBadge, StampSlot } from '../components/parts';
 import { GenreIcon } from '../components/icons';
-import { cardState, stamps, STAMPS_PER_CARD } from '../progress/rules';
-import type { SolvedResult } from '../puzzles/types';
+import { STAMPS_PER_CARD } from '../progress/rules';
+import type { Genre, PuzzleMeta, SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
-import { collectionState } from '../progress/collection';
+import { useProgress } from '../progress/useProgress';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
 import { playCup, playPage } from '../lib/sound';
 
@@ -16,12 +16,15 @@ interface Done extends SolvedResult {
 }
 
 export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
-  const d = useData();
   const genre = genreOfPuzzle(id);
   const meta = genre?.meta(id);
-  const [done, setDone] = useState<Done | null>(null);
   if (!genre || !meta) return <NotFound />;
+  return <PlayPuzzle id={id} daily={daily} genre={genre} meta={meta} />;
+}
 
+function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; genre: Genre; meta: PuzzleMeta }) {
+  const d = useData();
+  const [done, setDone] = useState<Done | null>(null);
   const solvedBefore = isSolved(d, id);
 
   const onSolved = (r: SolvedResult) => {
@@ -31,19 +34,19 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     playCup();
   };
 
-  const all = stamps(d.solves);
-  const card = cardState(all);
+  const { all, card, coll } = useProgress();
   const latest = all[all.length - 1];
   const filledNow = done?.stamped && card.current.length === 0 && card.completed > 0;
-  const coll = useMemo(() => collectionState(all, d.journey), [d.solves, d.journey]);
-  // 図鑑に新しく加わったカード（街は行き先を選んだときに見ているので除く）。答え合わせ画面に 1 行ずつ出す
+  // 旅のノートに新しく加わったカード（街は行き先を選んだときに見ているので除く）。答え合わせ画面に 1 行ずつ出す
   const [fresh, setFresh] = useState<string[]>([]);
   useEffect(() => {
     if (!done) return;
     const ids = [...coll.menus, ...coll.beans].map((o) => o.id).filter((cid) => !getData().seenCards.includes(cid));
     setFresh(ids);
     markSeen(ids);
-    if (ids.length) setTimeout(() => playPage(), 450);
+    if (!ids.length) return;
+    const t = setTimeout(() => playPage(), 450);
+    return () => clearTimeout(t);
   }, [done]);
 
   const next = () => {
@@ -62,7 +65,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
         <h1>{meta.title}</h1>
         <div class="row">
           <RoastBadge roast={meta.roast} />
-          {solvedBefore && !done && <span class="status solved">☕ 解いたことがある問題です（スタンプは初回のみ）</span>}
+          {solvedBefore && !done && <span class="status solved">解いたことがある問題です（スタンプは初回のみ）</span>}
         </div>
       </header>
 
@@ -78,14 +81,15 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
       {done && (
         <section class="card solved" aria-live="polite">
           <h2>お見事です</h2>
+          {done.explanation && <p class="explain">{done.explanation}</p>}
           {done.stamped && latest ? (
             <div class="stamp-line">
               <StampSlot stamp={latest} fresh />
               <span>
                 スタンプを押しました。
                 {filledNow
-                  ? `スタンプカード No.${card.completed} が埋まりました。`
-                  : `カード No.${card.completed + 1}：${card.current.length} / ${STAMPS_PER_CARD}`}
+                  ? `スタンプカード ${card.completed} 枚目が埋まりました。`
+                  : `スタンプカード ${card.completed + 1} 枚目：${card.current.length} / ${STAMPS_PER_CARD}`}
               </span>
             </div>
           ) : (
@@ -96,17 +100,16 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
             return (
               <p key={cid} class="got-card">
                 <a href={link(`zukan/card/${cid}`)}>
-                  図鑑（{series ? SERIES_NAME[series] : ''}）に「{cardName(cid)}」が加わりました ›
+                  旅のノート（{series ? SERIES_NAME[series] : ''}）に「{cardName(cid)}」が加わりました ›
                 </a>
               </p>
             );
           })}
           {done.stamped && coll.tickets > 0 && (
             <p class="got-card">
-              <a href={link('zukan/trip')}>スタンプカードが埋まったので、次の旅の行き先を選べます ›</a>
+              <a href={link('zukan/trip')}>スタンプカードが埋まりました。旅のきっぷで次の街を選べます ›</a>
             </p>
           )}
-          {done.explanation && <p class="explain">{done.explanation}</p>}
           <div class="row">
             {!daily && <button class="btn" onClick={next}>{genre.generator?.isGenerated(id) ? '新しい問題へ' : '次の問題へ'}</button>}
             <a class={`btn${daily ? '' : ' ghost'}`} href={link(daily ? '' : `menu/${genre.id}`)}>

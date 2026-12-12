@@ -17,14 +17,14 @@ export function Stamps() {
       </p>
 
       <section class="section">
-        <h2>今のカード</h2>
+        <h2>今のスタンプカード</h2>
         <StampCardView stamps={card.current} number={card.completed + 1} />
       </section>
 
       <section class="section">
-        <h2>埋まったカード</h2>
+        <h2>埋まったスタンプカード</h2>
         {card.filled.length === 0 ? (
-          <p class="lead">まだ埋まったカードはありません。最初の 1 枚が埋まると、ここに並びます。</p>
+          <p class="lead">まだ埋まったスタンプカードはありません。最初の 1 枚が埋まると、ここに並びます。</p>
         ) : (
           <div class="list">
             {[...card.filled].reverse().map((c, i) => {

@@ -30,9 +30,11 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   max-width: 760px; margin: 0 auto; padding: 14px 16px;
 }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-.brand svg { width: 30px; height: 30px; }
-.brand span { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
+.top .brand { display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
+.top .brand svg { flex-shrink: 0; width: 34px; height: 34px; }
+.top .brand > span { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; white-space: nowrap; }
+/* 「Travel」はロゴの下に小さく添える（幅にかかわらず 2 段組み） */
+.top .brand .brand-sub { display: block; margin-top: 3px; font-family: Georgia, 'Times New Roman', serif; font-size: 0.6em; font-weight: 400; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 .top nav { display: flex; gap: 4px; }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -100,11 +102,9 @@ button { font: inherit; color: inherit; }
 .genre { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
 .genre-body { display: grid; gap: 6px; }
 .genre h3 { font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.genre .chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
+.chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
 .card-link:hover .chev { color: var(--accent); }
 .genre p { color: var(--sub); font-size: 0.9rem; line-height: 1.7; }
-.genre.soon { opacity: 0.55; }
-.genre .tag { font-size: 0.8rem; color: var(--sub); }
 
 /* 問題一覧 */
 .list { display: grid; gap: 8px; }
@@ -114,7 +114,8 @@ button { font: inherit; color: inherit; }
 }
 .item .name { font-family: var(--font-head); font-size: 1.05rem; }
 .item .meta { color: var(--sub); font-size: 0.82rem; }
-.status { font-size: 0.82rem; color: var(--sub); white-space: nowrap; }
+.item > :first-child { min-width: 0; }
+.status { flex-shrink: 0; font-size: 0.82rem; color: var(--sub); white-space: nowrap; }
 .status.solved { color: var(--ok); }
 
 /* スタンプカード（パズルの白い枠と見分けがつくよう、紙のカードとして描く） */
@@ -123,7 +124,7 @@ button { font: inherit; color: inherit; }
   background: var(--paper);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 1px 0 rgb(59 47 42 / 0.08), 0 6px 16px -8px rgb(59 47 42 / 0.35);
+  box-shadow: var(--paper-shadow);
 }
 .stampcard header {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -135,8 +136,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--font-head); font-size: 1.02rem; letter-spacing: 0.02em;
 }
 .stampcard .brand svg { width: 20px; height: 20px; }
-.stampcard .brand svg path { stroke: currentColor; fill: none; }
-.stampcard .no { font-size: 0.72rem; letter-spacing: 0.14em; opacity: 0.85; }
+.stampcard .no { font-size: 0.82rem; letter-spacing: 0.06em; }
 .stampcard .slots {
   margin: 0 12px; padding: 16px 4px 12px;
   border-top: 2px dotted color-mix(in srgb, var(--accent) 35%, transparent);
@@ -164,10 +164,12 @@ button { font: inherit; color: inherit; }
   content: ''; position: absolute; inset: -4px; border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
 }
-.slot .stamp { display: block; width: 74%; height: 74%; }
+.slot .stamp { display: block; width: 84%; height: 84%; }
 .slot .stamp svg { display: block; width: 100%; height: 100%; }
+/* 消印のインク：少しかすれた朱。傾きは問題ごとに決まる（parts.tsx） */
+.stamp-ink { display: block; width: 100%; height: 100%; opacity: 0.9; }
 .slot.on { border: none; }
-.stamp { color: var(--accent); }
+.stamp { color: var(--stamp); }
 .stamp.gold { color: var(--gold); }
 .stamp.fresh { animation: press 0.42s ease-out both; }
 @keyframes press {
@@ -260,7 +262,6 @@ button { font: inherit; color: inherit; }
   font-size: 0.85rem; cursor: pointer; color: var(--sub);
 }
 .pad .tools button[aria-pressed='true'] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
-.brewing { text-align: center; color: var(--sub); padding: 48px 0; }
 
 /* 設定 */
 .field { display: grid; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -311,18 +312,14 @@ textarea {
   background: var(--surface); color: var(--ink);
 }
 
-/* コーヒー図鑑：トップと答え合わせ画面 */
-.zukan-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
-.zukan-counts div { display: grid; gap: 2px; }
-.zukan-counts dt { color: var(--sub); font-size: 0.78rem; }
-.zukan-counts dd { margin: 0; font-family: var(--font-head); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+/* コーヒー図鑑：答え合わせ画面 */
 .solved .got-card { margin: 0; }
 .solved .got-card a { color: var(--accent); font-weight: 500; text-decoration: none; }
 .solved .got-card a:hover { text-decoration: underline; }
-ul.plain { margin: 10px 0; padding-left: 1.2em; display: grid; gap: 6px; }
-ul.plain li { line-height: 1.8; }
-ol.flow { margin: 10px 0; padding-left: 1.4em; display: grid; gap: 6px; }
-ol.flow li { line-height: 1.8; }
+ul.plain, ol.flow { margin: 10px 0; display: grid; gap: 6px; }
+ul.plain { padding-left: 1.2em; }
+ol.flow { padding-left: 1.4em; }
+ul.plain li, ol.flow li { line-height: 1.8; }
 
 /* 画面には出さず、読み上げにだけ使う文字 */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -343,7 +340,7 @@ ol.flow li { line-height: 1.8; }
 .with-icon svg { width: 1.15em; height: 1.15em; color: var(--accent); flex: none; }
 
 /* トップ：旅とカフェ */
-.tagline { margin: 14px 0 0; font-family: var(--font-head); font-size: 0.95rem; color: var(--sub); letter-spacing: 0.04em; }
+.tagline { text-wrap: balance; margin: 14px 0 0; font-family: var(--font-head); font-size: 0.95rem; color: var(--sub); letter-spacing: 0.04em; }
 .journey-section { margin-top: 14px; }
 /* 今いる街：手帳に貼った小さな写真。テープで留め、消印を押す（パズルの選択肢が最初の画面に入るよう、1 段に収める） */
 .journey {
@@ -356,7 +353,7 @@ ol.flow li { line-height: 1.8; }
 }
 .card-link.journey:hover { transform: none; }
 .journey-photo { position: relative; }
-.journey-art { aspect-ratio: 200 / 140; background: #F8F2E8; border-radius: 1px; }
+.journey-art { aspect-ratio: 200 / 140; background: var(--plate); border-radius: 1px; }
 .journey-pm {
   position: absolute; right: -16px; bottom: -14px; width: 58px; height: auto;
   color: var(--stamp); opacity: 0.9; transform: rotate(-10deg); pointer-events: none;
@@ -369,14 +366,83 @@ ol.flow li { line-height: 1.8; }
 .journey-next strong { font-family: var(--font-head); font-size: 1.05rem; }
 .journey-next.go { color: var(--accent); font-weight: 500; }
 .journey-menu { margin: 0; color: var(--sub); font-size: 0.78rem; line-height: 1.6; }
-@media (min-width: 640px) {
+/* 今いる街の欄が広いとき（列の幅で決める）は写真を大きめに */
+.journey-section { container-type: inline-size; }
+@container (min-width: 520px) {
   .journey { grid-template-columns: 220px 1fr; }
   .journey-pm { width: 64px; }
-  .home .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.nowrap { white-space: nowrap; }
+
+/* 旅のきっぷ：紙のきっぷ。右に切り取り線と半券（消印つき） */
+.ticket {
+  --ticket-paper: color-mix(in srgb, var(--surface), #E8C98F var(--ticket-tint));
+  display: grid; grid-template-columns: 1fr 92px;
+  background: var(--ticket-paper); color: var(--ink); text-decoration: none; border-radius: 6px;
+  /* 切り取り線の上下に半円の切り欠き（地の紙が透けて見える） */
+  -webkit-mask: radial-gradient(circle 11px at calc(100% - 92px) 0, transparent 10.5px, #000 11px) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - 92px) 100%, transparent 10.5px, #000 11px) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 11px at calc(100% - 92px) 0, transparent 10.5px, #000 11px) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - 92px) 100%, transparent 10.5px, #000 11px) bottom / 100% 51% no-repeat;
+}
+/* 影は切り欠きの形に沿わせるため、外側の箱に drop-shadow で付ける */
+.ticket-wrap {
+  margin-top: 16px; transform: rotate(0.5deg); transition: transform 0.2s ease-out;
+  filter: drop-shadow(0 6px 8px rgb(59 47 42 / 0.22));
+}
+.ticket-wrap:hover { transform: none; }
+.ticket-main { display: grid; gap: 2px; padding: 12px 16px 12px 18px; border-left: 6px solid var(--stamp); border-radius: 6px 0 0 6px; }
+.ticket-kicker { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--accent); }
+.ticket-count { font-family: var(--font-head); font-size: 0.95rem; letter-spacing: 0; color: var(--ink); }
+.ticket-route { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ticket-arrow { color: var(--sub); font-weight: 400; }
+.ticket-to { color: var(--sub); }
+.ticket-go { font-size: 0.9rem; font-weight: 500; color: var(--accent); }
+.ticket-stub { display: grid; place-items: center; border-left: 2px dashed color-mix(in srgb, var(--accent) 40%, transparent); }
+.ticket-pm { width: 70px; height: 70px; color: var(--stamp); opacity: 0.88; transform: rotate(-12deg); }
 
 /* トップのパズル：手帳に貼ったカードのように、わずかに傾ける */
 .home .menu-grid .card-link:nth-child(odd) { transform: rotate(0.35deg); }
 .home .menu-grid .card-link:nth-child(even) { transform: rotate(-0.35deg); }
 .home .menu-grid .card-link:hover { transform: none; }
-.home .daily { border-left: 5px solid var(--stamp); }
+.home .daily { position: relative; }
+.home .daily::before {
+  content: ''; position: absolute; top: -9px; right: 22px; width: 58px; height: 18px;
+  transform: rotate(5deg); background: var(--tape);
+}
+.stamps-total { margin-top: 10px; }
+
+/* 広い画面（折りたたみスマホを開いたとき・タブレット・PC）：トップは 2 列。左に旅、右にパズル */
+.shell.wide .top, .shell.wide .page { max-width: 1120px; }
+@media (min-width: 720px) {
+  .home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 36px; align-items: start; }
+  .home > .tagline { grid-column: 1 / -1; }
+  .home .journey-section { grid-column: 1; grid-row: 2; }
+  .home .puzzles-section { margin-top: 14px; }
+  .home .stamps-section { grid-column: 1; grid-row: 3 / span 2; }
+  .home .puzzles-section { grid-column: 2; grid-row: 2 / span 2; }
+  .home .daily-section { grid-column: 2; grid-row: 4; }
+  .home .stampcard-link { max-width: 460px; }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 2 画面の端末（Surface Duo などで 1 つのアプリを 2 画面に広げたとき）：継ぎ目をまたがないよう、列を画面ごとに分ける */
+@media (horizontal-viewport-segments: 2) {
+  .shell .top, .shell .page { max-width: none; }
+  .home {
+    grid-template-columns: calc(env(viewport-segment-width 0 0) - 32px) calc(env(viewport-segment-width 1 0) - 32px);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 32px);
+  }
+  /* 一覧や説明のページは、本の見開きのように左の画面から右の画面へ流す */
+  .page:not(.home) {
+    max-width: none; columns: 2;
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 32px);
+  }
+  .page:not(.home) > *, .page .card, .page .section > h2, .page .section-head, .page .list > *, .page .stampcard-link { break-inside: avoid; }
+  .list { grid-template-columns: 1fr; }
+  /* 問題を解く画面は左の画面だけに置く（盤面が継ぎ目で割れないように） */
+  .route-play .page, .route-daily .page { columns: auto; margin: 0; width: env(viewport-segment-width 0 0); }
+}
+
+/* 余白のユーティリティ */
+.mt-m { margin-top: 14px; }

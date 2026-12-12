@@ -5,7 +5,7 @@
   { "id": "australia", "prefix": "au", "name": "オーストラリア", "lat": -37.81, "lon": 144.96 },
   { "id": "ethiopia", "prefix": "et", "name": "エチオピア", "lat": 9.03, "lon": 38.74 },
   { "id": "turkey", "prefix": "tr", "name": "トルコ", "lat": 41.01, "lon": 28.98 },
-  { "id": "austria", "prefix": "at", "name": "ウィーン", "lat": 48.21, "lon": 16.37 },
+  { "id": "austria", "prefix": "at", "name": "オーストリア", "lat": 48.21, "lon": 16.37 },
   { "id": "italy", "prefix": "it", "name": "イタリア", "lat": 41.9, "lon": 12.5 },
   { "id": "france", "prefix": "fr", "name": "フランス", "lat": 48.86, "lon": 2.35 },
   { "id": "spain", "prefix": "es", "name": "スペイン", "lat": 40.42, "lon": -3.7 },

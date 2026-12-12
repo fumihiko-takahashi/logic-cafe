@@ -1,16 +1,7 @@
+import { useId } from 'preact/hooks';
 import type { GenreId } from '../puzzles/types';
 
 const line = { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
-
-export function CupLogo() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M6 13h17v4c0 5.5-3.8 9-8.5 9S6 22.5 6 17z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round" />
-      <path d="M23 15c4.5 0 4.5 7-.5 7" {...line} stroke="var(--ink)" />
-      <path d="M11.5 10c-1.6-2 1.6-3 0-5.5M16.5 10c-1.6-2 1.6-3 0-5.5" {...line} stroke="var(--accent)" />
-    </svg>
-  );
-}
 
 export function SettingsIcon() {
   return (
@@ -87,13 +78,25 @@ export function GenreIcon({ genre }: { genre: GenreId }) {
   );
 }
 
-/** スタンプの絵柄。インクの円の中にパズルの印 */
-export function StampMark({ genre }: { genre: GenreId }) {
+/** スタンプの絵柄：旅の消印。二重丸の中にパズルの印、上の弧に解いた日（月.日） */
+export function StampMark({ genre, date }: { genre: GenreId; date?: string }) {
+  const id = useId();
+  const md = date ? `${date.slice(5, 7)}.${date.slice(8, 10)}` : '';
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.4" />
-      <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.5 2.2" />
-      <GenreMotif genre={genre} />
+      <circle cx="24" cy="24" r="21.5" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="24" cy="24" r="14.6" fill="none" stroke="currentColor" stroke-width="1" />
+      <path id={id} d="M6.4 24a17.6 17.6 0 0 1 35.2 0" fill="none" />
+      {md && (
+        <text fill="currentColor" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="5.6" letter-spacing="0.8" text-anchor="middle">
+          <textPath href={`#${id}`} startOffset="50%">{md}</textPath>
+        </text>
+      )}
+      <circle cx="6.6" cy="27.5" r="1" fill="currentColor" />
+      <circle cx="41.4" cy="27.5" r="1" fill="currentColor" />
+      <g transform="translate(24 25.5) scale(0.7) translate(-24 -24)">
+        <GenreMotif genre={genre} />
+      </g>
     </svg>
   );
 }

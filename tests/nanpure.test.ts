@@ -1,3 +1,4 @@
+import type { Roast } from '../src/puzzles/types';
 import { describe, it, expect } from 'vitest';
 import {
   generate,
@@ -6,7 +7,6 @@ import {
   countSolutions,
   logicalSolve,
   nextStep,
-  type Roast,
 } from '../src/puzzles/nanpure/engine';
 
 const roasts: Roast[] = ['light', 'medium', 'dark'];
