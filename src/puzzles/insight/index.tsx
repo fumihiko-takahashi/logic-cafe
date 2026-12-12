@@ -1,7 +1,6 @@
 import { useState } from 'preact/hooks';
 import data from '../../data/puzzles/insight.json';
 import { FigureView, type Figure } from './Figures';
-import { Sketch } from './Sketch';
 import { HintActions, HintList } from '../../components/Hints';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 
@@ -33,14 +32,11 @@ const insightList = (roast?: Roast) => insights.filter((p) => !roast || p.roast 
 interface State {
   input: string;
   hints: number;
-  /** 図への書きこみ（Sketch.tsx） */
-  memo?: string[];
 }
 
 const isState = (v: unknown): v is State => {
   const s = v as State | null;
-  return !!s && typeof s === 'object' && typeof s.input === 'string' && Number.isInteger(s.hints)
-    && (s.memo === undefined || (Array.isArray(s.memo) && s.memo.every((d) => typeof d === 'string')));
+  return !!s && typeof s === 'object' && typeof s.input === 'string' && Number.isInteger(s.hints);
 };
 
 /** 全角数字や空白をならしてから比べる */
@@ -69,9 +65,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       ))}
       {p.figure && (
         <div class="figure-box">
-          <Sketch memo={st.memo ?? []} disabled={solved} onChange={(memo) => { setSt({ ...st, memo }); onSave({ ...st, memo }); }}>
-            <FigureView f={p.figure} />
-          </Sketch>
+          <FigureView f={p.figure} />
         </div>
       )}
 

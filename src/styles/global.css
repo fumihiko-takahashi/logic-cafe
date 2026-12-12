@@ -330,15 +330,6 @@ textarea {
 .figure-box { display: flex; justify-content: center; margin: 18px 0 4px; }
 .figure { width: min(100%, 240px); height: auto; }
 .figure.wide { width: min(100%, 380px); }
-/* 図への書きこみ（ひらめき問題） */
-.sketch { display: grid; justify-items: center; gap: 6px; width: 100%; }
-.sketch-box { position: relative; display: flex; justify-content: center; }
-.sketch-box .figure { display: block; }
-.sketch-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sketch-box.on .sketch-ink { touch-action: none; cursor: crosshair; }
-.sketch-ink path { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
-.sketch-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; font-size: 0.82rem; color: var(--sub); }
-.link-btn { padding: 8px 2px; border: none; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 .answer-input { display: flex; align-items: center; gap: 12px; }
 .answer-input span { font-family: var(--font-head); }
 .answer-input input {
