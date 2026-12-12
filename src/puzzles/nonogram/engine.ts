@@ -202,7 +202,7 @@ export function lineOk(clue: number[], line: ArrayLike<number>): boolean {
 }
 
 // ---------- 自動生成 ----------
-const DENSITY: Record<Roast, number> = { light: 0.6, medium: 0.55, dark: 0.52 };
+const DENSITY: Record<Roast, number> = { light: 0.5, medium: 0.44, dark: 0.42 };
 /** 1 本の線の数字の個数の上限（盤面を狭い画面に収めるため） */
 const MAX_RUNS: Record<Roast, number> = { light: 3, medium: 5, dark: 4 };
 
@@ -228,7 +228,7 @@ function pattern(n: number, roast: Roast, rng: () => number): number[] {
           }
         }
         const p = sum / cnt;
-        if (rng() < 0.7) cells[r * n + c] = p > 0.55 ? 1 : p < 0.4 ? 0 : prev[r * n + c];
+        if (rng() < 0.7) cells[r * n + c] = p > 0.5 ? 1 : p < 0.45 ? 0 : prev[r * n + c];
       }
     }
   }
