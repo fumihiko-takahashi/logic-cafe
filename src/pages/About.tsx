@@ -16,7 +16,7 @@ export function About() {
       </section>
 
       <section class="section">
-        <h2>本日のブレンド</h2>
+        <h2>本日のおすすめの問題</h2>
         <p>毎日ひとつ、その日の問題をお出しします。どなたにも同じ問題が届きます。週のはじめは軽めに、週末はしっかりめに。</p>
       </section>
 

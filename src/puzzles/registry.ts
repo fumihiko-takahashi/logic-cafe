@@ -29,7 +29,7 @@ export function nextPuzzleId(genre: GenreId, roast: Roast, solved: Set<string>, 
   return g.generator ? g.generator.newId(roast, seed) : null;
 }
 
-/** 本日のブレンドの問題 ID */
+/** 本日のおすすめの問題の問題 ID */
 export function dailyPuzzleId(date: string): string {
   const { roast, seed } = dailyPick(date);
   const g = GENRES[seed % GENRES.length];

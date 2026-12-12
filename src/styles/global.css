@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; }
 .beans { display: inline-flex; gap: 2px; }
 .beans svg { width: 12px; height: 12px; }
 
-/* 本日のブレンド */
+/* 本日のおすすめの問題 */
 .daily { display: grid; gap: 10px; }
 .daily .kicker { color: var(--sub); font-size: 0.85rem; }
 .daily h3 { font-size: 1.4rem; }

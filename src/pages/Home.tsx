@@ -17,7 +17,7 @@ export function Home() {
   return (
     <div class="page">
       <section class="section">
-        <h2>本日のブレンド</h2>
+        <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
           <div class="card daily">
             <span class="kicker">{genreOfPuzzle(dailyId)?.name}</span>
@@ -27,10 +27,10 @@ export function Home() {
               <span class="lead">目安 {dailyMeta.estMinutes} 分</span>
             </div>
             {dailyDone ? (
-              <p class="done">本日のブレンドはいただきました。また明日どうぞ。</p>
+              <p class="done">本日のおすすめの問題は解き終わりました。また明日どうぞ。</p>
             ) : (
               <div class="row">
-                <a class="btn" href={link('daily')}>いただく</a>
+                <a class="btn" href={link('daily')}>解いてみる</a>
               </div>
             )}
           </div>

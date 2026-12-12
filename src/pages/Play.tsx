@@ -40,7 +40,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     <div class="page">
       <Back to={daily ? '' : `menu/${genre.id}`}>{daily ? '店内に戻る' : `${genre.name}のメニューへ`}</Back>
       <header class="play-head">
-        <span class="lead">{daily ? `本日のブレンド・${genre.name}` : genre.name}</span>
+        <span class="lead">{daily ? `本日のおすすめの問題・${genre.name}` : genre.name}</span>
         <h1>{meta.title}</h1>
         <div class="row">
           <RoastBadge roast={meta.roast} />

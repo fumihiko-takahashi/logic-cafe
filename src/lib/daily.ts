@@ -10,7 +10,7 @@ export interface DailyPick {
   seed: number;
 }
 
-/** 日付から本日のブレンドを決める。全員が同じ日に同じ問題になる */
+/** 日付から本日のおすすめの問題を決める。全員が同じ日に同じ問題になる */
 export function dailyPick(date: string): DailyPick {
   const seed = hashString(`logic-cafe:${date}`);
   const roast = ROAST_BY_WEEKDAY[parseLocalDate(date).getDay()];
