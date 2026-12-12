@@ -8,7 +8,7 @@ import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 export const alphametics = data as Alphametic[];
 
 const MUSHI_NOTE: Record<Roast, string> = {
-  light: '3 桁どうしの足し算。肩ならしに。',
+  light: '3 桁どうしの足し算。はじめての方に。',
   medium: '2 桁 × 2 桁の掛け算。途中の式も虫に食われています。',
   dark: '3 桁 × 2 桁の掛け算。手がかりはわずかです。',
 };
@@ -271,7 +271,7 @@ export const maskedGenre: Genre = {
   list: alphameticList,
   listTitle: '覆面算',
   generator: {
-    title: '虫食い算を淹れる',
+    title: '虫食い算（新しい問題を作る）',
     note: MUSHI_NOTE,
     newId: mushikuiId,
     isGenerated: (id) => parseMushikui(id) !== null,

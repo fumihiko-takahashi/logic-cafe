@@ -38,13 +38,13 @@ export function App() {
   return (
     <>
       <header class="top">
-        <a class="brand" href={link()} aria-label="Logic Cafe 店内へ">
+        <a class="brand" href={link()} aria-label="Logic Cafe トップへ">
           <CupLogo />
           <span>Logic Cafe</span>
         </a>
         <nav>
-          <a class="icon-btn" href={link('about')} aria-label="お店について"><InfoIcon /></a>
-          <a class="icon-btn" href={link('settings')} aria-label="お好みで（設定）"><SettingsIcon /></a>
+          <a class="icon-btn" href={link('about')} aria-label="遊び方"><InfoIcon /></a>
+          <a class="icon-btn" href={link('settings')} aria-label="設定"><SettingsIcon /></a>
         </nav>
       </header>
       <main>{page}</main>

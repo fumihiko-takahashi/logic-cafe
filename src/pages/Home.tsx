@@ -38,7 +38,7 @@ export function Home() {
       </section>
 
       <section class="section">
-        <h2>メニュー</h2>
+        <h2>パズルを選ぶ</h2>
         <div class="menu-grid">
           {GENRES.map((g) => (
             <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>

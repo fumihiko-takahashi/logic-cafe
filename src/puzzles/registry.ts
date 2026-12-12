@@ -16,8 +16,8 @@ export function genreOfPuzzle(puzzleId: string): Genre | undefined {
 }
 
 /**
- * 次の問題。自動生成の問題を解いた後は新しい一枚を、手作りの問題の後は
- * 同じ焙煎度のまだ解いていない問題（なければ別の焙煎度）を出す
+ * 次の問題。自動生成の問題を解いた後は新しい問題を、手作りの問題の後は
+ * 同じ難しさのまだ解いていない問題（なければ別の難しさ）を出す
  */
 export function nextPuzzleId(genre: GenreId, roast: Roast, solved: Set<string>, fromId: string, rng: () => number = Math.random): string | null {
   const g = getGenre(genre);

@@ -28,7 +28,7 @@ export interface CardState {
   completed: number;
   /** 今のカードに押されたスタンプ */
   current: Stamp[];
-  /** 綴じ込み済みのカード（古い順） */
+  /** 埋まったカード（古い順） */
   filled: Stamp[][];
 }
 

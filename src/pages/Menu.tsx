@@ -7,7 +7,7 @@ import { NotFound } from './NotFound';
 import type { SaveData } from '../store/storage';
 
 function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
-  if (isSolved(d, m.id)) return <span class="status solved">☕ いただきました</span>;
+  if (isSolved(d, m.id)) return <span class="status solved">☕ 解きました</span>;
   if (d.inProgress[m.id]) return <span class="status">途中から</span>;
   return <span class="status">目安 {m.estMinutes} 分</span>;
 }
@@ -43,7 +43,7 @@ function Generator({ g }: { g: Genre }) {
               <br />
               <span class="meta">{gen.note[r]}</span>
             </span>
-            <span class="status">淹れる</span>
+            <span class="status">はじめる</span>
           </button>
         ))}
       </div>
@@ -56,7 +56,7 @@ function InProgress({ d, g }: { d: SaveData; g: Genre }) {
   if (ids.length === 0) return null;
   return (
     <section class="section">
-      <h2>途中の一枚</h2>
+      <h2>途中の問題</h2>
       <div class="list">
         {ids.map((id) => {
           const m = g.meta(id);
@@ -74,7 +74,7 @@ export function Menu({ genre }: { genre: string }) {
 
   return (
     <div class="page">
-      <Back>店内に戻る</Back>
+      <Back>トップに戻る</Back>
       <h1 class="page-title">{g.name}</h1>
       <p class="lead">{g.description}</p>
 

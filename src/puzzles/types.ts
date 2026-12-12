@@ -5,9 +5,9 @@ export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight';
 
 export const ROASTS: Roast[] = ['light', 'medium', 'dark'];
 export const ROAST_LABEL: Record<Roast, string> = {
-  light: 'ライト',
-  medium: 'ミディアム',
-  dark: 'ダーク',
+  light: 'やさしい',
+  medium: 'ふつう',
+  dark: 'むずかしい',
 };
 
 export interface PuzzleMeta {

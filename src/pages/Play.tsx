@@ -38,13 +38,13 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
 
   return (
     <div class="page">
-      <Back to={daily ? '' : `menu/${genre.id}`}>{daily ? '店内に戻る' : `${genre.name}のメニューへ`}</Back>
+      <Back to={daily ? '' : `menu/${genre.id}`}>{daily ? 'トップに戻る' : `${genre.name}の問題一覧へ`}</Back>
       <header class="play-head">
         <span class="lead">{daily ? `本日のおすすめの問題・${genre.name}` : genre.name}</span>
         <h1>{meta.title}</h1>
         <div class="row">
           <RoastBadge roast={meta.roast} />
-          {solvedBefore && !done && <span class="status solved">☕ 一度いただいた問題です（スタンプは初回のみ）</span>}
+          {solvedBefore && !done && <span class="status solved">☕ 解いたことがある問題です（スタンプは初回のみ）</span>}
         </div>
       </header>
 
@@ -75,9 +75,9 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
           )}
           {done.explanation && <p class="explain">{done.explanation}</p>}
           <div class="row">
-            {!daily && <button class="btn" onClick={next}>{genre.generator?.isGenerated(id) ? 'もう一枚淹れる' : '次の問題へ'}</button>}
+            {!daily && <button class="btn" onClick={next}>{genre.generator?.isGenerated(id) ? '新しい問題へ' : '次の問題へ'}</button>}
             <a class={`btn${daily ? '' : ' ghost'}`} href={link(daily ? '' : `menu/${genre.id}`)}>
-              {daily ? '店内に戻る' : 'メニューに戻る'}
+              {daily ? 'トップに戻る' : '問題一覧に戻る'}
             </a>
           </div>
         </section>

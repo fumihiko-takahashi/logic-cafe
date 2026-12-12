@@ -2,7 +2,7 @@ import { hashString } from './random';
 import { parseLocalDate } from './date';
 import type { Roast } from '../puzzles/types';
 
-// 曜日ごとの焙煎度（日曜はダーク、週のはじめはライト）
+// 曜日ごとの難しさ（週のはじめはやさしく、週末はむずかしく）
 const ROAST_BY_WEEKDAY: Roast[] = ['dark', 'light', 'light', 'medium', 'medium', 'medium', 'dark'];
 
 export interface DailyPick {

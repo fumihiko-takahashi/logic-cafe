@@ -41,12 +41,12 @@ export function Settings() {
 
   return (
     <div class="page">
-      <Back>店内に戻る</Back>
-      <h1 class="page-title">お好みで</h1>
+      <Back>トップに戻る</Back>
+      <h1 class="page-title">設定</h1>
 
       <div class="field">
-        <span>店内の明るさ</span>
-        {seg(s.theme, [['auto', '端末に合わせる'], ['day', '昼'], ['night', '夜']], (v) => set({ theme: v }), '店内の明るさ')}
+        <span>画面の色</span>
+        {seg(s.theme, [['auto', '端末に合わせる'], ['day', '明るい'], ['night', '暗い']], (v) => set({ theme: v }), '画面の色')}
       </div>
 
       <div class="field">

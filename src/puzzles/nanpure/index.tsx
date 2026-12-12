@@ -7,7 +7,7 @@ const ROAST_SET = new Set<Roast>(['light', 'medium', 'dark']);
 const EST: Record<Roast, number> = { light: 5, medium: 12, dark: 25 };
 
 export const NANPURE_ROAST_NOTE: Record<Roast, string> = {
-  light: '6×6 の小さな盤面。肩ならしに。',
+  light: '6×6 の小さな盤面。はじめての方に。',
   medium: '9×9。一つずつ確実に決めていけば解けます。',
   dark: '9×9。候補を書き出して絞り込む一手が必要です。',
 };
@@ -274,7 +274,7 @@ export const nanpureGenre: Genre = {
   meta,
   Play,
   generator: {
-    title: '新しい一枚を淹れる',
+    title: '新しい問題を作る',
     note: NANPURE_ROAST_NOTE,
     newId: nanpureId,
     isGenerated: (id) => parseId(id) !== null,

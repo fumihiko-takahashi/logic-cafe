@@ -39,7 +39,7 @@ export function BackIcon() {
   );
 }
 
-/** 焙煎度を表すコーヒー豆の数 */
+/** 難しさを表すコーヒー豆の数 */
 export function Bean({ filled }: { filled: boolean }) {
   return (
     <svg viewBox="0 0 12 12" aria-hidden="true">
