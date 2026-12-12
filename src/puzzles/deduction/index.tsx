@@ -128,6 +128,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 export const deductionGenre: Genre = {
   id: 'deduction',
   name: '推理パズル',
+  short: '証言から真実を',
   description: '正直者と嘘つき、そして犯人。証言を手がかりに、真実をひとつに絞り込みます。',
   meta,
   Play,

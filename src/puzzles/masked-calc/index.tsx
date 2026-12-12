@@ -47,6 +47,7 @@ function Play(props: PlayProps) {
 export const maskedGenre: Genre = {
   id: 'masked',
   name: '覆面算・虫食い算',
+  short: '隠れた数字を探す',
   description: '文字や空欄に数字を当てはめて、筆算を元に戻します。繰り上がりがいちばんの手がかり。',
   meta,
   Play,

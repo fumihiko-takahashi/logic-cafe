@@ -48,7 +48,7 @@ export function Bean({ filled }: { filled: boolean }) {
   );
 }
 
-/** パズルの印（ナンプレは方眼、推理はルーペ、覆面算は数字と記号、ひらめきは電球）。48×48 の中央に描く */
+/** パズルの印（ナンプレは方眼、ループは輪、ノノグラムは塗ったマス、橋は島と橋、推理はルーペ、覆面算は数字と記号、ひらめきは電球）。48×48 の中央に描く */
 function GenreMotif({ genre }: { genre: GenreId }) {
   return genre === 'nanpure' ? (
     <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -56,6 +56,26 @@ function GenreMotif({ genre }: { genre: GenreId }) {
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <circle cx="22.5" cy="22.5" r="6" />
       <path d="M27 27l5 5" />
+    </g>
+  ) : genre === 'loop' ? (
+    <g fill="currentColor">
+      <path d="M17 17h9.3v4.7h4.7v9.3h-14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="21.7" cy="21.7" r="1" />
+      <circle cx="21.7" cy="26.3" r="1" />
+      <circle cx="26.3" cy="26.3" r="1" />
+      <circle cx="31" cy="17" r="1" />
+    </g>
+  ) : genre === 'nonogram' ? (
+    <g>
+      <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" fill="none" stroke="currentColor" stroke-width="1" />
+      <path d="M21.7 17h4.6v4.7h-4.6zM17 21.7h14v4.6H17zM21.7 26.3h4.6V31h-4.6z" fill="currentColor" />
+    </g>
+  ) : genre === 'bridges' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="18.5" cy="18.5" r="3.2" />
+      <circle cx="30" cy="18.5" r="3.2" />
+      <circle cx="18.5" cy="30" r="3.2" />
+      <path d="M21.7 17.4h5.1M21.7 19.6h5.1M18.5 21.7v5.1" stroke-width="1.4" />
     </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
