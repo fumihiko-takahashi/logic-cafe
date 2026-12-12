@@ -70,7 +70,7 @@ function Clock({ h, m }: { h: number; m: number }) {
 }
 
 // マッチ棒 1 本の位置（数字 1 文字は幅 40・高さ 70 の枠）
-const SEG_POS: Record<Seg, [number, number, number, number]> = {
+export const SEG_POS: Record<Seg, [number, number, number, number]> = {
   a: [6, 3, 34, 3], b: [37, 6, 37, 32], c: [37, 38, 37, 64], d: [6, 67, 34, 67], e: [3, 38, 3, 64], f: [3, 6, 3, 32], g: [6, 35, 34, 35],
 };
 
