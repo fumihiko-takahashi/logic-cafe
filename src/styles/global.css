@@ -84,7 +84,9 @@ button { font: inherit; color: inherit; }
 /* メニュー */
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .genre { display: grid; gap: 6px; }
-.genre h3 { font-size: 1.15rem; }
+.genre h3 { font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.genre .chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
+.card-link:hover .chev { color: var(--accent); }
 .genre p { color: var(--sub); font-size: 0.9rem; line-height: 1.7; }
 .genre.soon { opacity: 0.55; }
 .genre .tag { font-size: 0.8rem; color: var(--sub); }
@@ -100,21 +102,52 @@ button { font: inherit; color: inherit; }
 .status { font-size: 0.82rem; color: var(--sub); white-space: nowrap; }
 .status.solved { color: var(--ok); }
 
-/* スタンプカード */
-.stampcard { padding: 16px; }
-.stampcard header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-.stampcard header h3 { font-size: 1.05rem; }
-.stampcard header span { color: var(--sub); font-size: 0.85rem; }
+/* スタンプカード（パズルの白い枠と見分けがつくよう、紙のカードとして描く） */
+.stampcard {
+  --paper: color-mix(in srgb, var(--surface) 78%, var(--tint, #D9B48C));
+  background: var(--paper);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgb(59 47 42 / 0.08), 0 6px 16px -8px rgb(59 47 42 / 0.35);
+}
+.stampcard header {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  background: var(--accent); color: var(--bg);
+}
+.stampcard .brand {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-head); font-size: 1.02rem; letter-spacing: 0.02em;
+}
+.stampcard .brand svg { width: 20px; height: 20px; }
+.stampcard .brand svg path { stroke: currentColor; fill: none; }
+.stampcard .no { font-size: 0.72rem; letter-spacing: 0.14em; opacity: 0.85; }
+.stampcard .slots {
+  margin: 0 12px; padding: 16px 4px 12px;
+  border-top: 2px dotted color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.stampcard footer {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0 16px 12px; color: var(--sub); font-size: 0.78rem;
+}
+.stampcard .count { font-family: var(--font-head); font-size: 0.95rem; color: var(--ink); }
+.stampcard-link { display: block; text-decoration: none; color: inherit; border-radius: 14px; transition: transform 0.2s ease-out; }
+.stampcard-link:hover { transform: translateY(-1px); }
+.season-spring { --tint: #E9B9B4; }
+.season-summer { --tint: #A9CACE; }
+.season-autumn { --tint: #D9B48C; }
+.season-winter { --tint: #CDB8A6; }
+
 .slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .slot {
   aspect-ratio: 1; border-radius: 50%;
-  border: 1.5px dashed var(--line);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 30%, transparent);
   display: flex; align-items: center; justify-content: center;
   position: relative;
 }
 .slot.half::after {
   content: ''; position: absolute; inset: -4px; border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .slot .stamp { display: block; width: 74%; height: 74%; }
 .slot .stamp svg { display: block; width: 100%; height: 100%; }
@@ -127,11 +160,12 @@ button { font: inherit; color: inherit; }
   60% { transform: scale(0.94); opacity: 1; }
   100% { transform: scale(1); }
 }
-.season-spring { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #E9C6C6, var(--line)) border-box; }
-.season-summer { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #BFD3D6, var(--line)) border-box; }
-.season-autumn { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #D9B48C, var(--line)) border-box; }
-.season-winter { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #CBD0D8, var(--line)) border-box; }
-.stampcard.season-spring, .stampcard.season-summer, .stampcard.season-autumn, .stampcard.season-winter { border: 1.5px solid transparent; }
+
+/* 見出しの横のリンク */
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.section-head h2 { font-size: 1.25rem; }
+.section-head .more { color: var(--sub); font-size: 0.88rem; text-decoration: none; }
+.section-head .more:hover { color: var(--ink); }
 
 /* プレイ画面 */
 .play-head { display: grid; gap: 4px; margin: 4px 0 18px; }
