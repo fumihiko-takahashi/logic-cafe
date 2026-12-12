@@ -26,11 +26,16 @@ function meta(id: string): PuzzleMeta | undefined {
 interface State {
   marks: number[];
   hints: number;
+  /** 手書きのメモ。1 本ずつ SVG の path（盤面の座標） */
+  memo?: string[];
 }
+
+const MEMO_MAX = 400;
 
 const isState = (v: unknown, n: number): v is State => {
   const s = v as State | null;
-  return !!s && typeof s === 'object' && Array.isArray(s.marks) && s.marks.length === n && s.marks.every((x) => x === -1 || x === 0 || x === 1) && Number.isInteger(s.hints);
+  return !!s && typeof s === 'object' && Array.isArray(s.marks) && s.marks.length === n && s.marks.every((x) => x === -1 || x === 0 || x === 1) && Number.isInteger(s.hints)
+    && (s.memo === undefined || (Array.isArray(s.memo) && s.memo.every((d) => typeof d === 'string')));
 };
 
 interface Hint {
@@ -40,7 +45,7 @@ interface Hint {
   text: string;
 }
 
-type Tool = 'line' | 'cross';
+type Tool = 'line' | 'cross' | 'memo';
 
 // 盤面の SVG の寸法（1 マス = U）
 const U = 40;
@@ -65,6 +70,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   // なぞって線を引いている最中の情報
   const drag = useRef<{ from: State; vertex: number; mode: 1 | -1 | null; moved: boolean; x: number; y: number } | null>(null);
+  // 手書きのメモを書いている最中の点（盤面の座標）
+  const [ink, setInk] = useState<number[][] | null>(null);
+  const memo = st.memo ?? [];
 
   const finish = (next: State) => {
     onSave(next);
@@ -141,13 +149,50 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   const edgeBetween = (a: number, b: number) => L.vertEdges[a].find((e) => L.edgeVerts[e].includes(b)) ?? -1;
 
+  /** 画面の位置を、SVG の座標（viewBox の単位）にする */
+  const toBoard = (ev: PointerEvent) => {
+    const r = svgRef.current!.getBoundingClientRect();
+    const scale = (cols * U + PAD * 2) / r.width;
+    return [Math.round((ev.clientX - r.left) * scale * 10) / 10, Math.round((ev.clientY - r.top) * scale * 10) / 10];
+  };
+  /** タップした所に一番近いメモ（10 単位以内）。なければ -1 */
+  const memoAt = (x: number, y: number) => {
+    let best = -1, bd = 10;
+    memo.forEach((d, i) => {
+      const nums = d.match(/-?[\d.]+/g)!.map(Number);
+      for (let k = 0; k + 1 < nums.length; k += 2) {
+        const dd = Math.hypot(nums[k] - x, nums[k + 1] - y);
+        if (dd < bd) { bd = dd; best = i; }
+      }
+    });
+    return best;
+  };
+  /** メモは答えに関係しないので、ヒントや答え合わせには触れずに保存する（戻す・進むは効く） */
+  const setMemo = (next: string[]) => {
+    const nextSt = { ...st, memo: next };
+    setPast((h) => [...h.slice(-300), st]);
+    setFuture([]);
+    setSt(nextSt);
+    onSave(nextSt);
+  };
+
   const onDown = (ev: PointerEvent) => {
     if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
-    const { x, y } = toGrid(ev);
     svgRef.current!.setPointerCapture(ev.pointerId);
+    if (tool === 'memo') {
+      setInk([toBoard(ev)]);
+      return;
+    }
+    const { x, y } = toGrid(ev);
     drag.current = { from: st, vertex: vertexAt(x, y), mode: null, moved: false, x, y };
   };
   const onMove = (ev: PointerEvent) => {
+    if (ink) {
+      const pt = toBoard(ev);
+      const last = ink[ink.length - 1];
+      if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 2.5) setInk([...ink, pt]);
+      return;
+    }
     const d = drag.current;
     if (!d || tool !== 'line') return;
     const { x, y } = toGrid(ev);
@@ -169,6 +214,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     d.vertex = v;
   };
   const onUp = () => {
+    if (ink) {
+      const len = ink.reduce((t, p, i) => (i ? t + Math.hypot(p[0] - ink[i - 1][0], p[1] - ink[i - 1][1]) : 0), 0);
+      setInk(null);
+      if (len < 5) {
+        // ほとんど動かさずに離したら、そこにあるメモを消す
+        const i = memoAt(ink[0][0], ink[0][1]);
+        if (i >= 0) setMemo(memo.filter((_, k) => k !== i));
+      } else if (memo.length < MEMO_MAX) {
+        setMemo([...memo, 'M' + ink.map((p) => p.join(' ')).join('L')]);
+      }
+      return;
+    }
     const d = drag.current;
     drag.current = null;
     if (!d) return;
@@ -263,7 +320,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     <div>
       <svg
         ref={svgRef}
-        class={`loop-board${tool === 'cross' ? ' cross-mode' : ''}`}
+        class={`loop-board${tool === 'cross' ? ' cross-mode' : ''}${tool === 'memo' ? ' memo-mode' : ''}`}
         viewBox={`0 0 ${W} ${Hh}`}
         role="group"
         aria-label={`ループの盤面（${rows}×${cols}）`}
@@ -272,12 +329,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={() => { setInk(null); onUp(); }}
         onKeyDown={onKey}
         onFocus={(ev) => setFocused((ev.currentTarget as Element).matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
       >
         <rect class="loop-paper" x="1" y="1" width={W - 2} height={Hh - 2} rx="4" />
+        {!solved && memo.map((d, i) => <path key={`m${i}`} class="loop-memo" d={d} />)}
+        {ink && <path class="loop-memo" d={'M' + ink.map((p) => p.join(' ')).join('L')} />}
         {focused && (
           <rect class="loop-cursor" x={PAD + (cursor % cols) * U + 3} y={PAD + Math.floor(cursor / cols) * U + 3} width={U - 6} height={U - 6} rx="3" />
         )}
@@ -312,9 +371,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
       {!solved && (
         <div class="pad">
-          <div class="tools">
+          <div class="tools" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
             <button aria-pressed={tool === 'line'} onClick={() => setTool('line')}>線</button>
             <button aria-pressed={tool === 'cross'} onClick={() => setTool('cross')}>×</button>
+            <button aria-pressed={tool === 'memo'} onClick={() => setTool('memo')}>メモ</button>
+          </div>
+          {tool === 'memo' && (
+            <p class="memo-guide">
+              指でなぞると、盤面にメモを書けます。書いたメモをタップすると消えます。
+              {memo.length > 0 && <button class="link-btn" onClick={() => setMemo([])}>メモを全部消す</button>}
+            </p>
+          )}
+          <div class="tools" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
             <button onClick={undo} disabled={!past.length}><StepIcon /> 戻す</button>
             <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
@@ -322,7 +390,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '線を引く' : '× をつける') : 'ヒント'}
             </button>
-            <StartOver disabled={!(st.marks.some((m) => m >= 0))} onConfirm={() => commit({ ...st, marks: empty.marks })} />
+            <StartOver disabled={!(st.marks.some((m) => m >= 0) || memo.length > 0)} onConfirm={() => commit({ ...st, marks: empty.marks, memo: [] })} />
           </div>
           {hint && (
             <p class="hint" role="status">
@@ -338,6 +406,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>線は途中で枝分かれしたり、交差したりしません。</li>
               <li>マスの数字は、そのマスの 4 辺のうち線が通る数です。数字のないマスはいくつでもかまいません。</li>
               <li>辺をタップすると線、点から点へなぞると続けて引けます。線が通らないと分かった辺には × をつけておくと便利です。</li>
+              <li>「メモ」を選ぶと、盤面に指で自由に書きこめます。メモは答え合わせには関係しません。</li>
             </ul>
           </details>
         </div>
