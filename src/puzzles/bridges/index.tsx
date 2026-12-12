@@ -188,6 +188,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
 
   const onDown = (ev: PointerEvent) => {
+    setFocused(false); // 指やマウスで触ったら、キーボード用の枠は隠す
     if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const { x, y } = toGrid(ev);
     svgRef.current!.setPointerCapture(ev.pointerId);
@@ -284,6 +285,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   const onKey = (ev: KeyboardEvent) => {
     if (solved || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    setFocused(true);
     if (ev.key in dirs) {
       const [dr, dc] = dirs[ev.key];
       const s = islands[cursor];
@@ -338,16 +340,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         onPointerUp={onUp}
         onPointerCancel={() => (drag.current = null)}
         onKeyDown={onKey}
-        onFocus={() => setFocused(true)}
+        onFocus={(ev) => setFocused((ev.currentTarget as Element).matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
       >
         <rect class="bridges-paper" x="1" y="1" width={W - 2} height={Hh - 2} rx="4" />
-        {Array.from({ length: rows + 1 }, (_, r) => (
-          <line key={`h${r}`} class="bridges-grid" x1={PAD} x2={W - PAD} y1={PAD + r * U} y2={PAD + r * U} />
-        ))}
-        {Array.from({ length: cols + 1 }, (_, c) => (
-          <line key={`v${c}`} class="bridges-grid" y1={PAD} y2={Hh - PAD} x1={PAD + c * U} x2={PAD + c * U} />
-        ))}
+        {links.map((l, i) => {
+          // まだ橋のない、かけられる所に点線を引いて、どこをタップすればよいかを示す
+          if (st.counts[i] > 0 || blocked(st.counts, i)) return null;
+          const [x1, y1] = end(l.a, l.b);
+          const [x2, y2] = end(l.b, l.a);
+          const near = picked >= 0 && (l.a === picked || l.b === picked);
+          return <line key={`p${i}`} class={`bridges-path${near ? ' near' : ''}`} x1={x1} y1={y1} x2={x2} y2={y2} />;
+        })}
         {hintLink >= 0 && (() => {
           const [x1, y1] = end(links[hintLink].a, links[hintLink].b);
           const [x2, y2] = end(links[hintLink].b, links[hintLink].a);
@@ -381,6 +385,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       <p class="sr-only" aria-live="polite">{said}</p>
 
       {!solved && (
+        <p class="bridges-guide" aria-hidden="true">
+          {picked >= 0
+            ? 'つなぎたい島をタップしてください。'
+            : '点線をタップすると橋がかかります。もう一度で 2 本、さらにもう一度で外れます。'}
+        </p>
+      )}
+
+      {!solved && (
         <div class="pad">
           <div class="tools" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
             <button onClick={undo} disabled={!past.length}>元に戻す</button>
@@ -406,7 +418,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>島と島の間にかける橋は、1 本か 2 本です。</li>
               <li>橋どうしは交わらず、島の上も通りません。</li>
               <li>島の数字は、その島につながる橋の数です。</li>
-              <li>島と島の間をタップすると、橋が 1 本、2 本、なし、と切り替わります。島から隣の島へなぞっても橋をかけられます。島をタップして選び、隣の島をタップする方法もあります。</li>
+              <li>点線は、橋をかけられる所です。点線をタップすると橋が 1 本かかり、もう一度で 2 本、さらにもう一度で外れます。</li>
+              <li>島から島へ指でなぞっても、橋をかけられます。島をタップしてから、つなぎたい島をタップする方法もあります。</li>
             </ul>
           </details>
         </div>
