@@ -344,36 +344,35 @@ ol.flow li { line-height: 1.8; }
 
 /* トップ：旅とカフェ */
 .tagline { margin: 14px 0 0; font-family: var(--font-head); font-size: 0.95rem; color: var(--sub); letter-spacing: 0.04em; }
-.journey-section { margin-top: 18px; }
-/* 今いる街：手帳に貼った写真。テープで留め、消印を押す */
+.journey-section { margin-top: 14px; }
+/* 今いる街：手帳に貼った小さな写真。テープで留め、消印を押す（パズルの選択肢が最初の画面に入るよう、1 段に収める） */
 .journey {
-  position: relative; display: grid; gap: 14px; padding: 12px 12px 18px;
-  background: var(--photo); border-radius: 2px; transform: rotate(-1deg);
+  position: relative; display: grid; grid-template-columns: minmax(0, 40%) 1fr; gap: 14px; align-items: center;
+  padding: 8px 12px 8px 8px; background: var(--photo); border-radius: 2px; transform: rotate(-0.6deg);
 }
 .journey::before {
-  content: ''; position: absolute; top: -11px; left: 50%; z-index: 1; width: 96px; height: 24px;
-  transform: translateX(-50%) rotate(2deg); background: var(--tape);
+  content: ''; position: absolute; top: -9px; left: 12%; z-index: 1; width: 64px; height: 18px;
+  transform: rotate(-4deg); background: var(--tape);
 }
-.card-link.journey:hover { transform: rotate(-0.4deg); }
+.card-link.journey:hover { transform: none; }
 .journey-photo { position: relative; }
 .journey-art { aspect-ratio: 200 / 140; background: #F8F2E8; border-radius: 1px; }
 .journey-pm {
-  position: absolute; right: -18px; top: -22px; width: 168px; height: auto;
-  color: var(--stamp); opacity: 0.9; transform: rotate(8deg); pointer-events: none;
+  position: absolute; right: -16px; bottom: -14px; width: 58px; height: auto;
+  color: var(--stamp); opacity: 0.9; transform: rotate(-10deg); pointer-events: none;
 }
-.journey-body { display: grid; gap: 6px; padding: 0 4px; }
-.journey-place { margin: 0; display: flex; align-items: baseline; gap: 10px; }
-.journey-place strong { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; }
-.journey-place span { color: var(--sub); font-size: 0.9rem; }
-.journey-next { margin: 0; font-size: 0.95rem; }
-.journey-next strong { font-family: var(--font-head); font-size: 1.15rem; }
+.journey-body { display: grid; gap: 2px; }
+.journey-place { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+.journey-place strong { font-family: var(--font-head); font-size: min(1.2rem, 5.2vw); font-weight: 700; }
+.journey-place span { color: var(--sub); font-size: 0.8rem; }
+.journey-next { margin: 0; font-size: 0.88rem; line-height: 1.6; }
+.journey-next strong { font-family: var(--font-head); font-size: 1.05rem; }
 .journey-next.go { color: var(--accent); font-weight: 500; }
-.journey-menu { margin: 0; color: var(--sub); font-size: 0.85rem; }
-.journey .zukan-counts { margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.journey-menu { margin: 0; color: var(--sub); font-size: 0.78rem; line-height: 1.6; }
 @media (min-width: 640px) {
-  .journey { grid-template-columns: 1.1fr 1fr; align-items: center; }
-  .journey::before { left: 24%; }
-  .journey-pm { width: 150px; }
+  .journey { grid-template-columns: 220px 1fr; }
+  .journey-pm { width: 64px; }
+  .home .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* トップのパズル：手帳に貼ったカードのように、わずかに傾ける */

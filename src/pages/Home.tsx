@@ -31,6 +31,24 @@ export function Home() {
       </section>
 
       <section class="section">
+        <h2>パズルを選ぶ</h2>
+        <div class="menu-grid">
+          {GENRES.map((g) => (
+            <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>
+              <span class="genre-badge"><GenreIcon genre={g.id} /></span>
+              <span class="genre-body">
+                <h3>
+                  {g.name}
+                  <span class="chev" aria-hidden="true">›</span>
+                </h3>
+                <p>{g.description}</p>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="section">
         <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
           <div class="card daily">
@@ -52,24 +70,6 @@ export function Home() {
             )}
           </div>
         )}
-      </section>
-
-      <section class="section">
-        <h2>パズルを選ぶ</h2>
-        <div class="menu-grid">
-          {GENRES.map((g) => (
-            <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>
-              <span class="genre-badge"><GenreIcon genre={g.id} /></span>
-              <span class="genre-body">
-                <h3>
-                  {g.name}
-                  <span class="chev" aria-hidden="true">›</span>
-                </h3>
-                <p>{g.description}</p>
-              </span>
-            </a>
-          ))}
-        </div>
       </section>
 
       <section class="section">
