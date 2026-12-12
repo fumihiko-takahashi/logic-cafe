@@ -50,6 +50,23 @@ export function areaOfCity(lat: number, lon: number): string {
   return 'world';
 }
 
+/** 押せる点：マウス・指・キーボード（Enter / スペース）のどれでも選べる */
+function pressable(label: string, on: () => void, pressed?: boolean) {
+  return {
+    role: 'button' as const,
+    tabindex: 0,
+    'aria-label': label,
+    ...(pressed === undefined ? {} : { 'aria-pressed': pressed }),
+    onClick: on,
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        on();
+      }
+    },
+  };
+}
+
 export interface MapProps {
   state: CollectionState;
   /** 行き先を選ぶ画面：候補の街と、自由に選べるか */
@@ -90,7 +107,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
           </button>
         ))}
       </div>
-      <svg ref={svgRef} viewBox={vb.join(' ')} role="img" aria-label={`世界地図（${current.name}）。訪れた街 ${visited.length} か所`}>
+      <svg ref={svgRef} viewBox={vb.join(' ')} role="group" aria-label={`世界地図（${current.name}）。訪れた街 ${visited.length} か所`}>
         <rect class="sea" x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} />
         <path class="land" d={map.land} style={{ strokeWidth: 0.8 * u }} />
         {route.length > 1 && (
@@ -109,7 +126,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
           const selected = choose?.selected === c.id;
           return (
             <g key={c.id} transform={`translate(${x} ${y})`} class={`dot${isCand ? ' cand' : ''}${selected ? ' sel' : ''}${selectable ? ' tap' : ''}`}
-              onClick={selectable ? () => choose!.onSelect(c.id) : undefined}>
+              {...(selectable ? pressable(`${c.name}（${c.country}）を行き先に選ぶ`, () => choose!.onSelect(c.id), selected) : { 'aria-hidden': true })}>
               {selectable && <circle class="hit" r={14 * u} />}
               <circle r={(isCand || selected ? 6 : choose?.free ? 4.5 : 3) * u} style={{ strokeWidth: 1.4 * u }} />
               {(isCand || selected) && showNames && (
@@ -124,7 +141,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
           const here = state.here.cityId === c.id;
           return (
             <g key={c.id} transform={`translate(${x} ${y})`} class={`pin${here ? ' here' : ''}${onOpenCity ? ' tap' : ''}`}
-              onClick={onOpenCity ? () => onOpenCity(c.id) : undefined}>
+              {...(onOpenCity ? pressable(`${c.name}のカードを開く${here ? '（今いる街）' : ''}`, () => onOpenCity(c.id)) : { 'aria-hidden': true })}>
               {onOpenCity && <circle class="hit" r={14 * u} />}
               {here && <circle class="ring" r={11 * u} style={{ strokeWidth: 1.4 * u }} />}
               <circle r={6 * u} style={{ strokeWidth: 1.8 * u }} />

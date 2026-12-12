@@ -8,6 +8,7 @@ import type { SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import { collectionState } from '../progress/collection';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
+import { playCup, playPage } from '../lib/sound';
 
 interface Done extends SolvedResult {
   stamped: boolean;
@@ -26,6 +27,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     const stamped = !isSolved(getData(), id);
     recordSolve({ puzzleId: id, genre: genre.id, roast: meta.roast, hintsUsed: r.hintsUsed, daily });
     setDone({ ...r, stamped });
+    playCup();
   };
 
   const all = stamps(d.solves);
@@ -40,6 +42,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     const ids = [...coll.menus, ...coll.beans].map((o) => o.id).filter((cid) => !getData().seenCards.includes(cid));
     setFresh(ids);
     markSeen(ids);
+    if (ids.length) setTimeout(() => playPage(), 450);
   }, [done]);
 
   const next = () => {

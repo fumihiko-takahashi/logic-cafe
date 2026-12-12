@@ -19,6 +19,7 @@ export function Home() {
 
   return (
     <div class="page">
+      <h1 class="sr-only">Logic Cafe トップ</h1>
       <section class="section">
         <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
@@ -60,7 +61,7 @@ export function Home() {
           <h2>スタンプカード</h2>
           <a class="more" href={link('stamps')}>すべて見る ›</a>
         </div>
-        <a class="stampcard-link" href={link('stamps')} aria-label="スタンプカードを見る">
+        <a class="stampcard-link" href={link('stamps')}>
           <StampCardView stamps={card.current} number={card.completed + 1} />
         </a>
         <p class="lead" style={{ marginTop: '10px' }}>

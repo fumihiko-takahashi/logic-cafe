@@ -13,6 +13,8 @@ export interface Settings {
   theme: 'auto' | 'day' | 'night';
   fontScale: 1 | 1.15 | 1.3;
   nanpureMistakeHighlight: boolean;
+  /** 効果音（初期値は鳴らさない） */
+  sound: boolean;
 }
 
 export interface SaveData {
@@ -29,7 +31,7 @@ export const STORAGE_KEY = 'logic-cafe:v1';
 export function defaultData(): SaveData {
   return {
     version: 1,
-    settings: { theme: 'auto', fontScale: 1, nanpureMistakeHighlight: false },
+    settings: { theme: 'auto', fontScale: 1, nanpureMistakeHighlight: false, sound: false },
     solves: [],
     inProgress: {},
     journey: [],

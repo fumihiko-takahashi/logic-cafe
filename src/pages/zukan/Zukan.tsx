@@ -17,6 +17,7 @@ import { formatJaDate } from '../../lib/date';
 import { GENRES } from '../../puzzles/registry';
 import { ROAST_LABEL, type Roast } from '../../puzzles/types';
 import { WorldMap, areaOfCity } from './WorldMap';
+import { playPage } from '../../lib/sound';
 import { NotFound } from '../NotFound';
 
 function useCollection(): CollectionState {
@@ -144,6 +145,7 @@ function Trip() {
   const go = () => {
     if (!sel) return;
     travelTo(sel.id);
+    playPage();
     navigate(`zukan/card/${sel.id}`);
   };
 

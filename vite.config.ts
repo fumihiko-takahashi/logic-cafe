@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 // `vite build --mode artifact` は、Claude のアーティファクトで動作確認するためのビルド。
 // 相対パスで配信し、フォントは Google Fonts から読み込む。
@@ -9,6 +10,41 @@ export default defineConfig(({ mode }) => {
     base: artifact ? './' : '/logic-cafe/',
     plugins: [
       preact(),
+      // ホーム画面に追加でき、一度開けば電波のない所でも遊べるようにする（動作確認版では使わない）
+      !artifact &&
+        VitePWA({
+          registerType: 'autoUpdate',
+          includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+          manifest: {
+            name: 'Logic Cafe',
+            short_name: 'Logic Cafe',
+            description: '一杯のコーヒーと、ひとつの謎を。大人がひと息つきながら頭をほぐす、静かなパズル集。',
+            lang: 'ja',
+            start_url: '.',
+            scope: '.',
+            display: 'standalone',
+            background_color: '#F5EFE6',
+            theme_color: '#F5EFE6',
+            icons: [
+              { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+              { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+              { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            ],
+          },
+          workbox: {
+            // アプリ本体（図鑑の絵も含む）は最初に保存する。文字のフォントは数が多いので、使った分だけ保存する
+            globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+            globIgnores: ['**/fonts-*.css'],
+            maximumFileSizeToCacheInBytes: 600 * 1024,
+            runtimeCaching: [
+              {
+                urlPattern: ({ url }) => /\/assets\/.*\.(woff2?|css)$/.test(url.pathname),
+                handler: 'CacheFirst',
+                options: { cacheName: 'logic-cafe-fonts', expiration: { maxEntries: 800 } },
+              },
+            ],
+          },
+        }),
       artifact && {
         name: 'artifact-fonts',
         transformIndexHtml: (html: string) =>
