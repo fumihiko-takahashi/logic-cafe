@@ -28,7 +28,7 @@ export function Back({ to = '', children }: { to?: string; children: ComponentCh
 }
 
 /** 消印ごとの傾き（-14〜14°）。問題 ID から決めるので、開くたびに変わらない */
-function tiltOf(id: string): number {
+export function tiltOf(id: string): number {
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
   return (Math.abs(h) % 29) - 14;

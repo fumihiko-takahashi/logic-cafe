@@ -1,14 +1,25 @@
-import { useData, isSolved } from '../store/store';
+import { useData } from '../store/store';
 import { link, navigate } from '../app/router';
 import { getGenre } from '../puzzles/registry';
-import { Back, RoastBadge } from '../components/parts';
-import { GenreIcon } from '../components/icons';
+import { Back, RoastBadge, tiltOf } from '../components/parts';
+import { GenreIcon, StampMark } from '../components/icons';
 import { ROASTS, type Genre, type PuzzleMeta } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import type { SaveData } from '../store/storage';
 
 function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
-  if (isSolved(d, m.id)) return <span class="status solved">解きました</span>;
+  const solve = d.solves.find((s) => s.puzzleId === m.id);
+  if (solve) {
+    // 解いた問題には、スタンプカードと同じ消印を押す
+    return (
+      <span class={`solved-mark stamp${solve.daily ? ' gold' : ''}`}>
+        <span class="stamp-ink" style={{ transform: `rotate(${tiltOf(m.id)}deg)` }}>
+          <StampMark genre={solve.genre} date={solve.date} />
+        </span>
+        <span class="sr-only">解きました</span>
+      </span>
+    );
+  }
   if (d.inProgress[m.id]) return <span class="status">途中から</span>;
   return <span class="status">目安 {m.estMinutes} 分</span>;
 }
