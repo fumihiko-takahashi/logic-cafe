@@ -1,0 +1,25 @@
+<!-- 出発地：窓辺のテーブルにコーヒーと地図、足もとに旅行かばん -->
+<rect class="f c-wall" width="200" height="140"/>
+<rect class="o c-sky" x="22" y="14" width="96" height="70"/>
+<path class="f c-mount" d="M22 70L44 56L60 64L78 50L98 60L118 54V84H22Z"/>
+<path class="det" d="M22 70L44 56L60 64L78 50L98 60L118 54"/>
+<path class="pen" d="M70 14V84M22 49H118"/>
+<rect class="o c-wood" x="16" y="84" width="108" height="6"/>
+<path class="o c-wood2" d="M4 104H196V112H4Z"/>
+<path class="f c-stone2" d="M0 112H200V140H0Z"/>
+<path class="pen" d="M24 112V138M176 112V138"/>
+<path class="o c-cream" d="M44 86L94 82L104 102L52 104Z"/>
+<path class="det" d="M58 90L66 100M72 86L70 96L84 98M88 86L94 96"/>
+<path class="det" d="M62 94c4 -3 8 2 12 -1"/>
+<ellipse class="o c-cream" cx="140" cy="103" rx="16" ry="4"/>
+<path class="o c-cream" d="M129 84h22v8c0 6-5 10-11 10s-11-4-11-10z"/>
+<path class="ln c-cream" d="M151 87c6 0 6 9 -1 9"/><path class="lnin" d="M151 87c6 0 6 9 -1 9"/>
+<ellipse class="o c-coffee" cx="140" cy="84.5" rx="10" ry="2.2"/>
+<path class="hatch" d="M146 90L144 100M149 89L147 97"/>
+<path class="steam" d="M135 78c-2-3 2-5 0-9M142 78c-2-3 2-5 0-9"/>
+<rect class="o c-red" x="152" y="112" width="40" height="26" rx="4"/>
+<path class="pen" d="M164 112V106H180V112"/>
+<path class="det" d="M160 112V138M184 112V138"/>
+<path class="hatch" d="M186 116V134M189 116V134"/>
+<path class="o c-yellow" d="M156 118L150 124L154 128L160 122Z"/>
+<path class="hl" d="M156 116V134"/>

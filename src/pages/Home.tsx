@@ -6,7 +6,7 @@ import { GenreIcon } from '../components/icons';
 import { cardState, stamps } from '../progress/rules';
 import { todayString } from '../lib/date';
 import { collectionState } from '../progress/collection';
-import { BEANS, CITIES, MENUS } from '../collection/data';
+import { JourneyCard } from '../components/JourneyCard';
 
 export function Home() {
   const d = useData();
@@ -21,6 +21,15 @@ export function Home() {
   return (
     <div class="page">
       <h1 class="sr-only">Logic Cafe トップ</h1>
+      <p class="tagline">謎を解いて、世界のカフェをめぐる旅へ。</p>
+      <section class="section journey-section">
+        <div class="section-head">
+          <h2>今いる街</h2>
+          <a class="more" href={link('zukan')}>地図を開く ›</a>
+        </div>
+        <JourneyCard coll={coll} stampsOnCard={card.current.length} />
+      </section>
+
       <section class="section">
         <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
@@ -77,24 +86,6 @@ export function Home() {
         </p>
       </section>
 
-      <section class="section">
-        <div class="section-head">
-          <h2>コーヒー図鑑</h2>
-          <a class="more" href={link('zukan')}>地図を開く ›</a>
-        </div>
-        <a class="card card-link zukan-home" href={link(coll.tickets > 0 ? 'zukan/trip' : 'zukan')}>
-          {coll.tickets > 0 ? (
-            <p class="ticket-line">スタンプカードが埋まりました。次の旅の行き先を選べます ›</p>
-          ) : (
-            <p class="lead">今いる場所：{coll.here.name}{coll.here.cityId ? '' : '（出発地）'}</p>
-          )}
-          <dl class="zukan-counts">
-            <div><dt>世界の街</dt><dd>{coll.cities.length} / {CITIES.length}</dd></div>
-            <div><dt>カフェメニュー</dt><dd>{coll.menus.length} / {MENUS.length}</dd></div>
-            <div><dt>世界の豆</dt><dd>{coll.beans.length} / {BEANS.length}</dd></div>
-          </dl>
-        </a>
-      </section>
     </div>
   );
 }

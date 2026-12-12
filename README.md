@@ -1,6 +1,6 @@
 # Logic Cafe
 
-一杯のコーヒーと、ひとつの謎を。大人がひと息つきながら頭をほぐす、静かなパズル集。
+謎を解いて、世界のカフェをめぐる旅へ。大人がひと息つきながら頭をほぐす、静かなパズル集。
 
 公開 URL: https://fumihiko-takahashi.github.io/logic-cafe/
 

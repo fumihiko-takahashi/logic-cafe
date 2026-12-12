@@ -5,7 +5,17 @@ export function About() {
     <div class="page">
       <Back>トップに戻る</Back>
       <h1 class="page-title">遊び方</h1>
-      <p class="lead">一杯のコーヒーと、ひとつの謎を。</p>
+      <p class="lead">謎を解いて、世界のカフェをめぐる旅へ。</p>
+
+      <section class="section">
+        <h2>旅の流れ</h2>
+        <ol class="flow">
+          <li><strong>解く</strong>　好きなパズルを 1 問解きます。</li>
+          <li><strong>スタンプ</strong>　はじめて解いた問題ごとに、スタンプカードにスタンプが押されます。</li>
+          <li><strong>旅</strong>　カードが埋まると旅の切符が 1 枚もらえます。世界地図から次の街を選びましょう。最初の出発地は東京です。</li>
+          <li><strong>現地の一杯</strong>　カードのスタンプが 5 個たまると、今いる街の地域のカフェメニューが図鑑に 1 枚加わります。</li>
+        </ol>
+      </section>
 
       <section class="section">
         <h2>パズルの選び方</h2>
