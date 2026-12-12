@@ -1,0 +1,55 @@
+/* 色・文字・余白の決まりごと（設計書 4 章） */
+:root {
+  --bg: #F5EFE6;
+  --surface: #FBF8F3;
+  --ink: #3B2F2A;
+  --sub: #7A6A5E;
+  --accent: #6B4F3A;
+  --ok: #5E6B4F;
+  --warn: #A0574A;
+  --gold: #A9803A;
+  --line: #E3D9CC;
+  --soft: #EFE6DA;
+  --select: #E9DCC8;
+  --shadow: 0 1px 2px rgb(59 47 42 / 0.06);
+
+  --font-head: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --radius: 6px;
+  --scale: 1;
+  color-scheme: light;
+}
+
+:root[data-theme='night'] {
+  --bg: #1F1A17;
+  --surface: #2A2420;
+  --ink: #E8DFD3;
+  --sub: #A89888;
+  --accent: #C9A27E;
+  --ok: #8FA07A;
+  --warn: #D08A7C;
+  --gold: #D4B06A;
+  --line: #3A322C;
+  --soft: #332B26;
+  --select: #45392F;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='day']) {
+    --bg: #1F1A17;
+    --surface: #2A2420;
+    --ink: #E8DFD3;
+    --sub: #A89888;
+    --accent: #C9A27E;
+    --ok: #8FA07A;
+    --warn: #D08A7C;
+    --gold: #D4B06A;
+    --line: #3A322C;
+    --soft: #332B26;
+    --select: #45392F;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Cafe 図鑑カード試作</title>
+<meta name="claude:search" content="パズルアプリ Logic Cafe のコーヒー図鑑カードのイラスト試作の第2案。ケニアの豆、カプチーノ、手回しミルの3枚を、くっきりしたペン画の線に色を付けた3つの塗り方（淡彩、色鉛筆、版ずれ）で描き比べている。生成りの紙と焙煎色の落ち着いた喫茶店風の見本帳。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5EFE6,#1F1A17);--card:light-dark(#FBF8F3,#2A2420);--ink:light-dark(#3B2F2A,#E8DFD3);
+--sub:light-dark(#7A6A5E,#A89888);--line:light-dark(#E3D9CC,#3A322C);
+--paper:light-dark(#F8F2E8,#E4D9C7);--pen:#3B2F2A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:"Zen Old Mincho",serif;font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}
+header p{color:var(--sub);margin:.8em 0 0;max-width:42em}
+section{border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em 1em;margin-bottom:20px}
+h2{font-size:clamp(24px,3.4vw,30px)}
+.head p{margin:0;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 14px 18px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:3px}
+.ser{font-size:13px;color:var(--sub);margin-top:10px}
+h3{font-size:22px;font-weight:500;margin:2px 0 6px}
+.card p{margin:0;font-size:14px;line-height:1.7}
+.date{display:block;margin-top:10px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+footer{color:var(--sub);font-size:14px}
+.plate{fill:var(--paper)}
+
+/* 色の層 */
+.fills .o{fill:var(--f);stroke:none}
+.fills .ln{fill:none;stroke:var(--wood2);stroke-width:6;stroke-linecap:round}
+.fills .hout{fill:none;stroke:var(--cream);stroke-width:10;stroke-linecap:round}
+.fills .hl{fill:none;stroke:rgb(255 255 255/.7);stroke-width:2.2;stroke-linecap:round}
+.fills .wash{fill:var(--wash)}
+.fills :is(.lnin,.stem,.det,.hatch,.steam,.hin){display:none}
+/* ペンの層（白は下の色をそのまま見せる） */
+.lines{mix-blend-mode:multiply}
+.lines .o{fill:#fff;stroke:var(--pen);stroke-width:1.5;stroke-linejoin:round}
+.lines .ln{fill:none;stroke:var(--pen);stroke-width:6.4;stroke-linecap:round}
+.lines .lnin{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round}
+.lines .stem{fill:none;stroke:var(--pen);stroke-width:1.2;stroke-linecap:round}
+.lines .det{fill:none;stroke:var(--pen);stroke-width:1;stroke-linecap:round}
+.lines .hatch{fill:none;stroke:var(--pen);stroke-width:.7;stroke-linecap:round;opacity:.75}
+.lines .steam{fill:none;stroke:var(--pen);stroke-width:1.2;stroke-linecap:round}
+.lines .hout{fill:none;stroke:var(--pen);stroke-width:11;stroke-linecap:round}
+.lines .hin{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.lines :is(.hl,.wash){display:none}
+.c-red{--f:var(--red)}.c-green{--f:var(--green)}.c-wood{--f:var(--wood)}.c-wood2{--f:var(--wood2)}
+.c-metal{--f:var(--metal)}.c-cream{--f:var(--cream)}.c-foam{--f:var(--foam)}.c-coffee{--f:var(--coffee)}
+
+/* 淡彩：やさしい色をそのまま */
+.v-wash{--red:#D98A74;--green:#A9B486;--wood:#D3AD86;--wood2:#A97F5E;--metal:#C3BEB5;--cream:#F4ECDF;--foam:#FFFBF4;--coffee:#B08A69;--wash:rgb(214 190 160/.22)}
+/* 色鉛筆：紙目の粒が残る塗り */
+.v-pencil{--red:#C9644E;--green:#8E9C67;--wood:#C79567;--wood2:#99694A;--metal:#AFA99F;--cream:#EEE2CF;--foam:#FFFAF1;--coffee:#9A7151;--wash:rgb(201 170 130/.26)}
+.v-pencil .fills{filter:url(#grain)}
+/* 版ずれ：少しずれて重なる刷りの色 */
+.v-riso{--red:#D0654C;--green:#7F8E58;--wood:#D29B5B;--wood2:#9A6740;--metal:#A9A49A;--cream:#F0DFC4;--foam:#FFF7EA;--coffee:#9A6740;--wash:rgb(127 142 88/.16)}
+.v-riso .fills{filter:url(#speck)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.35 1.6" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.75" result="a"/>
+    <feComposite in="SourceGraphic" in2="a" operator="in"/>
+  </filter>
+  <filter id="speck" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="a"/>
+    <feComposite in="SourceGraphic" in2="a" operator="in"/>
+  </filter>
+</svg>
+
+<header class="band"><div class="wrap">
+  <h1>図鑑カード イラスト試作 第 2 案</h1>
+  <p>くっきりしたペン画の線はそのままに、色の塗り方を 3 通り試しました。どれも輪郭は揺らさず、ツルツルしすぎない質感にしています。</p>
+</div></header>
+
+<main id="tastes"></main>
+
+<footer class="band"><div class="wrap">カードの文章と日付は見本です。絵の部分は印刷物のように紙色の台に描いているので、夜モードでも同じ色味で見えます。</div></footer>
+
+<script>
+{
+const cherry=(x,y)=>`<circle class="o c-red" cx="${x}" cy="${y}" r="10"/>
+<path class="hl" d="M${x-6} ${y-1} A6 6 0 0 1 ${x-1} ${y-6}"/>
+<path class="hatch" d="M${x+2} ${y+8} A8.5 8.5 0 0 0 ${x+8} ${y+2}M${x-1} ${y+6} A6 6 0 0 0 ${x+5} ${y}"/>`;
+const leaf=(x,y,r,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">
+<path class="o c-green" d="M0 0C12 -12 38 -14 56 0C38 14 12 12 0 0Z"/>
+<path class="det" d="M3 0L50 0M18 0L26 -7M30 0L38 -6M18 0L26 7M30 0L38 6"/></g>`;
+const tube=d=>`<path class="ln" d="${d}"/><path class="lnin" d="${d}"/>`;
+
+const kenya=`${tube("M22 52C70 58 120 78 178 150")}
+${leaf(44,54,-35)}${leaf(104,82,-72)}${leaf(150,119,-22,.85)}
+<path class="stem" d="M81 69L75 84M81 69L91 86M81 69L83 98M128 98L121 114M128 98L138 111M128 98L130 128"/>
+${cherry(74,88)}${cherry(92,90)}${cherry(83,104)}${cherry(120,118)}${cherry(139,115)}${cherry(130,132)}`;
+
+const cappuccino=`<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+<path class="hout" d="M150 104C177 100 180 133 146 137"/><path class="hin" d="M150 104C177 100 180 133 146 137"/>
+<path class="o c-cream" d="M45 90C46 128 66 152 100 152C134 152 154 128 155 90Z"/>
+<path class="det" d="M62 142Q100 160 138 142"/>
+<path class="hatch" d="M141 108L135 136M147 100L142 126M135 116L131 140M151 96L148 114"/>
+<path class="hl" d="M56 104C58 120 64 132 72 139"/>
+<ellipse class="o c-cream" cx="100" cy="90" rx="55" ry="14"/>
+<ellipse class="o c-coffee" cx="100" cy="91" rx="48" ry="10.5"/>
+<ellipse class="o c-foam" cx="100" cy="91.5" rx="40" ry="8.5"/>
+<path class="o c-coffee" d="M100 98C90 93 85 88 93 85.5C97 84.5 99.5 86.5 100 88C100.5 86.5 103 84.5 107 85.5C115 88 110 93 100 98Z"/>
+<path class="steam" d="M86 70C78 60 94 52 86 40M106 68C98 58 114 50 106 36M124 72C118 64 130 58 124 50"/>`;
+
+const mill=`<rect class="o c-wood2" x="50" y="166" width="100" height="9" rx="2"/>
+<rect class="o c-wood" x="60" y="99" width="80" height="67"/>
+<path class="hatch" d="M66 112C80 108 90 116 104 112M70 126C84 122 94 130 108 126M126 104L126 132M131 104L131 160M136 104L136 160"/>
+<rect class="o c-wood2" x="78" y="137" width="44" height="18" rx="1"/>
+<rect class="det" x="81" y="140" width="38" height="12" rx="1"/>
+<circle class="o c-metal" cx="100" cy="146" r="3.5"/>
+<rect class="o c-wood2" x="55" y="92" width="90" height="8" rx="2"/>
+<path class="o c-metal" d="M66 92L134 92L124 74L76 74Z"/>
+<path class="det" d="M71 86L129 86"/><path class="hl" d="M82 78L76 89"/>
+<rect class="o c-metal" x="97" y="58" width="6" height="16"/>
+${tube("M100 60L151 50")}
+<circle class="o c-metal" cx="100" cy="60" r="6.5"/>
+<rect class="o c-wood2" x="145" y="31" width="12" height="22" rx="6"/>`;
+
+const cards=[
+ {art:kenya,ser:"世界の豆",name:"ケニア",note:"明るい酸味と、ベリーのような果実感。",date:"2026.12.03"},
+ {art:cappuccino,ser:"世界のカフェメニュー · イタリア",name:"カプチーノ",note:"エスプレッソに、きめ細かく泡立てたミルクを重ねて。",date:"2026.12.08"},
+ {art:mill,ser:"道具",name:"手回しミル",note:"豆は淹れる直前に挽くと、香りがよく立つ。",date:"2026.12.12"}
+];
+const tastes=[
+ {cls:"v-wash",name:"ペン ＋ 淡彩",note:"線の内側をやさしい色で均一に。いちばん素直で、明るい印象。",off:""},
+ {cls:"v-pencil",name:"ペン ＋ 色鉛筆",note:"塗りに紙目の粒と筆圧のむらを残す。手描きのぬくもり。",off:""},
+ {cls:"v-riso",name:"ペン ＋ 版ずれ",note:"色を線から少しずらして刷ったような味わい。古い紙ものの雰囲気。",off:' transform="translate(2.6 2.2)"'}
+];
+const svg=(t,c)=>`<svg class="${t.cls}" viewBox="0 0 200 200" role="img" aria-label="${c.name}（${t.name}）">
+<rect class="plate" width="200" height="200"/>
+<g class="fills"${t.off}><circle class="wash" cx="100" cy="104" r="78"/>${c.art}</g>
+<g class="lines">${c.art}</g></svg>`;
+document.getElementById("tastes").innerHTML=tastes.map(t=>`<section class="band"><div class="wrap">
+<div class="head"><h2>${t.name}</h2><p>${t.note}</p></div>
+<div class="grid">${cards.map(c=>`<article class="card">${svg(t,c)}
+<div class="ser">${c.ser}</div><h3>${c.name}</h3><p>${c.note}</p><span class="date">${c.date} 入手</span></article>`).join("")}</div>
+</div></section>`).join("");
+}
+</script>
+</body>
+</html>

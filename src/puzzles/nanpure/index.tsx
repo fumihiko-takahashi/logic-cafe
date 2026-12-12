@@ -1,0 +1,276 @@
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { boxDims, generate, nextStep, sizeForRoast, type Nanpure, type Step } from './engine';
+import { useData } from '../../store/store';
+import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
+
+const ROAST_SET = new Set<Roast>(['light', 'medium', 'dark']);
+const EST: Record<Roast, number> = { light: 5, medium: 12, dark: 25 };
+
+export const NANPURE_ROAST_NOTE: Record<Roast, string> = {
+  light: '6×6 の小さな盤面。肩ならしに。',
+  medium: '9×9。一つずつ確実に決めていけば解けます。',
+  dark: '9×9。候補を書き出して絞り込む一手が必要です。',
+};
+
+export const nanpureId = (roast: Roast, seed: number) => `nanpure-${roast}-${seed >>> 0}`;
+
+function parseId(id: string): { roast: Roast; seed: number } | null {
+  const m = /^nanpure-(light|medium|dark)-(\d+)$/.exec(id);
+  if (!m || !ROAST_SET.has(m[1] as Roast)) return null;
+  return { roast: m[1] as Roast, seed: Number(m[2]) };
+}
+
+function meta(id: string): PuzzleMeta | undefined {
+  const p = parseId(id);
+  if (!p) return undefined;
+  const n = sizeForRoast(p.roast);
+  return {
+    id,
+    genre: 'nanpure',
+    title: `${n}×${n} No.${String(p.seed % 10000).padStart(4, '0')}`,
+    roast: p.roast,
+    estMinutes: EST[p.roast],
+  };
+}
+
+interface State {
+  values: number[];
+  notes: number[];
+  hints: number;
+}
+
+interface Hint {
+  stage: 1 | 2;
+  cell: number;
+  value: number;
+  text: string;
+}
+
+function describe(step: Step, size: number): string {
+  const { rows, cols } = boxDims(size as 6 | 9);
+  const r = Math.floor(step.cell / size) + 1;
+  const c = (step.cell % size) + 1;
+  const box = Math.floor((r - 1) / rows) * (size / cols) + Math.floor((c - 1) / cols) + 1;
+  switch (step.reason) {
+    case 'naked': return `候補が 1 つに絞れるマスがあります。${r} 行目を見てみましょう。`;
+    case 'hidden-row': return `${r} 行目に、入る場所が 1 か所しかない数字があります。`;
+    case 'hidden-col': return `${c} 列目に、入る場所が 1 か所しかない数字があります。`;
+    case 'hidden-box': return `左上から数えて ${box} 番目のブロックに、入る場所が 1 か所しかない数字があります。`;
+    case 'advanced': return `候補を書き出して絞り込むと、決まるマスが見えてきます。${r} 行目のあたりに注目してみましょう。`;
+  }
+}
+
+function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
+  const p = parseId(id)!;
+  const puzzle: Nanpure = useMemo(() => generate(p.roast, p.seed), [id]);
+  const { size, givens, solution } = puzzle;
+  const { rows: bRows, cols: bCols } = boxDims(size);
+  const settings = useData().settings;
+
+  const empty: State = { values: givens.map(() => 0), notes: givens.map(() => 0), hints: 0 };
+  const [st, setSt] = useState<State>((saved as State | undefined) ?? empty);
+  const [sel, setSel] = useState<number>(givens.findIndex((v) => v === 0));
+  const [memo, setMemo] = useState(false);
+  const [past, setPast] = useState<State[]>([]);
+  const [future, setFuture] = useState<State[]>([]);
+  const [hint, setHint] = useState<Hint | null>(null);
+  const [notice, setNotice] = useState('');
+
+  const value = (i: number) => givens[i] || st.values[i];
+  const grid = givens.map((_, i) => value(i));
+
+  const commit = (next: State) => {
+    setPast((h) => [...h.slice(-200), st]);
+    setFuture([]);
+    setSt(next);
+    setHint(null);
+    setNotice('');
+    onSave(next);
+    const full = next.values.every((v, i) => givens[i] || v);
+    if (full) {
+      const ok = next.values.every((v, i) => givens[i] || v === solution[i]);
+      if (ok) onSolved({ hintsUsed: next.hints });
+      else setNotice('すべて埋まりましたが、どこかに違う数字があるようです。');
+    }
+  };
+
+  const peers = (a: number, b: number) =>
+    Math.floor(a / size) === Math.floor(b / size) ||
+    a % size === b % size ||
+    (Math.floor(a / size / bRows) === Math.floor(b / size / bRows) && Math.floor((a % size) / bCols) === Math.floor((b % size) / bCols));
+
+  const input = (n: number) => {
+    if (solved || sel < 0 || givens[sel]) return;
+    if (memo) {
+      if (st.values[sel]) return;
+      const notes = st.notes.slice();
+      notes[sel] ^= 1 << n;
+      commit({ ...st, notes });
+      return;
+    }
+    const values = st.values.slice();
+    values[sel] = values[sel] === n ? 0 : n;
+    const notes = st.notes.slice();
+    if (values[sel]) {
+      notes[sel] = 0;
+      // 同じ行・列・ブロックのメモから、その数字を消す
+      for (let i = 0; i < size * size; i++) if (i !== sel && peers(i, sel)) notes[i] &= ~(1 << n);
+    }
+    commit({ ...st, values, notes });
+  };
+
+  const erase = () => {
+    if (solved || sel < 0 || givens[sel]) return;
+    const values = st.values.slice();
+    const notes = st.notes.slice();
+    values[sel] = 0;
+    notes[sel] = 0;
+    commit({ ...st, values, notes });
+  };
+
+  const undo = () => {
+    if (!past.length) return;
+    setFuture((f) => [st, ...f]);
+    const prev = past[past.length - 1];
+    setPast((h) => h.slice(0, -1));
+    setSt(prev);
+    onSave(prev);
+  };
+  const redo = () => {
+    if (!future.length) return;
+    setPast((h) => [...h, st]);
+    const [next, ...rest] = future;
+    setFuture(rest);
+    setSt(next);
+    onSave(next);
+  };
+
+  const askHint = () => {
+    if (solved) return;
+    if (hint && hint.stage === 1) {
+      setHint({ ...hint, stage: 2 });
+      setSel(hint.cell);
+      return;
+    }
+    if (hint && hint.stage === 2) {
+      // 3 段階目：答えを入れる
+      const values = st.values.slice();
+      values[hint.cell] = hint.value;
+      const notes = st.notes.slice();
+      notes[hint.cell] = 0;
+      setSel(hint.cell);
+      commit({ ...st, values, notes, hints: st.hints + 1 });
+      return;
+    }
+    const wrong = st.values.findIndex((v, i) => v && v !== solution[i]);
+    if (wrong >= 0) {
+      setHint({ stage: 1, cell: wrong, value: 0, text: '違う数字が入っているマスがあります。もう一度押すと場所を示します。' });
+      setSt((s) => ({ ...s, hints: s.hints + 1 }));
+      return;
+    }
+    const step = nextStep(grid, size);
+    const cell = step?.cell ?? grid.findIndex((v) => v === 0);
+    if (cell < 0) return;
+    setHint({ stage: 1, cell, value: solution[cell], text: step ? describe(step, size) : '空いているマスから、もう一度見直してみましょう。' });
+    setSt((s) => ({ ...s, hints: s.hints + 1 }));
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      if (/^[1-9]$/.test(k) && Number(k) <= size) input(Number(k));
+      else if (k === 'Backspace' || k === 'Delete' || k === '0') erase();
+      else if (k === 'm' || k === 'M') setMemo((m) => !m);
+      else if (k.startsWith('Arrow')) {
+        const cur = sel < 0 ? 0 : sel;
+        const r = Math.floor(cur / size), c = cur % size;
+        const nr = k === 'ArrowUp' ? (r + size - 1) % size : k === 'ArrowDown' ? (r + 1) % size : r;
+        const nc = k === 'ArrowLeft' ? (c + size - 1) % size : k === 'ArrowRight' ? (c + 1) % size : c;
+        setSel(nr * size + nc);
+      } else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const selVal = sel >= 0 ? value(sel) : 0;
+  const counts = Array.from({ length: size + 1 }, (_, n) => grid.filter((v) => v === n).length);
+  const noteCols = size === 9 ? 3 : 3;
+
+  return (
+    <div>
+      <div class="board" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }} role="grid" aria-label="ナンプレの盤面">
+        {grid.map((v, i) => {
+          const r = Math.floor(i / size), c = i % size;
+          const cls = [
+            'cell',
+            givens[i] ? 'given' : '',
+            i === sel ? 'sel' : sel >= 0 && peers(i, sel) ? 'peer' : '',
+            v && v === selVal && i !== sel ? 'same' : '',
+            (c + 1) % bCols === 0 && c < size - 1 ? 'br' : '',
+            (r + 1) % bRows === 0 && r < size - 1 ? 'bb' : '',
+            settings.nanpureMistakeHighlight && !givens[i] && v && v !== solution[i] ? 'wrong' : '',
+            hint && hint.stage === 2 && hint.cell === i ? 'hint-cell' : '',
+          ].filter(Boolean).join(' ');
+          return (
+            <button
+              key={i}
+              class={cls}
+              role="gridcell"
+              aria-label={`${r + 1} 行 ${c + 1} 列、${v ? v : '空欄'}${givens[i] ? '（最初から）' : ''}`}
+              onClick={() => setSel(i)}
+            >
+              {v ? (
+                v
+              ) : st.notes[i] ? (
+                <span class="notes" style={{ gridTemplateColumns: `repeat(${noteCols}, 1fr)` }}>
+                  {Array.from({ length: size }, (_, k) => <span key={k}>{st.notes[i] & (1 << (k + 1)) ? k + 1 : ''}</span>)}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+
+      {!solved && (
+        <div class="pad">
+          <div class="nums" style={{ gridTemplateColumns: `repeat(${size === 9 ? 9 : 6}, minmax(0, 1fr))` }}>
+            {Array.from({ length: size }, (_, k) => (
+              <button key={k} onClick={() => input(k + 1)} disabled={!memo && counts[k + 1] >= size} aria-label={`${k + 1} を入れる`}>
+                {k + 1}
+              </button>
+            ))}
+          </div>
+          <div class="tools">
+            <button aria-pressed={memo} onClick={() => setMemo((m) => !m)}>メモ</button>
+            <button onClick={erase}>消す</button>
+            <button onClick={undo} disabled={!past.length}>戻す</button>
+            <button onClick={redo} disabled={!future.length}>進める</button>
+          </div>
+          <div class="row" style={{ justifyContent: 'center' }}>
+            <button class="btn ghost" onClick={askHint}>
+              {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '答えを入れる' : 'そのマスを消す') : 'ヒント'}
+            </button>
+          </div>
+          {hint && (
+            <p class="hint" role="status">
+              <b>ヒント</b>
+              {hint.stage === 1 ? hint.text : hint.value ? '光っているマスに注目してみましょう。' : '光っているマスの数字を見直してみましょう。'}
+            </p>
+          )}
+          {notice && <p class="notice" role="status">{notice}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export const nanpureGenre: Genre = {
+  id: 'nanpure',
+  name: 'ナンプレ',
+  description: '縦・横・ブロックに同じ数字が並ばないように。数字を一つずつ確かめながら埋めていきます。',
+  meta,
+  Play,
+};
