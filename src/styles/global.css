@@ -329,7 +329,7 @@ ol.flow li { line-height: 1.8; }
 .with-icon svg { width: 1.15em; height: 1.15em; color: var(--accent); flex: none; }
 
 /* トップ：旅とカフェ */
-.tagline { margin: 18px 0 0; font-family: var(--font-head); font-size: clamp(1.15rem, 4.2vw, 1.4rem); color: var(--ink); letter-spacing: 0.02em; }
+.tagline { margin: 14px 0 0; font-family: var(--font-head); font-size: 0.95rem; color: var(--sub); letter-spacing: 0.04em; }
 .journey-section { margin-top: 18px; }
 .journey { display: grid; gap: 12px; padding: 12px 12px 16px; }
 .journey-art { aspect-ratio: 200 / 140; background: #F8F2E8; border-radius: 3px; }
