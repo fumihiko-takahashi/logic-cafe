@@ -6,6 +6,7 @@ import { useData, markSeen, travelTo } from '../../store/store';
 import { link, navigate, type ZukanView } from '../../app/router';
 import { Back } from '../../components/parts';
 import { Art } from '../../components/Art';
+import { GenreIcon } from '../../components/icons';
 import { artOf } from '../../collection/art';
 import {
   BEANS, BEAN_TIERS, CITIES, MENUS, REGIONS, SERIES_NAME, beanById, cityById, menuById, regionById, seriesOf,
@@ -278,7 +279,7 @@ function Beans() {
       </p>
       {GENRES.map((g) => (
         <section key={g.id} class="section">
-          <h2>{g.name}</h2>
+          <h2 class="with-icon"><GenreIcon genre={g.id} />{g.name}</h2>
           {roasts.map((r) => {
             const n = state.solvedBy[comboKey(g.id, r)] ?? 0;
             return (

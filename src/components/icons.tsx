@@ -57,31 +57,43 @@ export function Bean({ filled }: { filled: boolean }) {
   );
 }
 
-/** スタンプの絵柄。インクの円の中にジャンルの印 */
+/** パズルの印（ナンプレは方眼、推理はルーペ、覆面算は数字と記号、ひらめきは電球）。48×48 の中央に描く */
+function GenreMotif({ genre }: { genre: GenreId }) {
+  return genre === 'nanpure' ? (
+    <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" fill="none" stroke="currentColor" stroke-width="1.6" />
+  ) : genre === 'deduction' ? (
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="22.5" cy="22.5" r="6" />
+      <path d="M27 27l5 5" />
+    </g>
+  ) : genre === 'masked' ? (
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />
+    </g>
+  ) : (
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 27c-2-1.6-3-3.6-3-6a7 7 0 0 1 14 0c0 2.4-1 4.4-3 6v3h-8z" />
+      <path d="M21 33h6" />
+    </g>
+  );
+}
+
+/** パズルのアイコン（スタンプと同じ印を、枠なしで） */
+export function GenreIcon({ genre }: { genre: GenreId }) {
+  return (
+    <svg viewBox="11 11 26 26" aria-hidden="true">
+      <GenreMotif genre={genre} />
+    </svg>
+  );
+}
+
+/** スタンプの絵柄。インクの円の中にパズルの印 */
 export function StampMark({ genre }: { genre: GenreId }) {
-  const motif =
-    genre === 'nanpure' ? (
-      <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" fill="none" stroke="currentColor" stroke-width="1.6" />
-    ) : genre === 'deduction' ? (
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <circle cx="22.5" cy="22.5" r="6" />
-        <path d="M27 27l5 5" />
-      </g>
-    ) : genre === 'masked' ? (
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />
-      </g>
-    ) : (
-      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 27c-2-1.6-3-3.6-3-6a7 7 0 0 1 14 0c0 2.4-1 4.4-3 6v3h-8z" />
-        <path d="M21 33h6" />
-      </g>
-    );
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.4" />
       <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.5 2.2" />
-      {motif}
+      <GenreMotif genre={genre} />
     </svg>
   );
 }

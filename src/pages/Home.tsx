@@ -2,6 +2,7 @@ import { useData } from '../store/store';
 import { link } from '../app/router';
 import { GENRES, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
 import { RoastBadge, StampCardView } from '../components/parts';
+import { GenreIcon } from '../components/icons';
 import { cardState, stamps } from '../progress/rules';
 import { todayString } from '../lib/date';
 import { collectionState } from '../progress/collection';
@@ -24,7 +25,10 @@ export function Home() {
         <h2>本日のおすすめの問題</h2>
         {dailyMeta && (
           <div class="card daily">
-            <span class="kicker">{genreOfPuzzle(dailyId)?.name}</span>
+            <span class="kicker with-icon">
+              {genreOfPuzzle(dailyId) && <GenreIcon genre={genreOfPuzzle(dailyId)!.id} />}
+              {genreOfPuzzle(dailyId)?.name}
+            </span>
             <h3>{dailyMeta.title}</h3>
             <div class="row">
               <RoastBadge roast={dailyMeta.roast} />
@@ -46,11 +50,14 @@ export function Home() {
         <div class="menu-grid">
           {GENRES.map((g) => (
             <a key={g.id} class="card card-link genre" href={link(`menu/${g.id}`)}>
-              <h3>
-                {g.name}
-                <span class="chev" aria-hidden="true">›</span>
-              </h3>
-              <p>{g.description}</p>
+              <span class="genre-badge"><GenreIcon genre={g.id} /></span>
+              <span class="genre-body">
+                <h3>
+                  {g.name}
+                  <span class="chev" aria-hidden="true">›</span>
+                </h3>
+                <p>{g.description}</p>
+              </span>
             </a>
           ))}
         </div>
