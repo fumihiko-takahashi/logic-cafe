@@ -1,0 +1,66 @@
+/* コーヒー図鑑の画面 */
+.ticket { display: grid; gap: 12px; margin-top: 20px; border-color: var(--gold); }
+.ticket p { margin: 0; }
+.ticket .btn { justify-self: start; }
+
+.worldmap { display: grid; gap: 10px; }
+.worldmap .chips { justify-content: flex-start; margin: 0; max-width: none; }
+.worldmap .chip { min-height: 36px; font-size: 0.85rem; color: var(--sub); }
+.worldmap .chip.on { border-color: var(--accent); background: var(--select); color: var(--ink); }
+.worldmap svg { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.worldmap .sea { fill: color-mix(in srgb, var(--surface) 82%, #9DB9C4); }
+.worldmap .land { fill: color-mix(in srgb, var(--surface) 70%, #D9C2A0); stroke: color-mix(in srgb, var(--sub) 55%, transparent); stroke-linejoin: round; }
+.worldmap .route { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+.worldmap .home { fill: var(--surface); stroke: var(--accent); }
+.worldmap .dot circle:not(.hit) { fill: color-mix(in srgb, var(--sub) 45%, transparent); stroke: none; }
+.worldmap .dot.cand circle:not(.hit) { fill: var(--gold); stroke: var(--surface); }
+.worldmap .dot.sel circle:not(.hit) { fill: var(--accent); stroke: var(--surface); }
+.worldmap .pin circle:not(.hit):not(.ring) { fill: var(--accent); stroke: var(--surface); }
+.worldmap .pin .ring { fill: none; stroke: var(--accent); opacity: 0.6; }
+.worldmap .hit { fill: transparent; }
+.worldmap .tap { cursor: pointer; }
+.worldmap .name { fill: var(--ink); font-family: var(--font-body); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.map-note { margin-top: 8px; font-size: 0.88rem; }
+
+.series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.series { display: grid; gap: 6px; }
+.series h3 { font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; }
+.series .chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
+.series .count { margin: 0; color: var(--sub); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.series .count strong { font-family: var(--font-head); font-size: 1.3rem; color: var(--ink); margin-right: 2px; }
+.series .sub { margin: 0; color: var(--sub); font-size: 0.8rem; }
+.bar { height: 4px; border-radius: 2px; background: var(--soft); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.new { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: var(--surface); font-size: 0.7rem; vertical-align: 2px; }
+
+.trip-item { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.trip-item.on { border-color: var(--accent); background: var(--select); }
+.free-toggle { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--sub); font-size: 0.9rem; min-height: 44px; cursor: pointer; }
+.free-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.trip-confirm { position: sticky; bottom: 12px; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 6px 20px -10px rgb(59 47 42 / 0.45); }
+.trip-confirm p { margin: 0; }
+.trip-confirm.empty { box-shadow: var(--shadow); }
+
+.zukan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin-top: 12px; }
+.zukan-grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); margin-top: 20px; }
+.zukan-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+.zcard { display: grid; gap: 4px; align-content: start; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.2s ease-out; }
+a.zcard:hover { border-color: var(--accent); }
+.zname { font-family: var(--font-head); font-size: 0.85rem; line-height: 1.4; }
+.zsub { color: var(--sub); font-size: 0.78rem; }
+.zcard.locked { border-style: dashed; background: transparent; box-shadow: none; place-items: center; text-align: center; aspect-ratio: 1; align-content: center; }
+.zcard.locked.wide { aspect-ratio: auto; min-height: 120px; }
+.zcard .q { font-family: var(--font-head); font-size: 1.6rem; color: color-mix(in srgb, var(--sub) 60%, transparent); }
+.region-count { color: var(--sub); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.region-count.done { color: var(--ok); border: 1.5px solid var(--ok); border-radius: 999px; padding: 0 10px; transform: rotate(-4deg); font-weight: 500; }
+.bean-row { margin-top: 14px; }
+.bean-head { display: flex; gap: 10px; align-items: baseline; margin: 0; font-size: 0.95rem; }
+.bean-head span { color: var(--sub); font-size: 0.8rem; }
+
+.zdetail { display: grid; gap: 6px; margin-top: 8px; max-width: 560px; }
+.zdetail .art { max-width: 420px; justify-self: center; width: 100%; margin-bottom: 8px; }
+.zdetail.city .art { max-width: none; }
+.zdetail .kicker { margin: 0; color: var(--sub); font-size: 0.85rem; }
+.zdetail h1 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+.zdetail .zsub { margin: 0; font-size: 0.85rem; }
+.zdetail .zbody { margin: 10px 0 0; line-height: 1.95; white-space: pre-line; }

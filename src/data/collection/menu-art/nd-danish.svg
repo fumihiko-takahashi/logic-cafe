@@ -1,0 +1,16 @@
+<!-- デニッシュ：バターを折り込んだ生地に、ジャムをのせた風車の形 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+
+<path class="o c-wood" d="M48 106L48 116L100 148L152 116L152 106Z"/>
+<path class="o c-sand" d="M100 72L152 106L100 140L48 106Z"/>
+<path class="o c-gold" d="M100 72L126 90L100 106Z"/>
+<path class="o c-gold" d="M152 106L126 122L100 106Z"/>
+<path class="o c-gold" d="M100 140L74 122L100 106Z"/>
+<path class="o c-gold" d="M48 106L74 90L100 106Z"/>
+<ellipse class="o c-berry" cx="100" cy="106" rx="11" ry="8"/>
+<path class="det" d="M104 84L112 90M138 108L130 112M96 128L88 122M62 104L70 98"/>
+<path class="hatch" d="M120 126L124 132M128 122L132 128M136 118L140 124"/>
+<path class="hl" d="M97 103C99 101 102 101 104 102"/>
+<path class="hl" d="M56 100L72 90"/>

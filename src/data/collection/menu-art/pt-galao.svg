@@ -1,0 +1,13 @@
+<!-- ガラオン：受け皿にのった背の高いグラスのミルクコーヒー、泡 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="64" ry="14"/>
+<ellipse class="det" cx="100" cy="150" rx="38" ry="7.0"/>
+
+<path class="o c-foam" d="M70 56L76 148Q100 156 124 148L130 56Z"/>
+<path class="o c-milk" d="M72 76L76 148Q100 156 124 148L128 76A28 6 0 0 1 72 76Z"/>
+<path class="o c-coffee" d="M75 112Q100 120 125 112L124 147Q100 155 76 147Z"/>
+<path class="o c-foam" d="M72 76A28 6 0 0 0 128 76A28 6 0 0 0 72 76Z"/>
+<ellipse class="pen" cx="100" cy="56" rx="30" ry="6.5"/>
+<path class="hatch" d="M116 84L114 108M121 82L119 104M111 86L109 108"/>
+<path class="hl" d="M79 66L83 138"/>
+<path class="steam" d="M90 44C84 36 96 30 90 22M108 44C102 36 114 30 108 22"/>

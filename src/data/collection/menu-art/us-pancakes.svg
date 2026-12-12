@@ -1,0 +1,15 @@
+<!-- パンケーキ：三枚重ねにバターとメープルシロップ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="82" ry="20"/>
+<ellipse class="det" cx="100" cy="151" rx="56" ry="11"/>
+<path class="o c-sand" d="M48 136L48 146A52 12 0 0 0 152 146L152 136Z"/>
+<ellipse class="o c-wood" cx="100" cy="136" rx="52" ry="12"/>
+<path class="o c-sand" d="M48 122L48 134A52 12 0 0 0 152 134L152 122Z"/>
+<ellipse class="o c-wood" cx="100" cy="122" rx="52" ry="12"/>
+<path class="o c-sand" d="M48 108L48 120A52 12 0 0 0 152 120L152 108Z"/>
+<ellipse class="o c-wood" cx="100" cy="108" rx="52" ry="12"/>
+<path class="o c-coffee" d="M64 106Q100 98 138 106Q142 114 134 116Q133 128 127 130Q123 118 113 117Q106 123 99 117Q89 119 87 128Q81 127 81 118Q67 117 64 106Z"/>
+<path class="o c-yellow" d="M88 90L112 88L116 100L92 103Z"/>
+<path class="det" d="M88 90L92 103M112 88L116 100"/>
+<path class="hatch" d="M60 130L64 128M56 140L62 137M140 127L144 124M138 142L145 139"/>
+<path class="hl" d="M62 114C62 118 64 121 68 123"/>

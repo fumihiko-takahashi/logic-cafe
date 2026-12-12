@@ -1,0 +1,13 @@
+<!-- ボーロ・デ・フバー：粉砂糖をふった、中央に穴のあるとうもろこし粉のケーキ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="124" rx="80" ry="44"/>
+<ellipse class="det" cx="100" cy="122" rx="58" ry="30"/>
+<ellipse class="f c-stone2" cx="104" cy="146" rx="52" ry="8"/>
+<path class="o c-yellow" d="M44 108L44 128A56 24 0 0 0 156 128L156 108Z"/>
+<path class="det" d="M52 120L52 138M64 124L64 144M78 128L78 148M92 130L92 150M108 130L108 150M122 128L122 148M136 124L136 144M148 120L148 138"/>
+<ellipse class="o c-yellow" cx="100" cy="108" rx="56" ry="24"/>
+<ellipse class="o c-foam" cx="100" cy="106" rx="46" ry="19"/>
+<ellipse class="o c-gold" cx="100" cy="106" rx="17" ry="6.5"/>
+<path class="pen" d="M60 104l3 1M72 114l3 0M130 114l3 0M140 104l3 0M84 96l3 0M114 97l3 0M104 118l3 0M92 118l3 0M68 98l3-1M132 98l3-1"/>
+<path class="hatch" d="M130 134L136 130M136 138L144 132M142 134L148 128"/>
+<path class="hl" d="M56 100C60 94 68 90 76 88"/>

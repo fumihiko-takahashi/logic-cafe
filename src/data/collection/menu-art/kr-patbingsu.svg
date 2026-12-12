@@ -1,0 +1,18 @@
+<!-- パッピンス：小豆とお餅をのせたかき氷の器 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="56" ry="9"/>
+<ellipse class="o c-white" cx="100" cy="150" rx="34" ry="7"/>
+<path class="o c-white" d="M94 128L92 148Q100 152 108 148L106 128Z"/>
+<path class="o c-white" d="M42 100Q46 132 100 136Q154 132 158 100Z"/>
+<path class="hl" d="M50 108Q54 120 68 126"/>
+<ellipse class="o c-white" cx="100" cy="100" rx="58" ry="12"/>
+<path class="o c-foam" d="M52 98C52 66 72 50 100 50C128 50 148 66 148 98Q100 110 52 98Z"/>
+<path class="det" d="M66 84Q82 76 96 82M104 70Q120 66 132 76M72 94Q96 100 124 94"/>
+<path class="o c-choco" d="M60 96Q66 82 78 88Q82 96 74 102Q64 102 60 96Z"/>
+<path class="o c-choco" d="M122 90Q132 80 142 90Q144 98 134 102Q124 100 122 90Z"/>
+<path class="o c-white" d="M88 60L100 56L104 66L92 70Z"/>
+<path class="o c-white" d="M106 74L118 70L122 80L110 84Z"/>
+<circle class="o c-red" cx="86" cy="86" r="7"/>
+<path class="o c-leaf" d="M96 88L108 84L112 94L100 98Z"/>
+<path class="o c-yellow" d="M100 100Q104 104 112 100L116 100Q112 94 104 96Z"/>
+<path class="hatch" d="M138 78L142 90M142 74L146 86M132 80L136 90"/>

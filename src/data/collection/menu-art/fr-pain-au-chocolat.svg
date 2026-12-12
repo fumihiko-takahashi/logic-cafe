@@ -1,0 +1,10 @@
+<!-- パン・オ・ショコラ：層のあるパンから、チョコレートがのぞく -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="78" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="48" ry="8"/>
+<path class="o c-gold" d="M40 112C40 90 58 80 82 80L128 78C148 78 162 90 162 110C162 130 148 142 128 142L78 144C54 144 40 132 40 112Z"/>
+<ellipse class="o c-choco" cx="158" cy="100" rx="7" ry="9"/>
+<ellipse class="o c-choco" cx="158" cy="122" rx="7" ry="9"/>
+<path class="det" d="M74 82Q82 112 74 143M100 80Q108 112 100 143M126 78Q134 110 126 142M56 92Q60 112 56 134"/>
+<path class="hatch" d="M60 138L64 132M70 140L74 134M110 140L113 134M120 140L124 133M142 136L146 130"/>
+<path class="hl" d="M58 90C70 84 84 83 96 83"/>

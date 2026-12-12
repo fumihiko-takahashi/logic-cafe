@@ -1,0 +1,14 @@
+<!-- メイア・デ・レイテ：幅広のカップにミルクコーヒー、受け皿のビスケット -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="66" ry="15"/>
+<ellipse class="det" cx="100" cy="150" rx="40" ry="7.5"/>
+<rect class="o c-sand" x="24" y="144" width="20" height="14" rx="2" transform="rotate(-10 34 151)"/><path class="det" d="M28 150L40 147"/><path class="ln c-cream" d="M137 112C160 108 162 138 133 140"/><path class="lnin" d="M137 112C160 108 162 138 133 140"/>
+<path class="o c-cream" d="M62 100C63 130 78 152 100 152C122 152 137 130 138 100Z"/>
+<path class="o c-blue" d="M64 116Q100 130 136 116L134 122Q100 136 66 122Z"/>
+<path class="det" d="M74 142Q100 158 126 142"/>
+<path class="hatch" d="M126 106L121 132M131 104L127 124M120 110L116 136"/>
+<path class="hl" d="M69 106C70 120 74 130 80 138"/>
+<ellipse class="o c-cream" cx="100" cy="100" rx="38" ry="10"/>
+<ellipse class="o c-milk" cx="100" cy="100.5" rx="32" ry="7.5"/>
+<ellipse class="o c-coffee" cx="100" cy="101" rx="25" ry="5"/>
+<path class="steam" d="M88 84C81 74 96 66 88 54M108 82C101 72 116 64 108 52"/>

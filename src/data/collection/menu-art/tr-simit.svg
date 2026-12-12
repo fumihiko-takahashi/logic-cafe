@@ -1,0 +1,11 @@
+<!-- シミット：ごまをまぶした輪の形のパン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="150" rx="76" ry="16"/>
+
+<ellipse class="o c-wood" cx="100" cy="112" rx="64" ry="38"/>
+<ellipse class="o c-white" cx="100" cy="112" rx="26" ry="14"/>
+<ellipse class="o c-wood" cx="100" cy="106" rx="58" ry="33"/>
+<ellipse class="o c-white" cx="100" cy="106" rx="24" ry="12"/>
+<path class="det" d="M52 92Q66 82 84 80M116 80Q136 82 148 94M58 122Q74 134 92 136M112 136Q132 134 146 122"/>
+<path class="det" d="M62 100L64 101M72 92L74 93M84 90L86 91M70 110L72 111M60 112L62 113M138 100L140 101M128 92L130 93M118 90L120 91M140 112L142 113M130 120L132 121M70 122L72 123M82 126L84 127M110 128L112 129M122 124L124 125M96 128L98 129M92 84L94 85M104 84L106 85"/>
+<path class="hl" d="M58 96C62 90 70 85 80 82"/>

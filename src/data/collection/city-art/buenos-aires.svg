@@ -1,0 +1,24 @@
+<!-- ブエノスアイレス：七月九日大通りのオベリスクと、パリ風の建物、歩道のカフェ -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-wall" d="M0 116V66H50V116Z"/>
+<path class="o c-copper" d="M0 66V52H50V66Z"/>
+<path class="det" d="M6 74h6M18 74h6M30 74h6M6 86h6M18 86h6M30 86h6M6 98h6M18 98h6M30 98h6M0 60H50"/>
+<path class="o c-wall" d="M150 116V62H200V116Z"/>
+<path class="o c-copper" d="M150 62V48H200V62Z"/>
+<path class="det" d="M156 70h6M168 70h6M180 70h6M156 82h6M168 82h6M180 82h6M156 94h6M168 94h6M180 94h6M150 56H200"/>
+<path class="hatch" d="M44 68L46 112M40 68L42 112M144 68L146 112"/>
+<path class="o c-white" d="M92 116L96 32L100 10L104 32L108 116Z"/>
+<path class="hatch" d="M102 36L105 112M104 36L106 112"/>
+<path class="det" d="M99 40V50M99 56V66"/>
+<path class="hl" d="M97 40L95 108"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="det" d="M70 120H130M64 126H136M58 132H142"/>
+<ellipse class="o c-white" cx="30" cy="126" rx="14" ry="3.500"/>
+<path class="pen" d="M30 130V138M23 139H37"/>
+<path class="o c-cream" d="M26 120h7v3.500c0 2-1.500 3-3.500 3s-3.500-1-3.500-3z"/>
+<path class="steam" d="M28 116c-2-2 2-4 0-7"/>
+<circle class="o c-leaf" cx="64" cy="100" r="12"/>
+<path class="pen" d="M64 112V116"/>
+<circle class="o c-leaf" cx="136" cy="100" r="12"/>
+<path class="pen" d="M136 112V116"/>

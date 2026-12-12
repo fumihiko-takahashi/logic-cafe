@@ -1,0 +1,17 @@
+<!-- パブロバ：生クリームと果物をのせたメレンゲのお菓子 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="140" rx="80" ry="22"/>
+<path class="o c-foam" d="M50 132C44 100 66 82 100 82C134 82 156 100 150 132Q100 146 50 132Z"/>
+<path class="det" d="M62 114Q62 128 66 136M78 108Q76 126 80 140M98 104Q98 126 100 144M120 108Q122 126 120 140M136 114Q138 128 134 136"/>
+<path class="hatch" d="M140 112L144 128M145 110L148 124"/>
+<path class="o c-white" d="M58 98C56 80 76 70 100 70C124 70 144 80 142 98Q100 110 58 98Z"/>
+<path class="det" d="M74 90Q86 82 98 88M108 82Q120 82 128 90"/>
+<path class="o c-red" d="M62 86C52 90 54 104 66 110C78 104 84 94 78 84Z"/>
+<circle class="o c-leaf" cx="100" cy="80" r="14"/>
+<circle class="o c-matcha" cx="100" cy="80" r="10"/>
+<path class="det" d="M100 80L100 72M100 80L107 76M100 80L107 85M100 80L93 85M100 80L93 76"/>
+<circle class="o c-blue" cx="122" cy="88" r="7"/>
+<circle class="o c-blue" cx="132" cy="96" r="7"/>
+<circle class="o c-yellow" cx="86" cy="100" r="7"/>
+<path class="det" d="M83 99L89 101"/>
+<path class="hl" d="M66 112Q58 104 62 98"/>

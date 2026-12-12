@@ -1,0 +1,14 @@
+<!-- カフェ・コン・レチェ：ミルクたっぷりのコーヒー、ガラスのカップと受け皿のスプーン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+<path class="ln c-white" d="M146 100C176 96 178 134 142 138"/><path class="lnin" d="M146 100C176 96 178 134 142 138"/>
+<path class="o c-white" d="M50 86L56 134Q58 152 100 152Q142 152 144 134L150 86Z"/>
+<path class="o c-milk" d="M52 100Q100 112 148 100L143 134Q141 150 100 150Q59 150 57 134Z"/>
+<path class="hatch" d="M132 116L130 140M138 112L136 134M126 122L124 144"/>
+<path class="hl" d="M58 92L62 130"/>
+<ellipse class="o c-white" cx="100" cy="86" rx="50" ry="13"/>
+<ellipse class="o c-milk" cx="100" cy="87" rx="44" ry="10"/>
+<ellipse class="o c-foam" cx="100" cy="87" rx="30" ry="6.5"/>
+<path class="ln c-metal" d="M132 150L168 146"/><path class="lnin" d="M132 150L168 146"/>
+<path class="steam" d="M84 66C76 56 92 48 84 36M104 64C96 54 112 46 104 32M122 68C116 60 128 54 122 46"/>

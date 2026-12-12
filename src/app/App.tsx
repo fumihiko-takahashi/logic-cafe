@@ -1,7 +1,8 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import type { ComponentType } from 'preact';
 import { link, useRoute } from './router';
 import { useData } from '../store/store';
-import { CupLogo, InfoIcon, SettingsIcon } from '../components/icons';
+import { BookIcon, CupLogo, InfoIcon, SettingsIcon } from '../components/icons';
 import { Home } from '../pages/Home';
 import { Menu } from '../pages/Menu';
 import { Play } from '../pages/Play';
@@ -11,6 +12,20 @@ import { About } from '../pages/About';
 import { NotFound } from '../pages/NotFound';
 import { dailyPuzzleId } from '../puzzles/registry';
 import { todayString } from '../lib/date';
+
+// 図鑑はイラストと地図が大きいので、開いたときに読み込む
+function lazyPage<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
+  let Loaded: ComponentType<P> | null = null;
+  let pending: Promise<void> | null = null;
+  return function Lazy(props: P) {
+    const [, setReady] = useState(false);
+    if (Loaded) return <Loaded {...props} />;
+    pending ??= load().then((m) => void (Loaded = m.default));
+    pending.then(() => setReady(true));
+    return <div class="page"><p class="lead">読み込んでいます…</p></div>;
+  };
+}
+const Zukan = lazyPage(() => import('../pages/zukan/Zukan'));
 
 export function App() {
   const route = useRoute();
@@ -32,6 +47,7 @@ export function App() {
     case 'stamps': page = <Stamps />; break;
     case 'settings': page = <Settings />; break;
     case 'about': page = <About />; break;
+    case 'zukan': page = <Zukan key={route.view + (route.id ?? '')} view={route.view} id={route.id} />; break;
     default: page = <NotFound />;
   }
 
@@ -43,6 +59,7 @@ export function App() {
           <span>Logic Cafe</span>
         </a>
         <nav>
+          <a class="icon-btn" href={link('zukan')} aria-label="コーヒー図鑑"><BookIcon /></a>
           <a class="icon-btn" href={link('about')} aria-label="遊び方"><InfoIcon /></a>
           <a class="icon-btn" href={link('settings')} aria-label="設定"><SettingsIcon /></a>
         </nav>

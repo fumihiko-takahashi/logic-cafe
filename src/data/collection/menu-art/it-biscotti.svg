@@ -1,0 +1,12 @@
+<!-- ビスコッティ：アーモンド入りの焼き菓子を皿に重ねて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+<rect class="o c-wood" x="46" y="116" width="86" height="26" rx="9" transform="rotate(8 89 129)"/>
+<path class="det" d="M62 126L66 130M82 124L86 128M100 132L104 136M72 136L76 138M112 134L114 138"/>
+<rect class="o c-wood" x="68" y="98" width="88" height="26" rx="9" transform="rotate(-10 112 111)"/>
+<path class="det" d="M84 108L88 112M104 104L108 108M126 104L130 108M140 108L144 110M96 114L100 116"/>
+<rect class="o c-sand" x="52" y="78" width="90" height="26" rx="9" transform="rotate(-3 97 91)"/>
+<path class="det" d="M66 88L70 92M86 86L90 90M106 88L110 92M124 86L128 90M76 97L80 99M114 96L118 98"/>
+<path class="hatch" d="M130 92L128 100M136 92L134 100M124 92L122 100"/>
+<path class="hl" d="M60 84C80 82 100 82 120 82"/>

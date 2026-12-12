@@ -1,0 +1,12 @@
+<!-- カフェ・オ・レ：取っ手のない大きなボウルに、ミルク色のコーヒー -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="78" ry="16"/>
+<ellipse class="det" cx="100" cy="150" rx="40" ry="7"/>
+<path class="o c-cream" d="M41 90C43 130 66 152 100 152C134 152 157 130 159 90Z"/>
+<path class="o c-blue" d="M43.5 106Q100 128 156.5 106L155.5 115Q100 137 44.5 115Z"/>
+<path class="hatch" d="M142 120L136 142M148 112L143 134M136 128L131 146"/>
+<path class="hl" d="M52 98C54 114 60 126 68 135"/>
+<ellipse class="o c-cream" cx="100" cy="90" rx="59" ry="14"/>
+<ellipse class="o c-milk" cx="100" cy="91" rx="52" ry="10.5"/>
+<path class="det" d="M72 91C84 94 116 94 128 91"/>
+<path class="steam" d="M84 72C77 62 91 54 84 44M104 70C97 60 111 52 104 40M124 72C118 64 130 58 124 50"/>

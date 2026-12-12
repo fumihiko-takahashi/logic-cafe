@@ -1,0 +1,11 @@
+<!-- コンチャ：貝がら模様のピンクの砂糖がけの甘いパン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="124" rx="80" ry="44"/>
+<ellipse class="det" cx="100" cy="122" rx="56" ry="29"/>
+<ellipse class="f c-stone2" cx="104" cy="144" rx="52" ry="8"/>
+<path class="o c-sand" d="M46 108C46 140 154 140 154 108Z"/>
+<path class="o c-sand" d="M46 108C46 70 154 70 154 108C154 128 46 128 46 108Z"/>
+<path class="o c-pink" d="M52 104C52 76 148 76 148 104C148 120 52 120 52 104Z"/>
+<path class="det" d="M100 118L56 100M100 118L66 86M100 118L84 79M100 118L100 78M100 118L116 79M100 118L134 86M100 118L144 100"/>
+<path class="hatch" d="M58 126L64 128M70 130L76 132M132 130L138 128M142 124L148 122"/>
+<path class="hl" d="M60 96C64 88 72 83 82 80"/>

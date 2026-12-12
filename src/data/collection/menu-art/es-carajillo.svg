@@ -1,0 +1,14 @@
+<!-- カラヒージョ：ブランデーとコーヒーの二層、グラスの縁にレモンの皮 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="150" rx="62" ry="14"/>
+<ellipse class="det" cx="100" cy="148" rx="37" ry="7.0"/>
+
+<path class="ln c-foam" d="M126 98C150 94 152 128 124 130"/><path class="lnin" d="M126 98C150 94 152 128 124 130"/>
+<path class="o c-foam" d="M66 86L72 143Q96 150 120 143L126 86Z"/>
+<path class="o c-dark" d="M68 100L73 142Q96 149 119 142L124 100A28 6 0 0 1 68 100Z"/>
+<path class="o c-orange" d="M71 124Q96 132 121 124L119 142Q96 149 73 142Z"/>
+<ellipse class="o c-coffee" cx="96" cy="100" rx="28" ry="6"/>
+<ellipse class="pen" cx="96" cy="86" rx="30" ry="6.5"/>
+<path class="o c-yellow" d="M118 84C130 80 138 86 134 94C132 90 126 88 122 90Z"/>
+<path class="hl" d="M74 92L78 136"/>
+<path class="steam" d="M84 76C78 68 90 62 84 52M102 76C96 68 108 62 102 52"/>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 
 // GitHub Pages で深いリンクが 404 にならないよう、ハッシュでページを切り替える
+export type ZukanView = 'top' | 'trip' | 'cities' | 'menus' | 'beans' | 'card';
+
 export type Route =
   | { name: 'home' }
   | { name: 'menu'; genre: string }
@@ -9,6 +11,7 @@ export type Route =
   | { name: 'stamps' }
   | { name: 'settings' }
   | { name: 'about' }
+  | { name: 'zukan'; view: ZukanView; id?: string }
   | { name: 'notfound' };
 
 export function parseHash(hash: string): Route {
@@ -22,6 +25,11 @@ export function parseHash(hash: string): Route {
     case 'stamps': return { name: 'stamps' };
     case 'settings': return { name: 'settings' };
     case 'about': return { name: 'about' };
+    case 'zukan': {
+      const view = (arg ?? 'top') as ZukanView;
+      if (view === 'card') return parts[2] ? { name: 'zukan', view, id: parts[2] } : { name: 'notfound' };
+      return ['top', 'trip', 'cities', 'menus', 'beans'].includes(view) ? { name: 'zukan', view } : { name: 'notfound' };
+    }
     default: return { name: 'notfound' };
   }
 }

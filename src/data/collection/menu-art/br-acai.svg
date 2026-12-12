@@ -1,0 +1,24 @@
+<!-- アサイーボウル：バナナやいちご、グラノーラをのせたアサイーの器 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="156" rx="52" ry="8"/>
+<path class="o c-cream" d="M44 100C46 140 70 156 100 156C130 156 154 140 156 100Z"/>
+<path class="det" d="M60 128Q100 142 140 128M70 140Q100 150 130 140"/>
+<path class="hatch" d="M134 108L128 138M140 106L136 126M128 116L124 142"/>
+<path class="hl" d="M52 108C54 124 60 136 68 144"/>
+<ellipse class="o c-cream" cx="100" cy="100" rx="56" ry="14"/>
+<path class="o c-berry" d="M50 100C50 82 74 70 100 70C126 70 150 82 150 100C150 108 126 114 100 114C74 114 50 108 50 100Z"/>
+<path class="hatch" d="M118 104L124 100M126 104L132 100M110 108L116 104"/>
+<ellipse class="o c-yellow" cx="78" cy="82" rx="12" ry="8" transform="rotate(-24 78 82)"/>
+<ellipse class="det" cx="78" cy="82" rx="3" ry="2" transform="rotate(-24 78 82)"/>
+<ellipse class="o c-yellow" cx="100" cy="76" rx="12" ry="8"/>
+<ellipse class="det" cx="100" cy="76" rx="3" ry="2"/>
+<ellipse class="o c-yellow" cx="86" cy="94" rx="12" ry="8" transform="rotate(10 86 94)"/>
+<ellipse class="det" cx="86" cy="94" rx="3" ry="2" transform="rotate(10 86 94)"/>
+<path class="o c-red" d="M116 80C110 76 110 68 118 66C126 66 130 72 128 78C126 84 120 86 116 80Z"/>
+<path class="det" d="M118 66L120 62M115 72l2 0M122 74l2 0"/>
+<path class="o c-wood" d="M132 88L138 86L140 92L134 94Z"/>
+<path class="o c-wood" d="M62 94L68 92L70 98L64 100Z"/>
+<path class="o c-wood" d="M108 92L114 90L116 96L110 98Z"/>
+<path class="o c-wood" d="M126 98L132 97L132 103L126 103Z"/>
+<path class="o c-wood" d="M74 102L80 100L82 105L76 107Z"/>
+<path class="pen" d="M98 96l3 1M130 80l3-1M92 102l3 0"/>

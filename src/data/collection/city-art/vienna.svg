@@ -1,0 +1,26 @@
+<!-- ウィーン：シュテファン大聖堂と、広場のカフェの席 -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-wall2" d="M0 116V82H16V74H30V116Z"/>
+<path class="det" d="M5 90h6M5 100h6M19 84h6M19 94h6M19 104h6"/>
+<path class="o c-wall" d="M168 116V78H182V70H200V116Z"/>
+<path class="det" d="M173 86h5M173 96h5M173 106h5M187 78h6M187 88h6M187 98h6"/>
+<rect class="o c-stone" x="64" y="70" width="96" height="46"/>
+<path class="o c-gold" d="M60 72L76 36H148L164 72Z"/>
+<path class="det" d="M68 62L74 56L80 62L86 56L92 62L98 56L104 62L110 56L116 62L122 56L128 62L134 56L140 62L146 56L152 62L158 62M74 50L80 44L86 50L92 44L98 50L104 44L110 50L116 44L122 50L128 44L134 50L140 44L146 50"/>
+<path class="hatch" d="M150 40L160 66M146 40L156 66M154 44L162 64"/>
+<path class="pen" d="M70 116V96Q76 86 82 96V116M96 116V92Q103 80 110 92V116M124 116V96Q130 86 136 96V116M146 116V96Q151 88 156 96V116"/>
+<rect class="o c-stone" x="34" y="62" width="24" height="54"/>
+<path class="o c-stone" d="M34 62L39 34L46 6L53 34L58 62Z"/>
+<path class="det" d="M39 34H53M37 48H55M41 22H51M46 6V2M43 70V82M49 70V82M43 92V104M49 92V104"/>
+<path class="hatch" d="M53 66L53 112M55 66L55 112M50 40L53 58"/>
+<path class="hl" d="M38 70V108M40 40L37 58"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h14M40 130h18M120 126h16M150 134h14"/>
+<ellipse class="o c-white" cx="160" cy="118" rx="16" ry="4"/>
+<path class="pen" d="M160 122V136M152 137H168"/>
+<path class="o c-cream" d="M156 112h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M163 113.5c2 0 2 2.6-.2 2.6"/>
+<path class="o c-red" d="M180 108h10v12h-10z"/>
+<path class="pen" d="M180 120V137M190 120V137M180 126H192"/>
+<path class="steam" d="M158 108c-2-2 2-4 0-7M162 107c-2-2 2-4 0-6"/>

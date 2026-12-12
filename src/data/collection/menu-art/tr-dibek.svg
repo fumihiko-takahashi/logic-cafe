@@ -1,0 +1,17 @@
+<!-- ディベッキ・コーヒー：小さなカップと、石臼に入れた挽きたての豆と杵 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="156" rx="80" ry="13"/>
+<path class="ln c-wood2" d="M42 74L70 118"/><path class="lnin" d="M42 74L70 118"/>
+<path class="o c-stone" d="M32 112C32 142 46 152 66 152C86 152 100 142 100 112Z"/>
+<ellipse class="o c-stone" cx="66" cy="112" rx="34" ry="9"/>
+<ellipse class="o c-dark" cx="66" cy="113" rx="28" ry="6.5"/>
+<path class="hatch" d="M86 120L82 140M92 118L89 134"/>
+<path class="hl" d="M38 122C40 132 44 140 50 145"/>
+<ellipse class="o c-cream" cx="136" cy="150" rx="40" ry="10"/>
+<path class="ln c-cream" d="M158 122C174 120 174 142 156 144"/><path class="lnin" d="M158 122C174 120 174 142 156 144"/>
+<path class="o c-cream" d="M110 112C111 134 120 148 136 148C152 148 160 134 162 112Z"/>
+<path class="hatch" d="M152 118L148 136M157 116L154 130"/>
+<ellipse class="o c-cream" cx="136" cy="112" rx="26" ry="7"/>
+<ellipse class="o c-coffee" cx="136" cy="112.5" rx="21" ry="5"/>
+<path class="hl" d="M116 120C117 130 121 138 126 143"/>
+<path class="steam" d="M128 98C123 90 134 86 129 78M144 98C139 90 150 86 145 78"/>

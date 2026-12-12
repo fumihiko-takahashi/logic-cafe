@@ -1,0 +1,34 @@
+<!-- アディスアベバ：エントト山を背にした聖ギオルギス大聖堂と、ユーカリ並木、ジェベナのコーヒーセット -->
+<rect class="f c-sky" width="200" height="118"/>
+<path class="o c-mount" d="M0 88Q40 56 90 74Q130 50 200 80V116H0Z"/>
+<path class="hatch" d="M100 66l-8 12M106 66l-8 12M112 64l-8 12M118 64l-8 12"/>
+<path class="pen" d="M26 116V50M170 116V46"/>
+<path class="o c-green2" d="M18 74Q20 52 26 38Q32 52 34 74Q26 80 18 74Z"/>
+<path class="o c-green2" d="M162 70Q164 48 170 34Q176 48 178 70Q170 76 162 70Z"/>
+<path class="o c-green" d="M12 96Q14 72 20 62Q26 74 30 96Q20 102 12 96Z"/>
+<path class="o c-green" d="M164 98Q166 76 172 66Q178 78 182 98Q172 104 164 98Z"/>
+<path class="det" d="M26 44V70M170 40V66"/>
+<path class="o c-stone" d="M68 116V80L84 70H116L132 80V116Z"/>
+<path class="o c-stone2" d="M84 70V116M116 70V116"/>
+<path class="o c-stone" d="M88 116V88H112V116Z"/>
+<path class="o c-stone2" d="M84 70L100 62L116 70Z"/>
+<path class="o c-copper" d="M78 72Q100 28 122 72Z"/>
+<path class="pen" d="M100 40V24M96 28H104"/>
+<path class="det" d="M92 66Q100 40 108 66M100 44V68"/>
+<path class="pen" d="M74 116V92Q79 86 84 92V116M116 116V92Q121 86 126 92V116M92 116V100Q100 92 108 100V116"/>
+<path class="det" d="M74 82H80M120 82H126"/>
+<path class="hatch" d="M118 74L124 100M122 76L128 100M112 90V114M110 90V114M126 100V114"/>
+<path class="hl" d="M70 84V112"/>
+<rect class="f c-sand" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h14M60 130h16M100 134h14M170 126h14"/>
+<ellipse class="o c-red" cx="46" cy="130" rx="26" ry="5"/>
+<path class="o c-choco" d="M40 128Q34 116 42 112L44 106H50L52 112Q60 116 54 128Q47 132 40 128Z"/>
+<path class="pen" d="M58 112L64 108"/>
+<path class="o c-choco" d="M34 112L40 112L38 120Z"/>
+<path class="det" d="M44 110H50"/>
+<path class="o c-wood" d="M142 126h26v4h-26z"/>
+<path class="pen" d="M146 130V138M164 130V138"/>
+<path class="o c-cream" d="M148 120h6v3c0 2-1.2 2.6-3 2.6s-3-.6-3-2.6z"/>
+<path class="o c-cream" d="M158 120h6v3c0 2-1.2 2.6-3 2.6s-3-.6-3-2.6z"/>
+<path class="steam" d="M48 100c-2-2 2-4 0-6M52 100c-2-2 2-4 0-6"/>

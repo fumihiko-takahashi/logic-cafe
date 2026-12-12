@@ -1,0 +1,17 @@
+<!-- ジェベナ・ブナ：素焼きのジェベナ（コーヒーポット）と、小さな取っ手なしのカップ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="80" ry="12"/>
+<path class="ln c-dark" d="M70 64C34 60 30 106 48 124"/><path class="lnin" d="M70 64C34 60 30 106 48 124"/>
+<ellipse class="o c-sand" cx="84" cy="152" rx="34" ry="8"/>
+<path class="o c-dark" d="M72 62L96 62C98 80 100 92 112 104C124 116 124 140 108 148C96 154 72 154 60 148C44 140 44 116 56 104C68 92 70 80 72 62Z"/>
+<path class="o c-wood2" d="M68 80Q84 86 100 80L102 90Q84 96 66 90Z"/>
+<path class="o c-dark" d="M94 62L120 54L124 60L98 74Z"/>
+<ellipse class="o c-dark" cx="84" cy="61" rx="14" ry="4.5"/>
+<path class="o c-wood2" d="M80 56C80 50 88 50 88 56Z"/>
+<path class="hl" d="M52 116C52 128 58 138 66 143"/>
+<path class="det" d="M62 126Q84 136 108 126"/>
+<path class="steam" d="M126 46C120 38 132 32 126 22M140 52C134 44 146 38 140 28"/>
+<ellipse class="o c-cream" cx="146" cy="154" rx="24" ry="6"/>
+<path class="o c-white" d="M130 134C131 148 138 154 146 154C154 154 160 148 162 134Z"/>
+<ellipse class="o c-white" cx="146" cy="134" rx="16" ry="4.5"/><ellipse class="o c-dark" cx="146" cy="134.5" rx="12.5" ry="3"/>
+<path class="hatch" d="M154 138L152 148M158 137L156 145"/>

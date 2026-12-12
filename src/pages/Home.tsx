@@ -4,6 +4,8 @@ import { GENRES, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
 import { RoastBadge, StampCardView } from '../components/parts';
 import { cardState, stamps } from '../progress/rules';
 import { todayString } from '../lib/date';
+import { collectionState } from '../progress/collection';
+import { BEANS, CITIES, MENUS } from '../collection/data';
 
 export function Home() {
   const d = useData();
@@ -13,6 +15,7 @@ export function Home() {
   const dailyDone = d.solves.some((s) => s.daily && s.date === today);
   const all = stamps(d.solves);
   const card = cardState(all);
+  const coll = collectionState(all, d.journey);
 
   return (
     <div class="page">
@@ -64,6 +67,25 @@ export function Home() {
           これまでに押したスタンプ {all.length} 個
           {card.completed > 0 && `・埋まったカード ${card.completed} 枚`}
         </p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>コーヒー図鑑</h2>
+          <a class="more" href={link('zukan')}>地図を開く ›</a>
+        </div>
+        <a class="card card-link zukan-home" href={link(coll.tickets > 0 ? 'zukan/trip' : 'zukan')}>
+          {coll.tickets > 0 ? (
+            <p class="ticket-line">スタンプカードが埋まりました。次の旅の行き先を選べます ›</p>
+          ) : (
+            <p class="lead">今いる場所：{coll.here.name}{coll.here.cityId ? '' : '（出発地）'}</p>
+          )}
+          <dl class="zukan-counts">
+            <div><dt>世界の街</dt><dd>{coll.cities.length} / {CITIES.length}</dd></div>
+            <div><dt>カフェメニュー</dt><dd>{coll.menus.length} / {MENUS.length}</dd></div>
+            <div><dt>世界の豆</dt><dd>{coll.beans.length} / {BEANS.length}</dd></div>
+          </dl>
+        </a>
       </section>
     </div>
   );

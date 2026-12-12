@@ -1,0 +1,28 @@
+<!-- ヘルシンキ：緑のドームの大聖堂と石段、手前のカフェのテーブル -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-wall2" d="M0 116V80H28V116Z"/>
+<path class="det" d="M6 88h6M16 88h6M6 98h6M16 98h6M6 108h6M16 108h6"/>
+<path class="o c-wall2" d="M172 116V76H200V116Z"/>
+<path class="det" d="M178 84h6M188 84h6M178 94h6M188 94h6M178 104h6M188 104h6"/>
+<path class="o c-copper" d="M82 28Q100 -4 118 28Z"/>
+<rect class="o c-white" x="84" y="28" width="32" height="18"/>
+<path class="pen" d="M100 10V3"/>
+<path class="det" d="M90 30V44M96 30V44M104 30V44M110 30V44"/>
+<rect class="o c-white" x="64" y="44" width="72" height="48"/>
+<path class="o c-copper" d="M67 44Q73 32 79 44ZM121 44Q127 32 133 44Z"/>
+<path class="o c-white" d="M60 62L100 44L140 62Z"/>
+<path class="det" d="M78 56L100 48L122 56"/>
+<path class="pen" d="M70 64V92M80 64V92M90 64V92M110 64V92M120 64V92M130 64V92"/>
+<rect class="o c-stone" x="60" y="62" width="80" height="4"/>
+<path class="o c-stone" d="M44 116L56 92H144L156 116Z"/>
+<path class="det" d="M49 108H151M53 100H147"/>
+<path class="hatch" d="M126 70L130 90M122 70L126 90M118 70L122 90"/>
+<path class="hl" d="M68 68V90M92 12Q86 20 85 26"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 126h14M44 132h18M110 128h16"/>
+<ellipse class="o c-white" cx="160" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M160 128V138M152 139H168"/>
+<path class="o c-cream" d="M156 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M163 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M158 114c-2-2 2-4 0-7M162 113c-2-2 2-4 0-6"/>

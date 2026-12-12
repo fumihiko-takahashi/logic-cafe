@@ -1,0 +1,15 @@
+<!-- チェー・バーマウ：豆とゼリーを層に重ねた三色デザートのグラス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="160" rx="58" ry="10"/>
+<path class="o c-white" d="M62 44L70 150Q100 160 130 150L138 44Z"/>
+<path class="o c-choco" d="M69 126L71 147Q100 156 129 147L131 126Q100 134 69 126Z"/>
+<path class="o c-yellow" d="M67 106L69 126Q100 134 131 126L133 106Q100 114 67 106Z"/>
+<path class="o c-green" d="M65 86L67 106Q100 114 133 106L135 86Q100 94 65 86Z"/>
+<path class="o c-foam" d="M63 60L65 86Q100 94 135 86L137 60Q100 68 63 60Z"/>
+<path class="det" d="M80 138L82 139M96 142L98 143M112 138L114 139M88 118L90 119M108 120L110 121"/>
+<path class="hatch" d="M122 62L124 90M127 62L129 88M117 64L119 88"/>
+<path class="hl" d="M68 74L72 142"/>
+<ellipse class="o c-white" cx="100" cy="44" rx="38" ry="7"/>
+<path class="o c-foam" d="M76 56L90 50L96 60L82 66Z"/>
+<path class="o c-foam" d="M106 54L120 48L126 58L112 64Z"/>
+<path class="ln c-wood" d="M116 18L104 76"/><path class="lnin" d="M116 18L104 76"/>

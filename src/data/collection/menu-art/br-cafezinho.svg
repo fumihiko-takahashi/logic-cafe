@@ -1,0 +1,16 @@
+<!-- カフェジーニョ：小さなカップの濃いコーヒー、受け皿に角砂糖とスプーン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="72" ry="16"/>
+<ellipse class="det" cx="100" cy="149" rx="40" ry="7"/>
+<path class="ln c-white" d="M130 104C154 100 156 128 128 134"/><path class="lnin" d="M130 104C154 100 156 128 128 134"/>
+<path class="o c-white" d="M62 96C62 128 76 150 100 150C124 150 138 128 138 96Z"/>
+<path class="o c-blue" d="M63 110Q100 122 137 110L135 120Q100 132 65 120Z"/>
+<path class="hatch" d="M124 124L120 140M129 120L125 136M119 130L115 144"/>
+<path class="hl" d="M69 102C70 116 74 128 80 136"/>
+<ellipse class="o c-white" cx="100" cy="96" rx="38" ry="10"/>
+<ellipse class="o c-dark" cx="100" cy="97" rx="33" ry="7.5"/>
+<path class="hl" d="M78 98Q88 102 98 102"/>
+<path class="o c-white" d="M142 146L152 143L155 150L145 153Z"/>
+<path class="o c-white" d="M154 150L163 148L165 154L156 156Z"/>
+<path class="ln c-metal" d="M54 150L40 144"/><path class="lnin" d="M54 150L40 144"/>
+<path class="steam" d="M88 80C80 70 96 62 88 50M108 78C100 68 116 60 108 48"/>

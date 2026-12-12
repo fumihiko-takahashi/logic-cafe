@@ -1,0 +1,23 @@
+<!-- リオデジャネイロ：コルコバードの丘のキリスト像とポン・ジ・アスーカル、浜辺のパラソル -->
+<rect class="f c-sky" width="200" height="104"/>
+<path class="o c-mount" d="M126 100Q128 60 148 54Q172 58 178 100Z"/>
+<path class="pen" d="M148 54L190 36"/>
+<path class="o c-red" d="M164 42h6v4h-6z"/>
+<path class="o c-green2" d="M-4 100V72Q26 46 54 42L68 42Q96 56 114 100Z"/>
+<path class="hatch" d="M20 72L36 98M28 66L44 98M36 60L52 98"/>
+<rect class="o c-white" x="55" y="32" width="10" height="10"/>
+<path class="o c-white" d="M58 32V18H62V32Z"/>
+<rect class="o c-white" x="48" y="18" width="24" height="3.500"/>
+<circle class="o c-white" cx="60" cy="14" r="3"/>
+<rect class="f c-sea" y="98" width="200" height="20"/>
+<path class="pen" d="M0 98H200"/>
+<path class="hatch" d="M20 106h18M70 110h22M130 106h18M160 112h20"/>
+<path class="o c-sand" d="M0 118Q80 108 200 114V140H0Z"/>
+<path class="hatch" d="M10 130h14M60 134h18M130 128h16"/>
+<path class="pen" d="M40 138V122"/>
+<path class="o c-red" d="M22 124Q40 108 58 124Z"/>
+<path class="det" d="M40 110V124M31 116L34 124M49 116L46 124"/>
+<ellipse class="o c-white" cx="150" cy="128" rx="16" ry="4"/>
+<path class="pen" d="M150 132V139M142 140H158"/>
+<path class="o c-cream" d="M146 122h7v3.5c0 2-1.500 3-3.500 3s-3.500-1-3.500-3z"/>
+<path class="steam" d="M148 118c-2-2 2-4 0-7"/>

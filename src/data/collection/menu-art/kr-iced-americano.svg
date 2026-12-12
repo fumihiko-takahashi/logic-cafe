@@ -1,0 +1,13 @@
+<!-- アイスアメリカーノ：氷とストローの入った透明なグラス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="54" ry="10"/>
+<path class="o c-white" d="M60 52L70 150Q100 160 130 150L140 52Z"/>
+<path class="o c-dark" d="M63 78L72 146Q100 155 128 146L137 78Q100 86 63 78Z"/>
+<path class="o c-foam" d="M72 96L88 92L92 106L76 110Z"/>
+<path class="o c-foam" d="M104 112L120 108L122 124L106 127Z"/>
+<path class="o c-foam" d="M82 124L96 122L98 134L84 136Z"/>
+<path class="hl" d="M66 92L74 136"/>
+<ellipse class="o c-white" cx="100" cy="52" rx="40" ry="8"/>
+<path class="o c-foam" d="M82 62L96 58L100 70L86 74Z"/>
+<path class="o c-foam" d="M108 66L122 62L126 74L112 78Z"/>
+<path class="ln c-blue" d="M118 20L108 100"/><path class="lnin" d="M118 20L108 100"/>

@@ -1,0 +1,29 @@
+<!-- カイザーシュマーレン：ちぎったパンケーキに粉砂糖、ベリーのコンポート添え -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<path class="o c-berry" d="M138 140C138 152 150 156 162 156C172 156 176 148 176 140Z"/>
+<ellipse class="o c-berry" cx="157" cy="140" rx="19" ry="6"/>
+<rect class="o c-gold" x="41" y="117" width="38" height="22" rx="7" transform="rotate(-10 60 128)"/>
+<rect class="o c-yellow" x="69" y="123" width="38" height="22" rx="7" transform="rotate(8 88 134)"/>
+<rect class="o c-gold" x="97" y="123" width="38" height="22" rx="7" transform="rotate(-6 116 134)"/>
+<rect class="o c-yellow" x="124" y="115" width="36" height="22" rx="7" transform="rotate(12 142 126)"/>
+<rect class="o c-gold" x="53" y="101" width="38" height="22" rx="7" transform="rotate(12 72 112)"/>
+<rect class="o c-gold" x="80" y="106" width="40" height="24" rx="7" transform="rotate(-8 100 118)"/>
+<rect class="o c-yellow" x="109" y="101" width="38" height="22" rx="7" transform="rotate(10 128 112)"/>
+<rect class="o c-gold" x="66" y="85" width="36" height="22" rx="7" transform="rotate(-12 84 96)"/>
+<rect class="o c-yellow" x="95" y="87" width="38" height="22" rx="7" transform="rotate(6 114 98)"/>
+<rect class="o c-gold" x="84" y="70" width="32" height="20" rx="7" transform="rotate(0 100 80)"/>
+<path class="det" d="M52 124L58 126M84 130L90 132M112 130L118 132M138 122L144 124M66 108L72 110M96 114L102 116M124 108L130 110M80 92L86 94M110 94L116 96M96 77L102 79"/>
+<ellipse class="o c-foam" cx="70" cy="92" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="96" cy="88" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="122" cy="92" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="88" cy="106" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="108" cy="106" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="60" cy="114" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="136" cy="108" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="100" cy="76" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="78" cy="122" rx="4.5" ry="2.4"/>
+<ellipse class="o c-foam" cx="124" cy="124" rx="4.5" ry="2.4"/>
+<path class="hl" d="M66 90C80 80 96 74 112 74"/>

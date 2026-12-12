@@ -1,0 +1,15 @@
+<!-- ナポリタン：楕円の皿に盛ったケチャップ味のスパゲッティ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="122" rx="80" ry="36"/>
+<ellipse class="det" cx="100" cy="122" rx="60" ry="24"/>
+<path class="o c-orange" d="M48 120C46 86 72 68 100 68C130 68 154 86 152 120C136 138 66 138 48 120Z"/>
+<path class="det" d="M62 104Q80 92 98 102T134 98M58 116Q82 106 100 116T146 112M70 126Q90 120 108 128T138 124M74 90Q90 82 106 90"/>
+<ellipse class="o c-pink" cx="84" cy="94" rx="9" ry="6"/>
+<ellipse class="o c-pink" cx="122" cy="108" rx="9" ry="6"/>
+<ellipse class="o c-pink" cx="98" cy="122" rx="9" ry="6"/>
+<path class="o c-green2" d="M104 82L118 80L116 88L102 90Z"/>
+<path class="o c-green2" d="M66 112L80 110L78 118L64 120Z"/>
+<path class="o c-cream" d="M130 94Q136 86 144 92Q146 98 138 100Z"/>
+<path class="hatch" d="M140 116L134 128M146 112L140 126M132 120L128 130"/>
+<path class="hl" d="M62 96Q70 84 84 78"/>
+<path class="steam" d="M90 60C84 52 96 46 90 38M112 60C106 52 118 46 112 40"/>

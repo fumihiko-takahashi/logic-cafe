@@ -1,0 +1,40 @@
+<!-- コペンハーゲン：ニューハウンの色とりどりの家並みと運河の帆船、岸辺のカフェの席 -->
+<rect class="f c-sky" width="200" height="92"/>
+<path class="o c-yellow" d="M0 90V42H25V90Z"/>
+<path class="o c-roof" d="M-1 42L5 32H20L26 42Z"/>
+<path class="o c-red" d="M25 90V32H50V90Z"/>
+<path class="o c-roof" d="M24 32L30 22H45L51 32Z"/>
+<path class="o c-blue" d="M50 90V44H75V90Z"/>
+<path class="o c-roof" d="M49 44L55 34H70L76 44Z"/>
+<path class="o c-pink" d="M75 90V36H100V90Z"/>
+<path class="o c-roof" d="M74 36L80 26H95L101 36Z"/>
+<path class="o c-yellow" d="M100 90V46H125V90Z"/>
+<path class="o c-roof" d="M99 46L105 36H120L126 46Z"/>
+<path class="o c-red" d="M125 90V34H150V90Z"/>
+<path class="o c-roof" d="M124 34L130 24H145L151 34Z"/>
+<path class="o c-blue" d="M150 90V42H175V90Z"/>
+<path class="o c-roof" d="M149 42L155 32H170L176 42Z"/>
+<path class="o c-pink" d="M175 90V38H200V90Z"/>
+<path class="o c-roof" d="M174 38L180 28H195L201 38Z"/>
+<path class="det" d="M6 52h4M16 52h4M6 66h4M16 66h4M6 80h4M16 80h4M31 42h4M41 42h4M31 56h4M41 56h4M31 70h4M41 70h4M56 54h4M66 54h4M56 68h4M66 68h4M56 80h4M66 80h4M81 46h4M91 46h4M81 60h4M91 60h4M81 74h4M91 74h4M106 56h4M116 56h4M106 70h4M116 70h4M131 44h4M141 44h4M131 58h4M141 58h4M131 72h4M141 72h4M156 52h4M166 52h4M156 66h4M166 66h4M156 80h4M166 80h4M181 48h4M191 48h4M181 62h4M191 62h4M181 76h4M191 76h4"/>
+<path class="hatch" d="M21 44L21 88M46 34L46 88M71 46L71 88M96 38L96 88M121 48L121 88M146 36L146 88M171 44L171 88M196 40L196 88"/>
+<path class="hl" d="M3 46V86"/>
+<rect class="f c-stone2" y="90" width="200" height="6"/>
+<path class="pen" d="M0 90H200M0 96H200"/>
+<rect class="f c-water" y="96" width="200" height="28"/>
+<path class="hatch" d="M10 102h12M100 100h14M10 120h16M170 120h14M90 120h14"/>
+<path class="o c-wood2" d="M28 112H84L78 120H34Z"/>
+<path class="o c-white" d="M42 108H70V112H42Z"/>
+<path class="pen" d="M56 108V56M56 64L82 108M56 80L40 108"/>
+<path class="o c-red" d="M56 56L66 59L56 62Z"/>
+<path class="o c-blue" d="M118 112H176L170 120H124Z"/>
+<path class="o c-white" d="M132 108H160V112H132Z"/>
+<path class="pen" d="M146 108V64M146 72L124 108M146 84L166 108"/>
+<path class="o c-yellow" d="M146 64L156 67L146 70Z"/>
+<rect class="f c-stone2" y="124" width="200" height="16"/>
+<path class="pen" d="M0 124H200"/>
+<path class="hatch" d="M20 130h14M70 134h16M150 132h14"/>
+<ellipse class="o c-white" cx="100" cy="131" rx="14" ry="3.4"/>
+<path class="pen" d="M100 134.4V139M93 139.5H107"/>
+<path class="o c-cream" d="M96 126h7v3c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M103 127c2 0 2 2.6-.2 2.6"/>

@@ -1,0 +1,15 @@
+<!-- ホットケーキ：バターとシロップをのせた三枚重ねの皿 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="142" rx="78" ry="22"/>
+<path class="o c-wood" d="M52 116V128Q100 142 148 128V116Z"/>
+<ellipse class="o c-gold" cx="100" cy="116" rx="48" ry="12"/>
+<path class="o c-wood" d="M52 100V112Q100 126 148 112V100Z"/>
+<ellipse class="o c-gold" cx="100" cy="100" rx="48" ry="12"/>
+<path class="o c-wood" d="M52 84V96Q100 110 148 96V84Z"/>
+<ellipse class="o c-gold" cx="100" cy="84" rx="48" ry="12"/>
+<path class="hatch" d="M132 90L130 100M138 90L136 98M126 92L124 102"/>
+<path class="hl" d="M58 90L58 94"/>
+<path class="o c-wood2" d="M66 82Q100 66 134 82Q138 90 132 92Q128 100 124 92Q120 86 116 94Q112 108 106 94Q100 88 94 96Q90 104 86 94Q82 86 76 94Q68 90 66 82Z"/>
+<path class="o c-yellow" d="M86 70L106 66L114 74L94 80Z"/>
+<path class="det" d="M94 80L94 86M114 74L114 80"/>
+<path class="hl" d="M90 72L102 69"/>

@@ -1,0 +1,14 @@
+<!-- ホットク：黒砂糖のたれがのぞく、平たく焼いたお菓子の皿 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="122" rx="82" ry="38"/>
+<ellipse class="det" cx="100" cy="122" rx="64" ry="27"/>
+<path class="o c-wood" d="M52 104V112Q52 128 90 128Q128 128 128 112V104Z"/>
+<ellipse class="o c-gold" cx="90" cy="104" rx="38" ry="19"/>
+<path class="det" d="M64 100Q76 92 92 96M78 112Q96 118 112 110M104 94Q116 94 122 102"/>
+<path class="o c-wood" d="M82 122V130Q82 144 120 144Q158 144 158 130V122Z"/>
+<ellipse class="o c-gold" cx="120" cy="122" rx="38" ry="19"/>
+<path class="o c-wood2" d="M100 120Q108 106 130 110Q142 116 134 128Q116 134 100 120Z"/>
+<path class="det" d="M92 124Q98 132 108 132M138 112Q148 114 154 122"/>
+<path class="det" d="M112 120L116 116M122 122L126 118"/>
+<path class="hatch" d="M144 132L148 140M150 130L154 138M138 134L142 142"/>
+<path class="hl" d="M86 98Q96 92 108 94"/>

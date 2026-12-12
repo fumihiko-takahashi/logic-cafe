@@ -1,0 +1,14 @@
+<!-- マキアート：取っ手つきの小さなグラスにエスプレッソとミルクの泡 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="62" ry="14"/>
+<ellipse class="det" cx="100" cy="150" rx="37" ry="7.0"/>
+
+<path class="ln c-foam" d="M128 100C152 96 154 132 126 134"/><path class="lnin" d="M128 100C152 96 154 132 126 134"/>
+<path class="o c-foam" d="M66 82L72 145Q96 153 122 145L128 82Z"/>
+<path class="o c-milk" d="M68 98L73 144Q97 152 121 144L126 98A29 6 0 0 1 68 98Z"/>
+<path class="o c-dark" d="M72 124Q97 132 123 124L121 144Q97 152 73 144Z"/>
+<ellipse class="o c-foam" cx="97" cy="98" rx="29" ry="6"/>
+<ellipse class="o c-milk" cx="97" cy="98" rx="14" ry="2.6"/>
+<ellipse class="pen" cx="97" cy="82" rx="31" ry="6.5"/>
+<path class="hl" d="M74 90L78 136"/>
+<path class="steam" d="M86 70C80 62 92 56 86 46M104 70C98 62 110 56 104 46"/>

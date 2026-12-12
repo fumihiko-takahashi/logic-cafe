@@ -1,0 +1,17 @@
+<!-- ラミントン：チョコとココナッツをまとった四角いケーキと、断面のケーキ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="124" rx="84" ry="40"/>
+<ellipse class="det" cx="100" cy="124" rx="66" ry="29"/>
+<path class="o c-choco" d="M36 108L72 98L108 108L72 118Z"/>
+<path class="o c-dark" d="M36 108L72 118L72 150L36 140Z"/>
+<path class="o c-choco" d="M72 118L108 108L108 140L72 150Z"/>
+<path class="det" d="M44 108L48 107M58 104L62 103M80 110L84 109M92 106L96 105M52 128L54 126M60 138L62 136M84 128L86 126M96 122L98 120M90 140L92 138"/>
+<path class="o c-yellow" d="M104 98L140 88L172 98L136 108Z"/>
+<path class="o c-yellow" d="M104 98L136 108L136 130L104 120Z"/>
+<path class="o c-choco" d="M136 108L172 98L172 128L136 138Z"/>
+<path class="o c-foam" d="M104 112L136 122L136 126L104 116Z"/>
+<path class="o c-berry" d="M104 116L136 126L136 130L104 120Z"/>
+<path class="det" d="M146 104L150 103M158 110L162 109M146 122L150 120M160 124L164 122"/>
+<path class="hl" d="M110 104L130 110"/>
+<ellipse class="o c-foam" cx="50" cy="106" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="66" cy="102" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="84" cy="108" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="96" cy="106" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="44" cy="130" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="58" cy="136" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="84" cy="134" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="92" cy="124" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="60" cy="124" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="148" cy="102" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="160" cy="108" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="150" cy="124" rx="2.2" ry="1.2"/><ellipse class="o c-foam" cx="164" cy="126" rx="2.2" ry="1.2"/>
+<path class="hatch" d="M42 130L42 138M48 132L48 140"/>

@@ -47,3 +47,14 @@ export function recordSolve(p: { puzzleId: string; genre: GenreId; roast: Roast;
 export function isSolved(d: SaveData, id: string): boolean {
   return d.solves.some((s) => s.puzzleId === id);
 }
+
+/** 旅のきっぷで次の街へ。選んだ街のカードはその場で見ているので「見た」に入れる */
+export function travelTo(cityId: string): void {
+  update((d) => (d.journey.includes(cityId) ? d : { ...d, journey: [...d.journey, cityId], seenCards: [...d.seenCards, cityId] }));
+}
+
+/** 図鑑の「新しく加わった」表示を見せ終えたカード */
+export function markSeen(ids: string[]): void {
+  const fresh = ids.filter((id) => !data.seenCards.includes(id));
+  if (fresh.length) update((d) => ({ ...d, seenCards: [...d.seenCards, ...fresh] }));
+}

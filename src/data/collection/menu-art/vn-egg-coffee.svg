@@ -1,0 +1,15 @@
+<!-- エッグコーヒー：黄色い卵のクリームをのせた小さなカップとスプーン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="150" rx="74" ry="16"/>
+<ellipse class="det" cx="100" cy="148" rx="42" ry="7"/>
+<path class="o c-metal" d="M140 156L172 144L174 148L142 160Z"/>
+<path class="o c-white" d="M52 92C54 126 70 148 100 148C130 148 146 126 148 92Z"/>
+<path class="o c-dark" d="M56 104C60 124 74 140 100 140C126 140 140 124 144 104Q100 114 56 104Z"/>
+<path class="hatch" d="M134 108L130 130M129 112L126 134"/>
+<path class="hl" d="M58 106C60 118 64 128 70 134"/>
+<ellipse class="o c-white" cx="100" cy="92" rx="48" ry="12"/>
+<ellipse class="o c-coffee" cx="100" cy="93" rx="42" ry="9"/>
+<path class="o c-yellow" d="M64 92C62 76 80 70 100 70C120 70 138 76 136 92Q100 102 64 92Z"/>
+<path class="det" d="M78 84Q90 78 102 82M108 78Q120 78 126 86"/>
+<path class="hl" d="M74 86Q82 78 92 76"/>
+<path class="steam" d="M88 62C82 54 94 48 88 40M110 62C104 54 116 48 110 40"/>

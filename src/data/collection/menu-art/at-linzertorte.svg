@@ -1,0 +1,19 @@
+<!-- リンツァートルテ：赤いジャムを格子模様のクッキー生地で覆った円いタルト -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+
+<path class="o c-wood" d="M40 98L40 124C40 136 68 144 100 144C132 144 160 136 160 124L160 98Z"/>
+<path class="hatch" d="M142 126L140 140M148 124L146 136M136 128L134 141"/>
+<ellipse class="o c-sand" cx="100" cy="98" rx="60" ry="19"/>
+<ellipse class="o c-berry" cx="100" cy="98" rx="46" ry="13"/>
+<path class="o c-sand" d="M123.0 84.9L60.2 102.7L60.2 106.3L123.0 88.5Z"/>
+<path class="o c-sand" d="M139.8 89.7L77.0 107.5L77.0 111.1L139.8 93.3Z"/>
+<path class="o c-sand" d="M146.0 96.2L100.0 109.2L100.0 112.8L146.0 99.8Z"/>
+<path class="o c-sand" d="M143.2 100.6L115.7 108.4L115.7 112.0L143.2 104.2Z"/>
+<path class="o c-sand" d="M77.0 84.9L139.8 102.7L139.8 106.3L77.0 88.5Z"/>
+<path class="o c-sand" d="M60.2 89.7L123.0 107.5L123.0 111.1L60.2 93.3Z"/>
+<path class="o c-sand" d="M54.0 96.2L100.0 109.2L100.0 112.8L54.0 99.8Z"/>
+<path class="o c-sand" d="M56.8 100.6L84.3 108.4L84.3 112.0L56.8 104.2Z"/>
+<path class="det" d="M48 86L50 87M62 82L64 83M138 82L136 83M152 86L150 87M100 78L102 79M62 112L64 111M138 112L136 111"/>
+<path class="hl" d="M50 92C56 86 66 82 78 80"/>

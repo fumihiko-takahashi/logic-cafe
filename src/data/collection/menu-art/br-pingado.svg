@@ -1,0 +1,15 @@
+<!-- ピンガード：背の低いグラスのコーヒーに、ミルクを少し垂らして。受け皿に角砂糖 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="74" ry="16"/>
+<ellipse class="det" cx="100" cy="149" rx="46" ry="8"/>
+<path class="o c-white" d="M62 82L67 146Q68 152 76 152L124 152Q132 152 133 146L138 82Z"/>
+<path class="o c-dark" d="M63 94Q100 104 137 94L132 146Q131 151 124 151L76 151Q69 151 68 146Z"/>
+<path class="o c-milk" d="M64 96Q100 106 136 96L135.2 104Q118 108 106 112Q98 108 82 110Q70 108 63.6 104Z"/>
+<path class="hatch" d="M122 118L121 142M127 116L126 136M117 122L116 144"/>
+<path class="hl" d="M70 86L74 140"/>
+<ellipse class="o c-white" cx="100" cy="82" rx="38" ry="10"/>
+<ellipse class="o c-dark" cx="100" cy="83" rx="32.5" ry="7.5"/>
+<path class="o c-milk" d="M86 83Q94 80 102 82Q108 84 112 83Q106 87 98 87Q90 87 86 83Z"/>
+<path class="o c-white" d="M150 146L160 143L163 150L153 153Z"/>
+<path class="o c-white" d="M40 148L50 145L53 152L43 155Z"/>
+<path class="steam" d="M84 66C76 56 92 48 84 36M104 64C96 54 112 46 104 32M122 68C116 60 128 54 122 46"/>

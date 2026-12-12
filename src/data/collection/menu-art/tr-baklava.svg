@@ -1,0 +1,7 @@
+<!-- バクラヴァ：薄い層を重ねた菱形のお菓子、ピスタチオを散らして -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="150" rx="82" ry="22"/>
+<ellipse class="det" cx="100" cy="148" rx="57" ry="14"/>
+<g transform="translate(-16 -14) scale(1.16)"><path class="o c-gold" d="M90 97L120 112L120 136L90 121Z"/><path class="o c-gold" d="M120 112L150 97L150 121L120 136Z"/><path class="o c-gold" d="M120 82L150 97L120 112L90 97Z"/>
+<path class="det" d="M90 112L120 127M90 118L120 133M120 127L150 112M120 133L150 118"/><path class="o c-gold" d="M42 105L72 120L72 144L42 129Z"/><path class="o c-gold" d="M72 120L102 105L102 129L72 144Z"/><path class="o c-gold" d="M72 90L102 105L72 120L42 105Z"/>
+<path class="det" d="M42 120L72 135M42 126L72 141M72 135L102 120M72 141L102 126"/><path class="f c-matcha" d="M62 96L66 98L72 96L78 99L84 97L80 102L72 104L66 102Z"/><path class="f c-matcha" d="M110 90L116 92L122 90L130 93L126 98L118 99L112 97Z"/><path class="hl" d="M56 104L70 111M104 98L118 105"/></g>

@@ -1,0 +1,14 @@
+<!-- ユジャ茶：ゆずの皮が浮かぶ湯気のたつマグカップ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="154" rx="62" ry="11"/>
+<path class="ln c-cream" d="M144 96C176 92 176 134 140 134"/><path class="lnin" d="M144 96C176 92 176 134 140 134"/>
+<path class="o c-cream" d="M48 86C48 126 64 152 98 152C132 152 146 126 146 86Z"/>
+<path class="det" d="M54 114Q98 124 140 114"/>
+<path class="hatch" d="M134 100L130 134M129 106L126 138M124 112L121 142"/>
+<path class="hl" d="M54 100C54 118 60 134 68 144"/>
+<ellipse class="o c-cream" cx="97" cy="86" rx="49" ry="12"/>
+<ellipse class="o c-yellow" cx="97" cy="87" rx="42" ry="9"/>
+<path class="o c-gold" d="M70 86Q80 82 86 87Q78 91 70 86Z"/>
+<path class="o c-gold" d="M98 84Q108 80 116 86Q108 90 98 84Z"/>
+<path class="o c-gold" d="M84 92Q94 90 100 92Q92 96 84 92Z"/>
+<path class="steam" d="M82 68C74 58 90 50 82 38M102 66C94 56 110 48 102 34M122 70C116 62 128 56 122 48"/>

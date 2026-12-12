@@ -1,0 +1,43 @@
+/* 図鑑カードのイラスト（ペン ＋ 淡彩）。
+   同じ絵を 2 回重ねて描く：下の .fills は色だけ、上の .lines はペンの線だけ（白は乗算で消える）。
+   絵の部分は印刷物のように紙色の台に描くので、暗い画面でも同じ色味で見える。 */
+.art { display: block; width: 100%; height: auto; border-radius: 3px; }
+.art .plate { fill: #F8F2E8; }
+
+.art {
+  --sky: #D3E0E2; --dusk: #EED6BE; --water: #AFC7C8; --sea: #9DB9C4;
+  --stone: #E6DAC6; --stone2: #CDBA9E; --wall: #F0E5D2; --wall2: #E7CFAE; --brick: #D59C7E;
+  --roof: #C98767; --copper: #A9C0AA; --red: #D98A74; --pink: #E9BDB4; --yellow: #EBD48F;
+  --gold: #DDBC76; --green: #A9B486; --green2: #8D9D70; --leaf: #B9C58F; --blue: #A4B8CF;
+  --wood: #D3AD86; --wood2: #A97F5E; --metal: #C3BEB5; --sand: #E9D7B2; --mount: #BDB8AC;
+  --cream: #F4ECDF; --foam: #FFFBF4; --white: #FFFDF8; --milk: #E8D2B4; --coffee: #B08A69;
+  --dark: #806452; --choco: #8E6650; --berry: #B86A70; --orange: #E3A56E; --matcha: #B5C28A;
+  --pen: #3B2F2A; --wash: rgb(214 190 160 / 0.22);
+}
+.art .fills .o, .art .fills .f { fill: var(--c, transparent); stroke: none; }
+.art .fills .wash { fill: var(--wash); }
+.art .fills .hl { fill: none; stroke: rgb(255 255 255 / 0.7); stroke-width: 2.2; stroke-linecap: round; }
+.art .fills .ln { fill: none; stroke: var(--c, var(--wood2)); stroke-width: 7; stroke-linecap: round; }
+.art .fills :is(.det, .hatch, .pen, .steam, .lnin, .txt) { display: none; }
+
+.art .lines { mix-blend-mode: multiply; }
+.art .lines .o { fill: #fff; stroke: var(--pen); stroke-width: 1.4; stroke-linejoin: round; }
+.art .lines .pen { fill: none; stroke: var(--pen); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.art .lines .det { fill: none; stroke: var(--pen); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+.art .lines .hatch { fill: none; stroke: var(--pen); stroke-width: 0.6; stroke-linecap: round; opacity: 0.7; }
+.art .lines .steam { fill: none; stroke: var(--pen); stroke-width: 1.1; stroke-linecap: round; }
+.art .lines .ln { fill: none; stroke: var(--pen); stroke-width: 8.4; stroke-linecap: round; }
+.art .fills .ln + .lnin { display: none; }
+.art .lines .lnin { fill: none; stroke: #fff; stroke-width: 5.6; stroke-linecap: round; }
+.art .lines .txt { fill: var(--pen); font-family: var(--font-head); font-weight: 700; }
+.art .lines :is(.f, .hl, .wash) { display: none; }
+
+.c-sky { --c: var(--sky); } .c-dusk { --c: var(--dusk); } .c-water { --c: var(--water); } .c-sea { --c: var(--sea); }
+.c-stone { --c: var(--stone); } .c-stone2 { --c: var(--stone2); } .c-wall { --c: var(--wall); } .c-wall2 { --c: var(--wall2); }
+.c-brick { --c: var(--brick); } .c-roof { --c: var(--roof); } .c-copper { --c: var(--copper); } .c-red { --c: var(--red); }
+.c-pink { --c: var(--pink); } .c-yellow { --c: var(--yellow); } .c-gold { --c: var(--gold); } .c-green { --c: var(--green); }
+.c-green2 { --c: var(--green2); } .c-leaf { --c: var(--leaf); } .c-blue { --c: var(--blue); } .c-wood { --c: var(--wood); }
+.c-wood2 { --c: var(--wood2); } .c-metal { --c: var(--metal); } .c-sand { --c: var(--sand); } .c-mount { --c: var(--mount); }
+.c-cream { --c: var(--cream); } .c-foam { --c: var(--foam); } .c-white { --c: var(--white); } .c-milk { --c: var(--milk); }
+.c-coffee { --c: var(--coffee); } .c-dark { --c: var(--dark); } .c-choco { --c: var(--choco); } .c-berry { --c: var(--berry); }
+.c-orange { --c: var(--orange); } .c-matcha { --c: var(--matcha); }

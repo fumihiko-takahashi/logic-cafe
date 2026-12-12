@@ -1,0 +1,16 @@
+<!-- メランジェ：エスプレッソにミルクと泡を合わせた、ウィーンの定番 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+
+<path class="ln c-cream" d="M150 104C177 100 180 133 146 137"/><path class="lnin" d="M150 104C177 100 180 133 146 137"/>
+<path class="o c-cream" d="M45 90C46 128 66 152 100 152C134 152 154 128 155 90Z"/>
+<path class="o c-gold" d="M45.5 104Q100 124 154.5 104L153.5 111Q100 131 46.5 111Z"/>
+<path class="hatch" d="M141 116L136 140M147 110L143 130M135 122L132 142"/>
+<path class="hl" d="M56 116C58 126 64 134 70 139"/>
+<ellipse class="o c-cream" cx="100" cy="90" rx="55" ry="14"/>
+<ellipse class="o c-coffee" cx="100" cy="91" rx="48" ry="10.5"/>
+<path class="o c-foam" d="M62 90C62 72 80 66 100 66C120 66 138 72 138 90C138 98 120 102 100 102C80 102 62 98 62 90Z"/>
+<path class="det" d="M76 88C86 92 114 92 124 88M88 78C94 74 106 74 112 78"/>
+<path class="hl" d="M70 82C74 76 80 72 88 70"/>
+<path class="steam" d="M82 56C76 48 88 42 82 32M118 56C112 48 124 42 118 32"/>

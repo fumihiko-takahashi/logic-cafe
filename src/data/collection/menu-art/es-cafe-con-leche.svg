@@ -1,0 +1,13 @@
+<!-- カフェ・コン・レチェ：受け皿にのった大きめのカップ、ミルク色のコーヒーと泡 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="149" rx="44" ry="8"/>
+<path class="ln c-cream" d="M150 104C177 100 180 133 146 137"/><path class="lnin" d="M150 104C177 100 180 133 146 137"/>
+<path class="o c-cream" d="M45 90C46 128 66 152 100 152C134 152 154 128 155 90Z"/>
+<path class="det" d="M62 142Q100 160 138 142"/>
+<path class="hatch" d="M141 108L135 136M147 100L142 126M135 116L131 140M151 96L148 114"/>
+<path class="hl" d="M56 104C58 120 64 132 72 139"/>
+<ellipse class="o c-cream" cx="100" cy="90" rx="55" ry="14"/>
+<ellipse class="o c-milk" cx="100" cy="91" rx="48" ry="10.5"/>
+<path class="o c-foam" d="M72 90C74 84 90 82 104 84C118 84 128 87 128 91C124 96 108 97 94 97C82 96 72 94 72 90Z"/>
+<path class="steam" d="M86 70C78 60 94 52 86 40M106 68C98 58 114 50 106 36M124 72C118 64 130 58 124 50"/>

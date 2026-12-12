@@ -1,0 +1,13 @@
+<!-- 煮出しコーヒー：火にかけて煮出す、ほうろうのコーヒーポット -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="152" rx="70" ry="12"/>
+<path class="o c-blue" d="M60 98L38 82C36 80 38 76 42 78L66 86Z"/>
+<path class="ln c-wood2" d="M138 80C170 76 172 134 136 132"/><path class="lnin" d="M138 80C170 76 172 134 136 132"/>
+<path class="o c-blue" d="M58 76L52 140C52 150 74 154 98 154C122 154 144 150 144 140L138 76Z"/>
+<path class="det" d="M53 118Q98 130 143 118"/>
+<path class="hatch" d="M126 90L123 142M131 84L128 138M121 96L118 144"/>
+<path class="hl" d="M64 84L60 134"/>
+<ellipse class="o c-dark" cx="98" cy="76" rx="40" ry="9"/>
+<path class="o c-blue" d="M62 74C66 62 82 58 98 58C114 58 130 62 134 74C130 80 114 83 98 83C82 83 66 80 62 74Z"/>
+<circle class="o c-dark" cx="98" cy="54" r="5"/>
+<path class="steam" d="M32 70C26 62 38 56 32 46"/>

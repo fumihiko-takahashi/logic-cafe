@@ -1,0 +1,16 @@
+<!-- カフェ・コン・レイチ：ミルク入りのコーヒーのカップと、丸いフランスパン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="151" rx="76" ry="17"/>
+<ellipse class="det" cx="86" cy="149" rx="38" ry="7"/>
+<path class="ln c-cream" d="M116 102C142 98 144 130 112 135"/><path class="lnin" d="M116 102C142 98 144 130 112 135"/>
+<path class="o c-cream" d="M38 92C38 128 56 152 86 152C116 152 134 128 134 92Z"/>
+<path class="o c-yellow" d="M39 108Q86 122 133 108L131 118Q86 132 41 118Z"/>
+<path class="hatch" d="M122 108L117 136M127 100L123 124M116 118L112 140"/>
+<path class="hl" d="M44 104C46 120 52 132 60 139"/>
+<ellipse class="o c-cream" cx="86" cy="92" rx="48" ry="13"/>
+<ellipse class="o c-milk" cx="86" cy="93" rx="42" ry="10"/>
+<path class="det" d="M62 94Q76 98 90 95M96 90Q104 88 112 91"/>
+<ellipse class="o c-wood" cx="146" cy="138" rx="26" ry="13"/>
+<path class="det" d="M132 134L146 130M140 138L152 133M146 142L158 136"/>
+<path class="hl" d="M130 132C134 128 140 126 146 126"/>
+<path class="steam" d="M72 72C64 62 80 54 72 42M92 70C84 60 100 52 92 40"/>

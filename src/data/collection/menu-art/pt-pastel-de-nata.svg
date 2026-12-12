@@ -1,0 +1,6 @@
+<!-- パステル・デ・ナタ：皿にのった焦げ目のあるカスタードタルト二つ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="148" rx="82" ry="22"/>
+<ellipse class="det" cx="100" cy="146" rx="57" ry="14"/>
+<g transform="translate(66 106) scale(0.95)"><path class="o c-wood" d="M-34 -8L-28 18Q0 26 28 18L34 -8Z"/><path class="det" d="M-21 -2L-18 21M-8 0L-7 24M7 0L6 24M21 -2L18 21"/><ellipse class="o c-wood" cx="0" cy="-8" rx="34" ry="10"/><ellipse class="o c-yellow" cx="0" cy="-8" rx="28" ry="7.5"/><ellipse class="f c-wood2" cx="-10" cy="-9" rx="6" ry="2.6"/><ellipse class="f c-wood2" cx="9" cy="-6" rx="5" ry="2.2"/><ellipse class="f c-wood2" cx="2" cy="-11" rx="3.5" ry="1.6"/><path class="hl" d="M-26 4L-23 14"/></g>
+<g transform="translate(122 128) scale(1.2)"><path class="o c-wood" d="M-34 -8L-28 18Q0 26 28 18L34 -8Z"/><path class="det" d="M-21 -2L-18 21M-8 0L-7 24M7 0L6 24M21 -2L18 21"/><ellipse class="o c-wood" cx="0" cy="-8" rx="34" ry="10"/><ellipse class="o c-yellow" cx="0" cy="-8" rx="28" ry="7.5"/><ellipse class="f c-wood2" cx="-10" cy="-9" rx="6" ry="2.6"/><ellipse class="f c-wood2" cx="9" cy="-6" rx="5" ry="2.2"/><ellipse class="f c-wood2" cx="2" cy="-11" rx="3.5" ry="1.6"/><path class="hl" d="M-26 4L-23 14"/></g>

@@ -1,0 +1,15 @@
+<!-- クロッフル：格子模様のワッフルにアイスとイチゴをのせた皿 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="124" rx="82" ry="38"/>
+<ellipse class="det" cx="100" cy="124" rx="64" ry="27"/>
+<path class="o c-wood" d="M48 118V124Q48 144 100 148Q152 144 152 124V118Z"/>
+<ellipse class="o c-gold" cx="100" cy="118" rx="52" ry="26"/>
+<path class="det" d="M58 106H142M54 118H146M58 130H142M76 96V140M100 92V144M124 96V140"/>
+<path class="hl" d="M58 112Q66 102 80 98"/>
+<path class="hatch" d="M140 134L146 128M134 138L142 132M128 141L136 136"/>
+<circle class="o c-foam" cx="96" cy="94" r="22"/>
+<path class="det" d="M84 88Q92 82 102 84"/>
+<path class="o c-red" d="M118 92C108 94 106 106 114 112C122 108 130 100 126 92Z"/>
+<path class="det" d="M114 98L116 100M120 100L122 102"/>
+<path class="o c-leaf" d="M116 90L122 86L126 92Z"/>
+<path class="o c-wood2" d="M78 112Q86 120 94 112Q102 124 110 114Q112 120 120 116L116 124Q96 130 80 122Z"/>

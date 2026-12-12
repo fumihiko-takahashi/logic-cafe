@@ -1,0 +1,16 @@
+<!-- アプフェルシュトゥルーデル：リンゴを巻いて焼き、粉砂糖とクリームを添えて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="152" rx="76" ry="17"/>
+<ellipse class="det" cx="100" cy="150" rx="46" ry="8"/>
+
+<ellipse class="o c-yellow" cx="104" cy="136" rx="58" ry="10"/>
+<g transform="rotate(-6 100 112)">
+<rect class="o c-wood" x="44" y="90" width="90" height="42" rx="15"/>
+<ellipse class="o c-sand" cx="134" cy="111" rx="11" ry="21"/>
+<path class="det" d="M134 111C137 108 132 104 130 108C128 114 136 118 139 112M134 99C142 101 144 120 134 123"/>
+<path class="det" d="M58 100L63 101M76 98L81 99M96 100L101 101M114 98L119 99M66 112L71 113M88 112L93 113M108 114L113 115M70 122L75 123M100 124L105 125"/>
+<path class="hatch" d="M60 128L58 132M66 129L64 133M72 130L70 134"/>
+<path class="hl" d="M56 96C72 93 96 93 118 96"/>
+</g>
+<path class="o c-foam" d="M44 110C36 108 36 96 46 94C44 88 54 84 58 88C64 84 72 90 68 96C76 100 70 110 62 108C58 114 48 114 44 110Z"/>
+<path class="det" d="M48 100C54 98 60 98 64 100"/>

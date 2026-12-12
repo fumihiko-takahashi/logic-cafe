@@ -1,0 +1,19 @@
+<!-- チュロス：砂糖をまぶした三本と、チョコレートのディップ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="124" rx="80" ry="44"/>
+<ellipse class="det" cx="100" cy="122" rx="56" ry="29"/>
+<g transform="rotate(-22 92 108)">
+<rect class="o c-gold" x="38" y="82" width="108" height="15" rx="7.5"/>
+<path class="det" d="M44 87.5L140 87.5M44 92L140 92"/>
+<rect class="o c-gold" x="36" y="100" width="108" height="15" rx="7.5"/>
+<path class="det" d="M42 105.5L138 105.5M42 110L138 110"/>
+<rect class="o c-gold" x="40" y="118" width="108" height="15" rx="7.5"/>
+<path class="det" d="M46 123.5L142 123.5M46 128L142 128"/>
+<path class="pen" d="M52 85l2 0M76 90l2 0M100 85l2 0M124 90l2 0M56 103l2 0M82 108l2 0M110 103l2 0M130 108l2 0M60 121l2 0M88 126l2 0M116 121l2 0M134 126l2 0"/>
+</g>
+<ellipse class="f c-stone2" cx="150" cy="146" rx="30" ry="9"/>
+<path class="o c-red" d="M120 132L124 144Q130 156 150 156Q170 156 176 144L180 132Z"/>
+<ellipse class="o c-red" cx="150" cy="132" rx="30" ry="12"/>
+<ellipse class="o c-choco" cx="150" cy="132.5" rx="25" ry="9"/>
+<path class="hl" d="M138 132Q148 137 160 134"/>
+<path class="hatch" d="M162 142L168 138M158 147L166 142"/>

@@ -1,0 +1,37 @@
+<!-- ストックホルム：ガムラスタンの色とりどりの家並みと教会の尖塔、水辺のカフェの席 -->
+<rect class="f c-sky" width="200" height="104"/>
+<path class="o c-yellow" d="M0 104V54H26V104Z"/>
+<path class="o c-roof" d="M-1 54L13 42L27 54Z"/>
+<path class="o c-red" d="M26 104V44H52V104Z"/>
+<path class="o c-roof" d="M25 44L39 32L53 44Z"/>
+<path class="o c-orange" d="M52 104V60H76V104Z"/>
+<path class="o c-roof" d="M51 60L64 49L77 60Z"/>
+<path class="o c-stone2" d="M84 104V66H116V104Z"/>
+<path class="o c-copper" d="M84 66L88 56H112L116 66Z"/>
+<path class="o c-copper" d="M94 56L100 6L106 56Z"/>
+<path class="pen" d="M100 6V1"/>
+<path class="det" d="M100 20V54M97 30H103M96 42H104M90 76v10M100 76v10M110 76v10"/>
+<path class="o c-wall2" d="M124 104V56H150V104Z"/>
+<path class="o c-roof" d="M123 56L137 44L151 56Z"/>
+<path class="o c-yellow" d="M150 104V48H176V104Z"/>
+<path class="o c-roof" d="M149 48L163 36L177 48Z"/>
+<path class="o c-red" d="M176 104V62H200V104Z"/>
+<path class="o c-roof" d="M175 62L188 51L201 62Z"/>
+<path class="det" d="M6 64h5M16 64h5M6 78h5M16 78h5M6 92h5M16 92h5M32 56h5M42 56h5M32 70h5M42 70h5M32 84h5M42 84h5M58 70h5M68 70h5M58 84h5M68 84h5M130 66h5M140 66h5M130 80h5M140 80h5M130 94h5M140 94h5M156 58h5M166 58h5M156 72h5M166 72h5M156 86h5M166 86h5M182 72h5M192 72h5M182 86h5M192 86h5"/>
+<path class="hatch" d="M22 56L22 100M25 56L25 100M48 46L48 100M146 58L146 100M172 50L172 100M111 68L111 100M114 68L114 100"/>
+<path class="hl" d="M3 58V100"/>
+<rect class="f c-water" y="104" width="200" height="16"/>
+<path class="pen" d="M0 104H200"/>
+<path class="hatch" d="M10 110h14M60 114h16M110 110h12M150 114h14"/>
+<path class="o c-wood2" d="M70 110H100L96 116H74Z"/>
+<path class="o c-white" d="M78 110V104H92V110Z"/>
+<rect class="f c-stone2" y="120" width="200" height="20"/>
+<path class="pen" d="M0 120H200"/>
+<path class="hatch" d="M20 128h14M80 132h16M120 126h12M170 134h14"/>
+<ellipse class="o c-white" cx="150" cy="130" rx="15" ry="4"/>
+<path class="pen" d="M150 134V139M142 139.5H158"/>
+<path class="o c-cream" d="M146 125h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M153 126.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M148 122c-2-2 2-4 0-7M152 121c-2-2 2-4 0-6"/>
+<path class="o c-wood" d="M46 128h12v3H46z"/>
+<path class="pen" d="M46 131V139M58 131V139M46 128V117"/>

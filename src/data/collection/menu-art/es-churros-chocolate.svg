@@ -1,0 +1,13 @@
+<!-- チュロスとチョコラテ：皿に重ねた揚げたてのチュロスと、濃いホットチョコレートのカップ -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="150" rx="84" ry="23"/>
+<ellipse class="det" cx="100" cy="148" rx="59" ry="15"/>
+
+<path class="o c-cream" d="M122 88C123 112 130 128 146 128C162 128 169 112 170 88Z"/>
+<path class="ln c-cream" d="M169 94C188 92 188 118 166 120"/><path class="lnin" d="M169 94C188 92 188 118 166 120"/>
+<ellipse class="o c-cream" cx="146" cy="88" rx="24" ry="7"/>
+<ellipse class="o c-choco" cx="146" cy="88.5" rx="20" ry="5"/>
+<path class="steam" d="M138 76C133 68 144 64 139 56M154 76C149 68 160 64 155 56"/>
+<g transform="rotate(-26 74 112)"><rect class="o c-gold" x="30" y="104" width="86" height="15" rx="7.5"/><path class="det" d="M42 106V117M54 106V117M66 106V117M78 106V117M90 106V117M102 106V117"/></g>
+<g transform="rotate(-18 74 130)"><rect class="o c-gold" x="26" y="122" width="96" height="16" rx="8"/><path class="det" d="M38 124V136M50 124V136M62 124V136M74 124V136M86 124V136M98 124V136M110 124V136"/><path class="hl" d="M34 128H108"/></g>
+<g transform="rotate(-6 74 148)"><rect class="o c-gold" x="30" y="140" width="92" height="16" rx="8"/><path class="det" d="M42 142V154M54 142V154M66 142V154M78 142V154M90 142V154M102 142V154M114 142V154"/></g>

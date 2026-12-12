@@ -1,0 +1,32 @@
+<!-- メルボルン：黄色いフリンダース・ストリート駅と緑のドーム、歩道のカフェ席 -->
+<rect class="f c-sky" width="200" height="118"/>
+<rect class="o c-gold" x="10" y="82" width="180" height="34"/>
+<rect class="o c-stone" x="10" y="78" width="180" height="5"/>
+<path class="pen" d="M20 116V96Q25 88 30 96V116M40 116V96Q45 88 50 96V116M60 116V96Q65 88 70 96V116M130 116V96Q135 88 140 96V116M150 116V96Q155 88 160 96V116M170 116V96Q175 88 180 96V116"/>
+<path class="det" d="M22 100V114M28 100V114M42 100V114M48 100V114M62 100V114M68 100V114M132 100V114M138 100V114M152 100V114M158 100V114M172 100V114M178 100V114"/>
+<rect class="o c-gold" x="84" y="60" width="32" height="56"/>
+<path class="o c-stone" d="M82 62H118L114 56H86Z"/>
+<rect class="o c-wall" x="90" y="40" width="20" height="16"/>
+<path class="o c-copper" d="M88 40Q100 14 112 40Z"/>
+<path class="pen" d="M100 22V10"/>
+<path class="det" d="M96 34Q100 28 104 34M100 24V36"/>
+<circle class="o c-white" cx="100" cy="70" r="7"/>
+<path class="det" d="M100 65V70L104 72"/>
+<path class="pen" d="M92 116V96Q100 86 108 96V116"/>
+<path class="det" d="M96 116V100M100 116V96M104 116V100"/>
+<rect class="o c-gold" x="150" y="52" width="16" height="28"/>
+<path class="o c-copper" d="M148 52L158 34L168 52Z"/>
+<path class="pen" d="M158 34V28"/>
+<path class="pen" d="M154 66V60Q158 55 162 60V66"/>
+<path class="hatch" d="M112 62L114 114M110 62L112 114M164 54L166 78M162 54L164 78"/>
+<path class="hl" d="M86 64V112"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h14M60 130h16M130 134h14M176 130h14"/>
+<ellipse class="o c-white" cx="42" cy="124" rx="14" ry="3.5"/>
+<path class="pen" d="M42 127.5V138M35 138.5H49"/>
+<path class="o c-cream" d="M38 118h7v3c0 2-1.4 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M45 119c2 0 2 2.6 0 2.6"/>
+<path class="o c-red" d="M148 120h10v10h-10z"/>
+<path class="pen" d="M148 130V139M158 130V139M148 124h-3V112M158 124H161"/>
+<path class="steam" d="M40 115c-2-2 2-4 0-6M44 115c-2-2 2-4 0-6"/>

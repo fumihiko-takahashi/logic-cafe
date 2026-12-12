@@ -1,0 +1,14 @@
+<!-- ダルゴナコーヒー：白い牛乳の上にコーヒーの泡をのせたグラス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="56" ry="10"/>
+<path class="o c-white" d="M62 58L70 150Q100 160 130 150L138 58Z"/>
+<path class="o c-foam" d="M66 92L72 146Q100 155 128 146L134 92Q100 100 66 92Z"/>
+<path class="o c-foam" d="M78 108L92 104L96 118L82 122Z"/>
+<path class="o c-foam" d="M106 124L120 120L122 134L108 137Z"/>
+<path class="hatch" d="M120 104L123 138M125 104L128 134M115 106L118 130"/>
+<path class="hl" d="M70 104L76 138"/>
+<ellipse class="o c-white" cx="100" cy="58" rx="38" ry="8"/>
+<path class="o c-coffee" d="M64 62Q64 92 100 100Q136 92 136 62Q100 70 64 62Z"/>
+<ellipse class="o c-coffee" cx="100" cy="58" rx="36" ry="7"/>
+<path class="det" d="M80 60Q92 64 100 58M104 60Q114 62 122 58"/>
+<path class="ln c-red" d="M116 22L106 82"/><path class="lnin" d="M116 22L106 82"/>

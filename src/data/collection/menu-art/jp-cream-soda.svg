@@ -1,0 +1,16 @@
+<!-- クリームソーダ：メロンソーダにアイスとさくらんぼをのせたグラス -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="158" rx="58" ry="10"/>
+<path class="o c-white" d="M60 70L70 150Q100 160 130 150L140 70Z"/>
+<path class="o c-leaf" d="M64 86L72 146Q100 155 128 146L136 86Q100 94 64 86Z"/>
+<path class="o c-foam" d="M74 100L88 96L92 110L78 114Z"/>
+<path class="o c-foam" d="M104 118L120 114L122 130L106 133Z"/>
+<path class="o c-foam" d="M82 126L94 124L96 136L84 138Z"/>
+<path class="hatch" d="M122 92L124 108M127 92L129 112M117 94L119 106"/>
+<path class="hl" d="M68 100L74 138"/>
+<path class="o c-foam" d="M72 78C68 56 84 46 100 48C116 46 134 56 128 78C118 86 104 80 100 84C96 80 82 86 72 78Z"/>
+<path class="det" d="M84 64Q90 58 98 60M108 60Q116 60 120 68"/>
+<circle class="o c-red" cx="100" cy="46" r="8"/>
+<path class="pen" d="M100 38Q102 30 110 26"/>
+<path class="hl" d="M96 43Q98 41 101 42"/>
+<path class="ln c-pink" d="M120 28L108 104"/><path class="lnin" d="M120 28L108 104"/>

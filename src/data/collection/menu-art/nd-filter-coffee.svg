@@ -1,0 +1,12 @@
+<!-- ドリップコーヒー：北欧らしい青い帯のマグに、湯気の立つ淹れたて -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="f c-stone2" cx="100" cy="152" rx="66" ry="12"/>
+<path class="ln c-cream" d="M140 96C170 92 172 134 138 136"/><path class="lnin" d="M140 96C170 92 172 134 138 136"/>
+<path class="o c-cream" d="M52 86L57 138C58 150 76 154 98 154C120 154 138 150 139 138L144 86Z"/>
+<path class="o c-blue" d="M53.5 104Q98 118 142.5 104L141.5 114Q98 128 54.5 114Z"/>
+<path class="hatch" d="M128 120L126 144M133 114L131 138M123 124L121 147"/>
+<path class="hl" d="M60 92L64 140"/>
+<ellipse class="o c-cream" cx="98" cy="86" rx="46" ry="11"/>
+<ellipse class="o c-dark" cx="98" cy="87" rx="40" ry="8.5"/>
+<ellipse class="o c-coffee" cx="98" cy="87.5" rx="33" ry="6"/>
+<path class="steam" d="M82 68C75 58 89 50 82 40M100 66C93 56 107 48 100 36M118 68C112 60 124 54 118 46"/>

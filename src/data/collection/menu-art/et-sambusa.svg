@@ -1,0 +1,11 @@
+<!-- サンブーサ：三角に揚げたパイ二つ、断面のレンズ豆の具 -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="148" rx="84" ry="23"/>
+<ellipse class="det" cx="100" cy="146" rx="59" ry="15"/>
+
+<path class="o c-orange" d="M36 138L98 140L66 90Z"/>
+<path class="det" d="M48 134L88 136M54 124L82 126M60 112L74 114"/>
+<path class="o c-orange" d="M92 146L160 142L126 86Z"/>
+<path class="det" d="M104 140L150 138M110 128L142 126M118 114L134 114"/>
+<path class="hatch" d="M130 134L138 122M122 138L130 126M114 140L120 130"/>
+<path class="hl" d="M98 146L124 96"/>

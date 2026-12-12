@@ -1,0 +1,29 @@
+<!-- シアトル：スペースニードルと遠くの雪山、手前の公園のカフェ -->
+<rect class="f c-sky" width="200" height="104"/>
+<path class="o c-mount" d="M110 100L146 52Q156 44 166 52L200 92V100Z"/>
+<path class="o c-white" d="M139 61L146 52Q156 44 166 52L171 60L163 56L157 64L151 57Z"/>
+<path class="hatch" d="M160 70L168 92M164 70L172 92M156 74L162 92"/>
+<rect class="f c-water" y="98" width="200" height="14"/>
+<path class="pen" d="M0 98H200"/>
+<path class="hatch" d="M20 106h18M60 110h22M120 106h18"/>
+<path class="o c-stone" d="M20 98V82H34V98ZM34 98V74H46V98Z"/>
+<path class="o c-stone" d="M54 98V86H70V98Z"/>
+<path class="det" d="M24 86v4M24 92v4M38 78v4M38 84v4M38 90v4"/>
+<path class="o c-metal" d="M90 112Q97 92 98.4 62H101.6Q103 92 110 112Z"/>
+<path class="pen" d="M93 106Q100 94 107 106"/>
+<path class="o c-white" d="M97 62L100 50L103 62Z"/>
+<path class="o c-white" d="M78 50Q100 58 122 50L116 44Q100 40 84 44Z"/>
+<path class="o c-stone" d="M88 44Q100 32 112 44Z"/>
+<path class="pen" d="M100 33V14"/>
+<path class="det" d="M86 49Q100 53 114 49"/>
+<path class="hl" d="M80 50Q86 53 92 54"/>
+<rect class="f c-green" y="110" width="200" height="30"/>
+<path class="pen" d="M0 110H200"/>
+<path class="hatch" d="M10 126h14M50 132h18M120 130h16"/>
+<path class="o c-green2" d="M16 110V98Q28 90 40 98V110Z"/>
+<path class="pen" d="M28 110V102"/>
+<ellipse class="o c-white" cx="160" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M160 128V138M152 139H168"/>
+<path class="o c-cream" d="M156 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M163 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M158 114c-2-2 2-4 0-7M162 113c-2-2 2-4 0-6"/>

@@ -1,0 +1,13 @@
+<!-- プリン：皿にのったカラメルのかかったプリン -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="140" rx="74" ry="22"/>
+<ellipse class="f c-wood" cx="100" cy="136" rx="46" ry="10"/>
+<path class="o c-yellow" d="M64 130L76 84Q100 76 124 84L136 130Q100 144 64 130Z"/>
+<path class="hatch" d="M118 92L126 126M124 94L131 124M112 94L118 128"/>
+<path class="hl" d="M72 98L68 122"/>
+<ellipse class="o c-wood2" cx="100" cy="84" rx="26" ry="8"/>
+<path class="o c-wood2" d="M74 85Q100 96 126 85L128 92Q126 100 122 94Q118 90 114 98Q110 106 106 96Q102 90 98 98Q94 106 90 96Q86 90 82 100Q78 104 76 94Z"/>
+<path class="o c-foam" d="M88 82C84 70 96 64 100 68C106 62 118 70 112 82Q100 86 88 82Z"/>
+<circle class="o c-red" cx="100" cy="62" r="8"/>
+<path class="pen" d="M100 54Q102 46 110 42"/>
+<path class="hl" d="M96 59Q98 57 101 58"/>

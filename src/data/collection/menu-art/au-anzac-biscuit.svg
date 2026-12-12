@@ -1,0 +1,15 @@
+<!-- アンザックビスケット：皿に重ねた、オーツの丸いビスケット -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-white" cx="100" cy="132" rx="84" ry="36"/>
+<ellipse class="det" cx="100" cy="132" rx="66" ry="25"/>
+<path class="o c-wood" d="M48 108V114Q48 124 78 126Q108 124 108 114V108Z"/>
+<ellipse class="o c-orange" cx="78" cy="108" rx="30" ry="12"/>
+<path class="det" d="M62 106L66 104M74 110L78 108M86 105L90 103M70 100L74 99M82 112L86 110"/>
+<path class="o c-wood" d="M96 112V118Q96 128 126 130Q156 128 156 118V112Z"/>
+<ellipse class="o c-orange" cx="126" cy="112" rx="30" ry="12"/>
+<path class="det" d="M110 110L114 108M122 114L126 112M134 109L138 107M118 104L122 103M130 116L134 114"/>
+<path class="o c-wood" d="M70 128V136Q70 146 100 148Q130 146 130 136V128Z"/>
+<ellipse class="o c-orange" cx="100" cy="128" rx="30" ry="12"/>
+<path class="det" d="M84 126L88 124M96 130L100 128M108 125L112 123M92 120L96 119M104 132L108 130"/>
+<path class="hl" d="M74 104Q82 100 92 101"/>
+<path class="hatch" d="M118 138L122 144M124 136L128 142"/>

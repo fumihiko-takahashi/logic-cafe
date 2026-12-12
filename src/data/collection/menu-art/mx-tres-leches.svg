@@ -1,0 +1,17 @@
+<!-- トレス・レチェス：ミルクをたっぷり含んだ角切りのケーキ、ホイップといちご -->
+<circle class="wash" cx="100" cy="104" r="78"/>
+<ellipse class="o c-cream" cx="100" cy="138" rx="82" ry="26"/>
+<ellipse class="det" cx="100" cy="137" rx="58" ry="16"/>
+<path class="f c-stone2" d="M44 146Q100 160 156 146L164 140L50 140Z"/>
+<path class="o c-wall" d="M142 108L166 88L166 122L142 142Z"/>
+<path class="o c-yellow" d="M40 108L142 108L142 142L40 142Z"/>
+<path class="o c-milk" d="M40 124L142 124L142 142L40 142Z"/>
+<path class="o c-foam" d="M40 108L142 108L142 116L40 116Z"/>
+<path class="o c-foam" d="M142 108L166 88L166 96L142 116Z"/>
+<path class="o c-foam" d="M40 108L64 88L166 88L142 108Z"/>
+<path class="det" d="M40 124L142 124M142 124L166 104"/>
+<path class="det" d="M52 132l3 0M72 134l3 0M96 131l3 0M118 133l3 0"/>
+<path class="hatch" d="M148 118L160 106M148 126L160 114M148 134L160 122"/>
+<path class="o c-berry" d="M88 98C80 94 82 82 90 80C96 78 100 84 98 90C100 96 94 100 88 98Z"/>
+<path class="det" d="M90 80L92 76M86 88l2 0M92 91l2 0"/>
+<path class="hl" d="M48 112L88 112"/>
