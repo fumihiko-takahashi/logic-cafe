@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { getData, replaceData, update, useData } from '../store/store';
 import { normalize, type Settings as S } from '../store/storage';
 import { Back } from '../components/parts';
+import { playCup } from '../lib/sound';
 
 export function Settings() {
   const d = useData();
@@ -52,6 +53,12 @@ export function Settings() {
       <div class="field">
         <span>文字の大きさ</span>
         {seg(s.fontScale, [[1, '標準'], [1.15, '大きめ'], [1.3, 'もっと大きく']], (v) => set({ fontScale: v }), '文字の大きさ')}
+      </div>
+
+      <div class="field">
+        <span>効果音</span>
+        {seg(s.sound, [[false, '鳴らさない'], [true, '鳴らす']], (v) => { set({ sound: v }); if (v) playCup(true); }, '効果音')}
+        <small>問題を解いたときにカップを置く音、図鑑にカードが加わったときにページをめくる音がします。</small>
       </div>
 
       <div class="field">

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import type { ComponentType } from 'preact';
 import { link, useRoute } from './router';
 import { useData } from '../store/store';
-import { BookIcon, CupLogo, InfoIcon, SettingsIcon } from '../components/icons';
+import { BookIcon, InfoIcon, SettingsIcon } from '../components/icons';
+import { PostmarkLogo } from '../components/Postmark';
 import { Home } from '../pages/Home';
 import { Menu } from '../pages/Menu';
 import { Play } from '../pages/Play';
@@ -55,7 +56,7 @@ export function App() {
     <>
       <header class="top">
         <a class="brand" href={link()} aria-label="Logic Cafe トップへ">
-          <CupLogo />
+          <PostmarkLogo />
           <span>Logic Cafe</span>
         </a>
         <nav>

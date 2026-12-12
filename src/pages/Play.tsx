@@ -3,11 +3,13 @@ import { getData, isSolved, markSeen, recordSolve, saveProgress, useData } from 
 import { link, navigate } from '../app/router';
 import { genreOfPuzzle, nextPuzzleId } from '../puzzles/registry';
 import { Back, RoastBadge, StampSlot } from '../components/parts';
+import { GenreIcon } from '../components/icons';
 import { cardState, stamps, STAMPS_PER_CARD } from '../progress/rules';
 import type { SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import { collectionState } from '../progress/collection';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
+import { playCup, playPage } from '../lib/sound';
 
 interface Done extends SolvedResult {
   stamped: boolean;
@@ -26,6 +28,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     const stamped = !isSolved(getData(), id);
     recordSolve({ puzzleId: id, genre: genre.id, roast: meta.roast, hintsUsed: r.hintsUsed, daily });
     setDone({ ...r, stamped });
+    playCup();
   };
 
   const all = stamps(d.solves);
@@ -40,6 +43,7 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     const ids = [...coll.menus, ...coll.beans].map((o) => o.id).filter((cid) => !getData().seenCards.includes(cid));
     setFresh(ids);
     markSeen(ids);
+    if (ids.length) setTimeout(() => playPage(), 450);
   }, [done]);
 
   const next = () => {
@@ -51,7 +55,10 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
     <div class="page">
       <Back to={daily ? '' : `menu/${genre.id}`}>{daily ? 'トップに戻る' : `${genre.name}の問題一覧へ`}</Back>
       <header class="play-head">
-        <span class="lead">{daily ? `本日のおすすめの問題・${genre.name}` : genre.name}</span>
+        <span class="lead with-icon">
+          <GenreIcon genre={genre.id} />
+          {daily ? `本日のおすすめの問題・${genre.name}` : genre.name}
+        </span>
         <h1>{meta.title}</h1>
         <div class="row">
           <RoastBadge roast={meta.roast} />

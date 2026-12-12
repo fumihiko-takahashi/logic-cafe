@@ -2,6 +2,7 @@ import { useData, isSolved } from '../store/store';
 import { link, navigate } from '../app/router';
 import { getGenre } from '../puzzles/registry';
 import { Back, RoastBadge } from '../components/parts';
+import { GenreIcon } from '../components/icons';
 import { ROASTS, type Genre, type PuzzleMeta } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import type { SaveData } from '../store/storage';
@@ -75,7 +76,10 @@ export function Menu({ genre }: { genre: string }) {
   return (
     <div class="page">
       <Back>トップに戻る</Back>
-      <h1 class="page-title">{g.name}</h1>
+      <h1 class="page-title title-with-badge">
+        <span class="genre-badge"><GenreIcon genre={g.id} /></span>
+        {g.name}
+      </h1>
       <p class="lead">{g.description}</p>
 
       {g.list &&

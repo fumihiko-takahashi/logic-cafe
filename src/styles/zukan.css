@@ -19,6 +19,8 @@
 .worldmap .pin .ring { fill: none; stroke: var(--accent); opacity: 0.6; }
 .worldmap .hit { fill: transparent; }
 .worldmap .tap { cursor: pointer; }
+.worldmap .tap:focus-visible { outline: none; }
+.worldmap .tap:focus-visible circle:not(.hit) { stroke: var(--ink); stroke-width: 2.5px; }
 .worldmap .name { fill: var(--ink); font-family: var(--font-body); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .map-note { margin-top: 8px; font-size: 0.88rem; }
 
@@ -31,9 +33,9 @@
 .series .sub { margin: 0; color: var(--sub); font-size: 0.8rem; }
 .bar { height: 4px; border-radius: 2px; background: var(--soft); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
-.new { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: var(--surface); font-size: 0.7rem; vertical-align: 2px; }
+.new { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: 0.7rem; vertical-align: 2px; }
 
-.trip-item { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.trip-item { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .trip-item.on { border-color: var(--accent); background: var(--select); }
 .free-toggle { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--sub); font-size: 0.9rem; min-height: 44px; cursor: pointer; }
 .free-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
@@ -64,3 +66,4 @@ a.zcard:hover { border-color: var(--accent); }
 .zdetail h1 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
 .zdetail .zsub { margin: 0; font-size: 0.85rem; }
 .zdetail .zbody { margin: 10px 0 0; line-height: 1.95; white-space: pre-line; }
+.trip-item.on .meta, .trip-item.on .status { color: var(--ink); }

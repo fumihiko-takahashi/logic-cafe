@@ -6,10 +6,16 @@ html { font-size: calc(16px * var(--scale)); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
+  position: relative;
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.8;
   overflow-x: clip;
+}
+/* 紙の地（細かいざらつき） */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .23 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: var(--grain-a);
 }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.3; margin: 0; }
 p { margin: 0; }
@@ -25,7 +31,7 @@ button { font: inherit; color: inherit; }
   max-width: 760px; margin: 0 auto; padding: 14px 16px;
 }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-.brand svg { width: 28px; height: 28px; }
+.brand svg { width: 30px; height: 30px; }
 .brand span { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
 .top nav { display: flex; gap: 4px; }
 .icon-btn {
@@ -41,19 +47,27 @@ button { font: inherit; color: inherit; }
 
 /* 見出し */
 .section { margin-top: 32px; }
-.section > h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.section > h2 { font-size: 1.25rem; margin-bottom: 14px; }
+/* 見出し：消印の小さな丸と、手帳の点線 */
+.section > h2, .section-head h2 { display: flex; align-items: center; gap: 10px; }
+.section > h2::before, .section-head h2::before {
+  content: ''; flex: none; width: 13px; height: 13px; border-radius: 50%;
+  border: 1.5px solid var(--stamp); box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3.2px var(--stamp);
+}
+.section > h2, .section-head { padding-bottom: 8px; border-bottom: 2px dotted color-mix(in srgb, var(--accent) 35%, transparent); }
+.section-head h2 { font-size: 1.25rem; }
 .lead { color: var(--sub); font-size: 0.95rem; }
 .page-title { font-size: clamp(1.6rem, 5vw, 2rem); margin: 8px 0 6px; }
 
 /* カード */
 .card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
   padding: 18px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--paper-shadow);
 }
-.card-link { display: block; text-decoration: none; transition: border-color 0.2s ease-out; }
+.card-link { display: block; text-decoration: none; transition: border-color 0.2s ease-out, transform 0.2s ease-out; }
 .card-link:hover { border-color: var(--accent); }
 
 /* ボタン */
@@ -83,7 +97,8 @@ button { font: inherit; color: inherit; }
 
 /* メニュー */
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-.genre { display: grid; gap: 6px; }
+.genre { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+.genre-body { display: grid; gap: 6px; }
 .genre h3 { font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .genre .chev { color: var(--sub); font-family: var(--font-body); font-size: 1.3rem; line-height: 1; }
 .card-link:hover .chev { color: var(--accent); }
@@ -128,7 +143,7 @@ button { font: inherit; color: inherit; }
 }
 .stampcard footer {
   display: flex; justify-content: space-between; align-items: baseline;
-  padding: 0 16px 12px; color: var(--sub); font-size: 0.78rem;
+  padding: 0 16px 12px; color: var(--ink); font-size: 0.78rem;
 }
 .stampcard .count { font-family: var(--font-head); font-size: 0.95rem; color: var(--ink); }
 .stampcard-link { display: block; text-decoration: none; color: inherit; border-radius: 14px; transition: transform 0.2s ease-out; }
@@ -162,8 +177,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* 見出しの横のリンク */
-.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-.section-head h2 { font-size: 1.25rem; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
 .section-head .more { color: var(--sub); font-size: 0.88rem; text-decoration: none; }
 .section-head .more:hover { color: var(--ink); }
 
@@ -298,8 +312,6 @@ textarea {
 }
 
 /* コーヒー図鑑：トップと答え合わせ画面 */
-.zukan-home { display: grid; gap: 12px; }
-.zukan-home .ticket-line { color: var(--accent); font-weight: 500; }
 .zukan-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
 .zukan-counts div { display: grid; gap: 2px; }
 .zukan-counts dt { color: var(--sub); font-size: 0.78rem; }
@@ -309,3 +321,62 @@ textarea {
 .solved .got-card a:hover { text-decoration: underline; }
 ul.plain { margin: 10px 0; padding-left: 1.2em; display: grid; gap: 6px; }
 ul.plain li { line-height: 1.8; }
+ol.flow { margin: 10px 0; padding-left: 1.4em; display: grid; gap: 6px; }
+ol.flow li { line-height: 1.8; }
+
+/* 画面には出さず、読み上げにだけ使う文字 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* パズルのアイコン */
+.genre-badge {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--stamp) 55%, transparent);
+}
+.genre-badge svg { width: 26px; height: 26px; }
+.card-link:hover .genre-badge { background: var(--select); }
+.title-with-badge { display: flex; align-items: center; gap: 12px; }
+.title-with-badge .genre-badge { width: 48px; height: 48px; }
+.title-with-badge .genre-badge svg { width: 28px; height: 28px; }
+.with-icon { display: inline-flex; align-items: center; gap: 6px; }
+.with-icon svg { width: 1.15em; height: 1.15em; color: var(--accent); flex: none; }
+
+/* トップ：旅とカフェ */
+.tagline { margin: 14px 0 0; font-family: var(--font-head); font-size: 0.95rem; color: var(--sub); letter-spacing: 0.04em; }
+.journey-section { margin-top: 14px; }
+/* 今いる街：手帳に貼った小さな写真。テープで留め、消印を押す（パズルの選択肢が最初の画面に入るよう、1 段に収める） */
+.journey {
+  position: relative; display: grid; grid-template-columns: minmax(0, 40%) 1fr; gap: 14px; align-items: center;
+  padding: 8px 12px 8px 8px; background: var(--photo); border-radius: 2px; transform: rotate(-0.6deg);
+}
+.journey::before {
+  content: ''; position: absolute; top: -9px; left: 12%; z-index: 1; width: 64px; height: 18px;
+  transform: rotate(-4deg); background: var(--tape);
+}
+.card-link.journey:hover { transform: none; }
+.journey-photo { position: relative; }
+.journey-art { aspect-ratio: 200 / 140; background: #F8F2E8; border-radius: 1px; }
+.journey-pm {
+  position: absolute; right: -16px; bottom: -14px; width: 58px; height: auto;
+  color: var(--stamp); opacity: 0.9; transform: rotate(-10deg); pointer-events: none;
+}
+.journey-body { display: grid; gap: 2px; }
+.journey-place { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+.journey-place strong { font-family: var(--font-head); font-size: min(1.2rem, 5.2vw); font-weight: 700; }
+.journey-place span { color: var(--sub); font-size: 0.8rem; }
+.journey-next { margin: 0; font-size: 0.88rem; line-height: 1.6; }
+.journey-next strong { font-family: var(--font-head); font-size: 1.05rem; }
+.journey-next.go { color: var(--accent); font-weight: 500; }
+.journey-menu { margin: 0; color: var(--sub); font-size: 0.78rem; line-height: 1.6; }
+@media (min-width: 640px) {
+  .journey { grid-template-columns: 220px 1fr; }
+  .journey-pm { width: 64px; }
+  .home .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* トップのパズル：手帳に貼ったカードのように、わずかに傾ける */
+.home .menu-grid .card-link:nth-child(odd) { transform: rotate(0.35deg); }
+.home .menu-grid .card-link:nth-child(even) { transform: rotate(-0.35deg); }
+.home .menu-grid .card-link:hover { transform: none; }
+.home .daily { border-left: 5px solid var(--stamp); }
