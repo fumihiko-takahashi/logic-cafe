@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { generate, isValid, nextStep, SIZE, type Bridges, type Step } from './engine';
 import { seededId } from '../seeded';
+import { StartOver } from '../../components/parts';
+import { StepIcon } from '../../components/icons';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 import './bridges.css';
 
@@ -64,6 +66,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const [said, setSaid] = useState('');
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ island: number; x: number; y: number; moved: boolean } | null>(null);
+  /** なぞっている途中の線（島 from から、指のある所まで） */
+  const [pull, setPull] = useState<{ from: number; x: number; y: number; link: number; reach: boolean } | null>(null);
 
   const W = cols * U + PAD * 2;
   const Hh = rows * U + PAD * 2;
@@ -188,42 +192,51 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
 
   const onDown = (ev: PointerEvent) => {
+    setFocused(false); // 指やマウスで触ったら、キーボード用の枠は隠す
     if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const { x, y } = toGrid(ev);
     svgRef.current!.setPointerCapture(ev.pointerId);
     drag.current = { island: islandAt(x, y), x, y, moved: false };
   };
+  /** 島 i から (x, y) の向きにある隣の島への link と、そこまで届いたか */
+  const aim = (i: number, x: number, y: number) => {
+    const s0 = islands[i];
+    const dx = x - s0.c, dy = y - s0.r;
+    const horizontal = Math.abs(dx) >= Math.abs(dy);
+    const link = inc[i].find((k) => {
+      const o = islands[links[k].a === i ? links[k].b : links[k].a];
+      return horizontal ? o.r === s0.r && Math.sign(o.c - s0.c) === Math.sign(dx) : o.c === s0.c && Math.sign(o.r - s0.r) === Math.sign(dy);
+    }) ?? -1;
+    if (link < 0) return { link, reach: false, horizontal };
+    const o = islands[links[link].a === i ? links[link].b : links[link].a];
+    const far = Math.abs(horizontal ? o.c - s0.c : o.r - s0.r);
+    const got = Math.abs(horizontal ? dx : dy);
+    return { link, reach: got >= far - 0.5, horizontal };
+  };
+
   const onMove = (ev: PointerEvent) => {
     const d = drag.current;
     if (!d || d.island < 0) return;
     const { x, y } = toGrid(ev);
-    if (Math.hypot(x - d.x, y - d.y) > 0.4) d.moved = true;
+    if (Math.hypot(x - d.x, y - d.y) > 0.3) d.moved = true;
+    if (!d.moved) return;
+    const a = aim(d.island, x, y);
+    const s0 = islands[d.island];
+    // 線は縦か横にだけ伸ばす
+    setPull({ from: d.island, x: a.horizontal ? x : s0.c, y: a.horizontal ? s0.r : y, link: a.link, reach: a.reach });
   };
   const onUp = (ev: PointerEvent) => {
     const d = drag.current;
     drag.current = null;
+    setPull(null);
     if (!d) return;
     const { x, y } = toGrid(ev);
     if (d.island >= 0 && d.moved) {
-      // 島から隣の島へなぞる：橋を 1 本足す（2 本あるときはそのまま）
-      const s = islands[d.island];
-      const target = islandAt(x, y);
-      let l = target >= 0 && target !== d.island ? linkBetween(d.island, target) : -1;
-      if (l < 0) {
-        const dx = x - s.c, dy = y - s.r;
-        const horizontal = Math.abs(dx) >= Math.abs(dy);
-        l = inc[d.island].find((k) => {
-          const o = islands[links[k].a === d.island ? links[k].b : links[k].a];
-          return horizontal ? o.r === s.r && Math.sign(o.c - s.c) === Math.sign(dx) : o.c === s.c && Math.sign(o.r - s.r) === Math.sign(dy);
-        }) ?? -1;
-        if (l >= 0) {
-          const o = islands[links[l].a === d.island ? links[l].b : links[l].a];
-          if (Math.abs(horizontal ? x - s.c : y - s.r) < Math.abs(horizontal ? o.c - s.c : o.r - s.r) * 0.45) l = -1;
-        }
-      }
-      if (l >= 0 && !solved) {
-        if (blocked(st.counts, l)) setNotice('ほかの橋と交わるので、ここには橋をかけられません。');
-        else if (st.counts[l] < 2) { setNotice(''); setCount(l, st.counts[l] + 1); }
+      // 島から隣の島までなぞる：橋が 1 本 → 2 本 → なし と変わる
+      const a = aim(d.island, x, y);
+      if (a.link >= 0 && a.reach) {
+        cycle(a.link);
+        setPicked(-1);
       }
       return;
     }
@@ -284,6 +297,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   const onKey = (ev: KeyboardEvent) => {
     if (solved || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    setFocused(true);
     if (ev.key in dirs) {
       const [dr, dc] = dirs[ev.key];
       const s = islands[cursor];
@@ -336,18 +350,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={() => (drag.current = null)}
+        onPointerCancel={() => { drag.current = null; setPull(null); }}
         onKeyDown={onKey}
-        onFocus={() => setFocused(true)}
+        onFocus={(ev) => setFocused((ev.currentTarget as Element).matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
       >
         <rect class="bridges-paper" x="1" y="1" width={W - 2} height={Hh - 2} rx="4" />
-        {Array.from({ length: rows + 1 }, (_, r) => (
-          <line key={`h${r}`} class="bridges-grid" x1={PAD} x2={W - PAD} y1={PAD + r * U} y2={PAD + r * U} />
-        ))}
-        {Array.from({ length: cols + 1 }, (_, c) => (
-          <line key={`v${c}`} class="bridges-grid" y1={PAD} y2={Hh - PAD} x1={PAD + c * U} x2={PAD + c * U} />
-        ))}
         {hintLink >= 0 && (() => {
           const [x1, y1] = end(links[hintLink].a, links[hintLink].b);
           const [x2, y2] = end(links[hintLink].b, links[hintLink].a);
@@ -363,11 +371,21 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <line key={`${i}-${j}`} class="bridges-bridge" x1={x1 + (l.horizontal ? 0 : o)} x2={x2 + (l.horizontal ? 0 : o)} y1={y1 + (l.horizontal ? o : 0)} y2={y2 + (l.horizontal ? o : 0)} />
           ));
         })}
+        {pull && (() => {
+          const s0 = islands[pull.from];
+          const ok = pull.link >= 0 && !blocked(st.counts, pull.link);
+          let tx = cx(0) + (pull.x) * U, ty = cy(0) + (pull.y) * U;
+          if (pull.link >= 0 && pull.reach) {
+            const o = links[pull.link].a === pull.from ? links[pull.link].b : links[pull.link].a;
+            [tx, ty] = end(o, pull.from);
+          }
+          return <line class={`bridges-pull${ok ? '' : ' no'}`} x1={cx(s0.c)} y1={cy(s0.r)} x2={tx} y2={ty} />;
+        })()}
         {focused && <rect class="bridges-cursor" x={cx(islands[cursor].c) - R - 6} y={cy(islands[cursor].r) - R - 6} width={(R + 6) * 2} height={(R + 6) * 2} rx="6" />}
         {islands.map((s, i) => {
           const k = total(st.counts, i);
           return (
-            <g key={i} class={`bridges-island${k === s.n ? ' ok' : k > s.n ? ' over' : ''}${picked === i ? ' picked' : ''}`}>
+            <g key={i} class={`bridges-island${k === s.n ? ' ok' : k > s.n ? ' over' : ''}${picked === i || pull?.from === i || (pull?.reach && pull.link >= 0 && (links[pull.link].a === i || links[pull.link].b === i)) ? ' picked' : ''}`}>
               <circle class="bridges-ring" cx={cx(s.c)} cy={cy(s.r)} r={R + 3.2} />
               <circle class="bridges-isle" cx={cx(s.c)} cy={cy(s.r)} r={R} />
               <text class="bridges-num" x={cx(s.c)} y={cy(s.r)}>{s.n}</text>
@@ -381,16 +399,22 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       <p class="sr-only" aria-live="polite">{said}</p>
 
       {!solved && (
+        <p class="bridges-guide" aria-hidden="true">
+          {picked >= 0 ? 'つなぎたい島をタップしてください。' : '島から島へなぞると、橋がかかります。'}
+        </p>
+      )}
+
+      {!solved && (
         <div class="pad">
-          <div class="tools" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-            <button onClick={undo} disabled={!past.length}>元に戻す</button>
-            <button onClick={redo} disabled={!future.length}>やり直す</button>
-            <button onClick={reset} disabled={!st.counts.some((x) => x > 0)}>全部外す</button>
+          <div class="tools" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+            <button onClick={undo} disabled={!past.length}><StepIcon /> 戻す</button>
+            <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.wrong ? '橋を直す' : '橋をかける') : 'ヒント'}
             </button>
+            <StartOver disabled={!(st.counts.some((x) => x > 0))} onConfirm={reset} />
           </div>
           {hint && (
             <p class="hint" role="status">
@@ -406,7 +430,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>島と島の間にかける橋は、1 本か 2 本です。</li>
               <li>橋どうしは交わらず、島の上も通りません。</li>
               <li>島の数字は、その島につながる橋の数です。</li>
-              <li>島と島の間をタップすると、橋が 1 本、2 本、なし、と切り替わります。島から隣の島へなぞっても橋をかけられます。島をタップして選び、隣の島をタップする方法もあります。</li>
+              <li>島から隣の島へなぞると、橋が 1 本かかります。もう一度なぞると 2 本、さらにもう一度で外れます。</li>
+              <li>かかっている橋をタップしても、本数が変わります。島をタップしてから、つなぎたい島をタップする方法もあります。</li>
             </ul>
           </details>
         </div>
@@ -423,7 +448,7 @@ export const bridgesGenre: Genre = {
   meta,
   Play,
   generator: {
-    title: '新しい問題を作る',
+    title: 'むずかしさを選ぶ',
     note: NOTE,
     newId: ids.make,
     isGenerated: (id) => ids.parse(id) !== null,

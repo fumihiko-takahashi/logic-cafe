@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { ROASTS, ROAST_LABEL, type Roast } from '../puzzles/types';
 import { BackIcon, Bean, StampMark } from './icons';
 import { PostmarkLogo } from './Postmark';
@@ -27,7 +28,7 @@ export function Back({ to = '', children }: { to?: string; children: ComponentCh
 }
 
 /** 消印ごとの傾き（-14〜14°）。問題 ID から決めるので、開くたびに変わらない */
-function tiltOf(id: string): number {
+export function tiltOf(id: string): number {
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
   return (Math.abs(h) % 29) - 14;
@@ -68,5 +69,35 @@ export function StampCardView({ stamps, number, freshId }: { stamps: Stamp[]; nu
         <span class="count">{stamps.length} / {STAMPS_PER_CARD}</span>
       </footer>
     </div>
+  );
+}
+
+/** 盤面を最初の状態に戻すボタン。押すと、本当に消してよいかを先に尋ねる */
+export function StartOver({ disabled, onConfirm }: { disabled: boolean; onConfirm: () => void }) {
+  const [ask, setAsk] = useState(false);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (ask) cancelRef.current?.focus();
+  }, [ask]);
+  const close = () => {
+    setAsk(false);
+    requestAnimationFrame(() => openRef.current?.focus());
+  };
+  return (
+    <>
+      <button ref={openRef} class="btn ghost" onClick={() => setAsk(true)} disabled={disabled || ask} aria-expanded={ask}>
+        最初から
+      </button>
+      {ask && (
+        <div class="confirm" role="alertdialog" aria-labelledby="start-over-q" onKeyDown={(ev) => ev.key === 'Escape' && close()}>
+          <p id="start-over-q">書きこんだものをすべて消して、最初からにしますか？</p>
+          <div class="row" style={{ justifyContent: 'center' }}>
+            <button class="btn" onClick={() => { setAsk(false); onConfirm(); }}>消す</button>
+            <button ref={cancelRef} class="btn ghost" onClick={close}>やめる</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

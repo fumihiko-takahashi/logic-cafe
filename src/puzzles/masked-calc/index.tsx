@@ -54,7 +54,7 @@ export const maskedGenre: Genre = {
   list: alphameticList,
   listTitle: '覆面算',
   generator: {
-    title: '虫食い算（新しい問題を作る）',
+    title: '虫食い算',
     note: MUSHI_NOTE,
     newId: ids.make,
     isGenerated: (id) => ids.parse(id) !== null,
