@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { edgePos, generate, isLoopSolution, layout, nextStep, SIZE, type Step } from './engine';
 import { seededId } from '../seeded';
+import { StartOver } from '../../components/parts';
+import { StepIcon } from '../../components/icons';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 
 const EST: Record<Roast, number> = { light: 4, medium: 10, dark: 20 };
@@ -313,13 +315,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <div class="tools">
             <button aria-pressed={tool === 'line'} onClick={() => setTool('line')}>線</button>
             <button aria-pressed={tool === 'cross'} onClick={() => setTool('cross')}>×</button>
-            <button onClick={undo} disabled={!past.length}>元に戻す</button>
-            <button onClick={redo} disabled={!future.length}>やり直す</button>
+            <button onClick={undo} disabled={!past.length}><StepIcon /> 戻す</button>
+            <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '線を引く' : '× をつける') : 'ヒント'}
             </button>
+            <StartOver disabled={!(st.marks.some((m) => m >= 0))} onConfirm={() => commit({ ...st, marks: empty.marks })} />
           </div>
           {hint && (
             <p class="hint" role="status">

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { boxDims, generate, nextStep, sizeForRoast, type Nanpure, type Step } from './engine';
 import { useData } from '../../store/store';
 import { seededId } from '../seeded';
+import { StartOver } from '../../components/parts';
+import { StepIcon } from '../../components/icons';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 
 const EST: Record<Roast, number> = { light: 5, medium: 12, dark: 25 };
@@ -208,7 +210,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   return (
     <div>
-      <div class="board" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }} role="grid" aria-label="ナンプレの盤面">
+      <div class="board" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }} role="group" aria-label="ナンプレの盤面">
         {grid.map((v, i) => {
           const r = Math.floor(i / size), c = i % size;
           const cls = [
@@ -225,7 +227,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button
               key={i}
               class={cls}
-              role="gridcell"
               aria-label={`${r + 1} 行 ${c + 1} 列、${v ? v : '空欄'}${givens[i] ? '（最初から）' : ''}`}
               onClick={() => setSel(i)}
             >
@@ -253,13 +254,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <div class="tools">
             <button aria-pressed={memo} onClick={() => setMemo((m) => !m)}>メモ</button>
             <button onClick={erase}>消す</button>
-            <button onClick={undo} disabled={!past.length}>元に戻す</button>
-            <button onClick={redo} disabled={!future.length}>やり直す</button>
+            <button onClick={undo} disabled={!past.length}><StepIcon /> 戻す</button>
+            <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '答えを入れる' : 'そのマスを消す') : 'ヒント'}
             </button>
+            <StartOver disabled={!(st.values.some((v) => v) || st.notes.some((v) => v))} onConfirm={() => commit({ ...st, values: empty.values, notes: empty.notes })} />
           </div>
           {hint && (
             <p class="hint" role="status">

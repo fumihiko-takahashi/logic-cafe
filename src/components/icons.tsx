@@ -38,6 +38,16 @@ export function BackIcon() {
   );
 }
 
+/** 1 つ戻す（左回りの矢印）。flip で右回り＝進む */
+export function StepIcon({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ verticalAlign: '-3px', transform: flip ? 'scaleX(-1)' : undefined }}>
+      <path d="M9 7L5 11l4 4" {...line} />
+      <path d="M5 11h9a5 5 0 0 1 0 10h-3" {...line} />
+    </svg>
+  );
+}
+
 /** 難しさを表すコーヒー豆の数 */
 export function Bean({ filled }: { filled: boolean }) {
   return (

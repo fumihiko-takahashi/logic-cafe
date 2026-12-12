@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { generate, isValid, nextStep, SIZE, type Bridges, type Step } from './engine';
 import { seededId } from '../seeded';
+import { StartOver } from '../../components/parts';
+import { StepIcon } from '../../components/icons';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 import './bridges.css';
 
@@ -404,15 +406,15 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
       {!solved && (
         <div class="pad">
-          <div class="tools" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-            <button onClick={undo} disabled={!past.length}>元に戻す</button>
-            <button onClick={redo} disabled={!future.length}>やり直す</button>
-            <button onClick={reset} disabled={!st.counts.some((x) => x > 0)}>全部外す</button>
+          <div class="tools" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+            <button onClick={undo} disabled={!past.length}><StepIcon /> 戻す</button>
+            <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.wrong ? '橋を直す' : '橋をかける') : 'ヒント'}
             </button>
+            <StartOver disabled={!(st.counts.some((x) => x > 0))} onConfirm={reset} />
           </div>
           {hint && (
             <p class="hint" role="status">
