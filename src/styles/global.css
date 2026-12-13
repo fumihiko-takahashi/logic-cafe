@@ -525,3 +525,27 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
   @keyframes memo-in { from { transform: translateX(calc(100% + 16px)); } to { transform: none; } }
   @keyframes memo-out { from { transform: none; } to { transform: translateX(calc(100% + 16px)); } }
 }
+
+/* 解いたときの湯気 */
+.solved-head { display: flex; align-items: flex-end; gap: 12px; }
+.steam-cup { width: 52px; height: 58px; flex: none; overflow: visible; }
+.steam-cup .cup { stroke: var(--accent); }
+.steam-cup .cup .body { fill: var(--accent); fill-opacity: 0.16; }
+.steam-cup .wisp {
+  stroke: var(--sub);
+  opacity: 0;
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: steam 3s ease-out infinite both;
+}
+.steam-cup .w2 { animation-delay: 0.45s; }
+.steam-cup .w3 { animation-delay: 0.9s; }
+@keyframes steam {
+  0% { opacity: 0; stroke-dashoffset: 44; transform: translateY(4px); }
+  25% { opacity: 0.75; }
+  60% { stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam-cup .wisp { animation: none; opacity: 0.5; stroke-dashoffset: 0; }
+}

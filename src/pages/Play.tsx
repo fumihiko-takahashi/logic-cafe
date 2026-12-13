@@ -8,6 +8,7 @@ import { STAMPS_PER_CARD } from '../progress/rules';
 import type { Genre, PuzzleMeta, SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import { MemoPad } from '../components/MemoPad';
+import { SteamCup } from '../components/SteamCup';
 import { saveMemo } from '../store/memo';
 import { useProgress } from '../progress/useProgress';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
@@ -87,7 +88,10 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
 
       {done && (
         <section class="card solved" aria-live="polite">
-          <h2>お見事です</h2>
+          <div class="solved-head">
+            <SteamCup />
+            <h2>お見事です</h2>
+          </div>
           {done.explanation && <p class="explain">{done.explanation}</p>}
           {done.explanationFigure && <div class="explain-figure">{done.explanationFigure}</div>}
           {done.stamped && latest ? (

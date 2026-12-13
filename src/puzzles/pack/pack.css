@@ -1,7 +1,7 @@
 .pack { max-width: 460px; margin: 0 auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .pack-board { display: block; width: 100%; touch-action: none; }
 .pack-paper { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
-.pack-cell { fill: var(--soft); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pack-cell { fill: color-mix(in srgb, var(--sub) 16%, var(--surface)); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
 /* 板の色：色の変数を混ぜて、見分けやすくする */
 .tone-0 { --tone: var(--accent); --tp: 26%; }

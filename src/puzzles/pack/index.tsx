@@ -140,6 +140,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const finish = (next: State) => {
     onSave(encode(next));
     if (isSolved(puz, next.pcs)) {
+      setSel(null);
       onSolved({
         hintsUsed: next.hints,
         explanation: '置ける場所がいちばん少ない板（角や細いすきまに入る形）から決めていくと、迷わずに詰められます。',
@@ -429,7 +430,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               key={i}
               class={`pack-piece ${tone(i)}${sel === i ? ' sel' : ''}${hintPiece === i ? ' hinted' : ''}${lifted ? ' lifted' : ''}`}
               data-piece={i}
-              tabIndex={solved ? -1 : 0}
+              tabindex={solved ? -1 : 0}
               role="button"
               aria-label={pieceLabel(i)}
               aria-pressed={sel === i}

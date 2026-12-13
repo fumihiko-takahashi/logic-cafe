@@ -336,12 +336,12 @@ function acceptable(roast: Roast, pieces: Cell[][]): boolean {
   const groups = new Map<string, number>();
   for (const p of pieces) groups.set(canon(p), (groups.get(canon(p)) ?? 0) + 1);
   const maxSame = Math.max(...groups.values());
-  const limit = roast === 'light' ? 2 : 2;
+  const limit = roast === 'dark' ? 3 : 2;
   if (maxSame > limit) return false;
   if (roast === 'light' && groups.size < 3) return false;
   // まっすぐな板は目立ちすぎるので、1 枚まで
   const lines = pieces.filter((p) => p.length >= 4 && dims(p).h * dims(p).w === p.length).length;
-  return lines <= (roast === 'dark' ? 0 : 1);
+  return lines <= 1;
 }
 
 /** 解の数（上限つき）。少ないほど「置ける場所が限られる」ので、むずかしい */
@@ -353,7 +353,7 @@ export function countSolutions(p: Pack, cap = 40, maxNodes = 20000): SolveResult
 
 export function generate(roast: Roast, seed: number): Pack {
   const rng = mulberry32((seed * 2654435761 + (roast === 'light' ? 11 : roast === 'medium' ? 22 : 33)) >>> 0);
-  const candidates = roast === 'dark' ? 6 : roast === 'medium' ? 4 : 1;
+  const candidates = roast === 'dark' ? 5 : roast === 'medium' ? 3 : 1;
   let best: Pack | null = null;
   let bestScore = Infinity;
   let guard = 0;
@@ -378,8 +378,8 @@ export function generate(roast: Roast, seed: number): Pack {
     const pk: Pack = { rows, cols, frame, pieces, solution };
     made++;
     if (candidates === 1) return pk;
-    const res = countSolutions(pk, 60, 5000);
-    const score = res.capped ? 60 : res.solutions.length;
+    const res = countSolutions(pk, 400, 2500);
+    const score = res.solutions.length;
     if (score < bestScore) { best = pk; bestScore = score; }
   }
   if (best) return best;
