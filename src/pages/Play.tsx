@@ -32,9 +32,12 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
   /** 「もう一度解く」を押した回数。盤面の部品をこの値ごとに作り直し、最初の状態に戻す */
   const [attempt, setAttempt] = useState(0);
   const solvedBefore = isSolved(d, id);
+  // 解き終える前に、ヒントなしで解いたことがあったか（問題一覧の消印はヒントなしで解いたときだけ）
+  const [unaidedBefore, setUnaidedBefore] = useState(false);
 
   const onSolved = (r: SolvedResult) => {
     const stamped = !isSolved(getData(), id);
+    setUnaidedBefore(getData().solves.some((s) => s.puzzleId === id && s.hintsUsed === 0));
     recordSolve({ puzzleId: id, genre: genre.id, roast: meta.roast, hintsUsed: r.hintsUsed, daily });
     setDone({ ...r, stamped });
     saveMemo(id, []); // 解き終えたら、その問題のメモ帳は消す（容量を使わないように）
@@ -117,6 +120,9 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
             </div>
           ) : (
             <p class="lead">解き直しのため、スタンプはありません。</p>
+          )}
+          {done.hintsUsed > 0 && !unaidedBefore && (
+            <p class="lead">ヒントを使ったので、問題一覧の消印はまだです。「もう一度解く」でヒントなしで解くと押されます。</p>
           )}
           {fresh.map((cid) => {
             const series = seriesOf(cid);
