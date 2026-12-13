@@ -125,32 +125,37 @@ interface Graph {
 /** g0 から行ける全状態を集める。cap を超えたら null */
 function enumerate(g0: Uint8Array, cap: number): Graph | null {
   const states: Uint8Array[] = [g0];
+  const keys: number[] = [keyOf(g0)];
   const adj: number[][] = [[]];
-  const index = new Map<number, number>([[keyOf(g0), 0]]);
+  const index = new Map<number, number>([[keys[0], 0]]);
   const goals: number[] = [];
-  const tmp = new Uint8Array(CELLS);
   for (let s = 0; s < states.length; s++) {
     const g = states[s];
+    const key0 = keys[s];
     if (isGoalGrid(g)) goals.push(s);
     for (let i = 0; i < CELLS; i++) {
       const code = g[i];
       const kind = CODE_KIND[code];
       if (!kind) continue;
-      const r = Math.floor(i / COLS), c = i % COLS;
+      const r = (i / COLS) | 0, c = i % COLS;
+      const kc = KEYCODE[code];
+      const [w, h] = DIMS[kind];
       for (let d = 0; d < 4; d++) {
         const room = slideRoom(g, kind, r, c, d);
         for (let k = 1; k <= room; k++) {
-          tmp.set(g);
-          const [w, h] = DIMS[kind];
-          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) tmp[(r + y) * COLS + c + x] = 0;
-          place(tmp, kind, r + DIRS[d][0] * k, c + DIRS[d][1] * k);
-          const key = keyOf(tmp);
+          const ni = i + (DIRS[d][0] * COLS + DIRS[d][1]) * k;
+          // 鍵は、動いた駒の左上のマスの分だけが変わる
+          const key = key0 + kc * (P5[ni] - P5[i]);
           let t = index.get(key);
           if (t === undefined) {
             if (states.length >= cap) return null;
             t = states.length;
             index.set(key, t);
-            states.push(tmp.slice());
+            keys.push(key);
+            const n = g.slice();
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) n[i + y * COLS + x] = 0;
+            place(n, kind, r + DIRS[d][0] * k, c + DIRS[d][1] * k);
+            states.push(n);
             adj.push([]);
           }
           adj[s].push(t);
