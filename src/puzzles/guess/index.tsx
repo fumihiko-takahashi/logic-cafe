@@ -38,7 +38,7 @@ const isDigits = (v: unknown, n: number, exact: boolean): v is number[] =>
 function isState(v: unknown, n: number): v is State {
   const s = v as State | null;
   return !!s && typeof s === 'object'
-    && Array.isArray(s.guesses) && s.guesses.length <= 60 && s.guesses.every((g) => isDigits(g, n, true))
+    && Array.isArray(s.guesses) && s.guesses.length <= 1000 && s.guesses.every((g) => isDigits(g, n, true))
     && isDigits(s.input, n, false)
     && Array.isArray(s.memo) && s.memo.length === 10 && s.memo.every((m) => m === 0 || m === 1 || m === 2)
     && Number.isInteger(s.hints) && s.hints >= 0;
@@ -169,7 +169,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const onKey = (e: KeyboardEvent) => {
       if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
-      const onButton = !!t?.closest('button, summary') && !t.closest('.gs-nums, .gs-tools');
+      const onButton = !!t?.closest('button, summary');
       const k = e.key;
       if (/^[0-9]$/.test(k)) type(Number(k));
       else if (k === 'Backspace' || k === 'Delete') erase();

@@ -88,7 +88,8 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const explain = (): string => {
     const first = nextStep(puzzle, new Array<number>(n * n).fill(0));
     const lead = first ? `たとえば、${describe(first)}` : '';
-    return `${lead}数字の壁のまわりと、「この暗いマスを照らせる場所は 1 か所だけ」というマスから、置く場所を一つずつ決めていくと、答えは 1 通りに決まります。`;
+    const trial = p.roast === 'dark' ? 'それでも決まらないところは、「仮にここへ置くと、どこかで行きづまる」と確かめて絞り込みます。' : '';
+    return `${lead}数字の壁のまわりと、「この暗いマスを照らせる場所は 1 か所だけ」というマスから、置く場所を一つずつ決めていきます。${trial}こうして、答えは 1 通りに決まります。`;
   };
 
   const commit = (next: State, from: State = st) => {
@@ -159,6 +160,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
 
   const onDown = (ev: PointerEvent) => {
+    setFocused(false);
     if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const c = cellAt(ev);
     if (c < 0 || wall[c]) return;
@@ -218,7 +220,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (hint && hint.stage === 2) {
       const marks = st.marks.slice();
       marks[hint.cell] = hint.value;
-      commit({ ...st, marks, hints: st.hints + 1 });
+      commit({ ...st, marks });
       return;
     }
     const wrongLight = st.marks.findIndex((m, c) => m === 1 && !solution[c]);

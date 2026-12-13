@@ -11,7 +11,7 @@ const EST: Record<Roast, number> = { light: 3, medium: 8, dark: 15 };
 const NOTE: Record<Roast, string> = {
   light: '4×4。最少 4〜6 回。押す順番は関係ないので、押すマスの組み合わせを考えます。',
   medium: '5×5。最少 8〜12 回。上の段から順にそろえていく考え方が役に立ちます。',
-  dark: '6×6。最少 12 回以上。どのマスを押すかを、一つずつ絞り込みます。',
+  dark: '6×6。最少 12〜18 回。どのマスを押すかを、一つずつ絞り込みます。',
 };
 
 const ids = seededId('flip');
