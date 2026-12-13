@@ -23,6 +23,18 @@ export function MemoPad({ id, open, onClose }: { id: string; open: boolean; onCl
   const paper = useRef<HTMLDivElement>(null);
   const first = useRef<HTMLButtonElement>(null);
   const erasing = useRef<{ before: string[]; now: string[] } | null>(null);
+  // 開くときは下からスッと出し、閉じるときは下へ引っこめてから消す
+  const [mounted, setMounted] = useState(open);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      setLeaving(false);
+    } else if (mounted) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) setMounted(false);
+      else setLeaving(true);
+    }
+  }, [open]);
 
   // ほかの画面から戻ったときなど、問題が変わったら読み直す
   useEffect(() => {
@@ -39,16 +51,16 @@ export function MemoPad({ id, open, onClose }: { id: string; open: boolean; onCl
   }, [open]);
 
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!mounted) return;
     const el = paper.current!;
     const measure = () => el.clientWidth && setRatio(el.clientHeight / el.clientWidth);
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [open]);
+  }, [mounted]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   const commit = (next: string[], before: string[] = strokes) => {
     setPast((h) => [...h.slice(-100), before]);
@@ -109,7 +121,17 @@ export function MemoPad({ id, open, onClose }: { id: string; open: boolean; onCl
   };
 
   return (
-    <aside class="memo-pad" aria-labelledby="memo-title" onKeyDown={(ev) => ev.key === 'Escape' && onClose()}>
+    <aside
+      class={`memo-pad${leaving ? ' leaving' : ''}`}
+      aria-labelledby="memo-title"
+      onKeyDown={(ev) => ev.key === 'Escape' && onClose()}
+      onAnimationEnd={(ev) => {
+        if (ev.target === ev.currentTarget && leaving) {
+          setLeaving(false);
+          setMounted(false);
+        }
+      }}
+    >
       <div class="memo-bar">
         <h2 id="memo-title" class="sr-only">メモ帳</h2>
         <div class="memo-tools">

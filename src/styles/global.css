@@ -486,6 +486,11 @@ ul.plain li, ol.flow li { line-height: 1.8; }
   box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); padding-bottom: env(safe-area-inset-bottom);
 }
 html.memo-open .page { padding-bottom: calc(46vh + 24px); }
+.memo-pad { animation: memo-up 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.memo-pad.leaving { animation: memo-down 0.22s ease-in both; }
+@keyframes memo-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes memo-down { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .memo-pad, .memo-pad.leaving { animation: none; } }
 .memo-bar { padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .memo-bar h2 { outline: none; }
 .memo-tools { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -512,4 +517,9 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
   .memo-pad { left: auto; top: 76px; right: 16px; bottom: 16px; width: 360px; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   html.memo-open .page { padding-bottom: 64px; }
   html.memo-open main { padding-right: 380px; }
+  /* 広い画面では右に出るので、右からスッと出す */
+  .memo-pad { animation-name: memo-in; }
+  .memo-pad.leaving { animation-name: memo-out; }
+  @keyframes memo-in { from { transform: translateX(calc(100% + 16px)); } to { transform: none; } }
+  @keyframes memo-out { from { transform: none; } to { transform: translateX(calc(100% + 16px)); } }
 }
