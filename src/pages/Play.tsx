@@ -8,6 +8,7 @@ import { STAMPS_PER_CARD } from '../progress/rules';
 import type { Genre, PuzzleMeta, SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import { MemoPad } from '../components/MemoPad';
+import { saveMemo } from '../store/memo';
 import { useProgress } from '../progress/useProgress';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
 import { playCup, playPage } from '../lib/sound';
@@ -33,6 +34,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
     const stamped = !isSolved(getData(), id);
     recordSolve({ puzzleId: id, genre: genre.id, roast: meta.roast, hintsUsed: r.hintsUsed, daily });
     setDone({ ...r, stamped });
+    saveMemo(id, []); // 解き終えたら、その問題のメモ帳は消す（容量を使わないように）
     playCup();
   };
 
@@ -124,7 +126,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
           </div>
         </section>
       )}
-      <MemoPad id={id} open={memo} onClose={() => setMemo(false)} />
+      <MemoPad id={id} open={memo} solved={done !== null} onClose={() => setMemo(false)} />
     </div>
   );
 }

@@ -14,7 +14,8 @@ const pointsOf = (d: string) => {
   return out;
 };
 
-export function MemoPad({ id, open, onClose }: { id: string; open: boolean; onClose: () => void }) {
+/** solved：解き終えた問題。メモはもう保存しない（画面に出ている分は、閉じるまで見られる） */
+export function MemoPad({ id, open, solved, onClose }: { id: string; open: boolean; solved: boolean; onClose: () => void }) {
   const [strokes, setStrokes] = useState<string[]>(() => loadMemo(id));
   const [past, setPast] = useState<string[][]>([]);
   const [tool, setTool] = useState<Tool>('pen');
@@ -65,14 +66,14 @@ export function MemoPad({ id, open, onClose }: { id: string; open: boolean; onCl
   const commit = (next: string[], before: string[] = strokes) => {
     setPast((h) => [...h.slice(-100), before]);
     setStrokes(next);
-    saveMemo(id, next);
+    if (!solved) saveMemo(id, next);
   };
   const undo = () => {
     if (!past.length) return;
     const prev = past[past.length - 1];
     setPast((h) => h.slice(0, -1));
     setStrokes(prev);
-    saveMemo(id, prev);
+    if (!solved) saveMemo(id, prev);
   };
 
   const at = (ev: PointerEvent) => {
