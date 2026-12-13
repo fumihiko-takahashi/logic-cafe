@@ -9,16 +9,11 @@ const expected: Record<string, string> = {
   'deduction-002': 'L',
   'deduction-003': 'C',
   'deduction-004': 'A,C',
-  'deduction-005': 'B,D',
   'deduction-006': 'C',
   'deduction-007': 'A,B',
   'deduction-008': 'C,D',
   'deduction-009': 'E',
   'deduction-010': 'A,B,D',
-  'deduction-011': 'B',
-  'deduction-012': 'C',
-  'deduction-013': 'A',
-  'deduction-014': 'A',
   'deduction-015': 'B',
   'deduction-016': 'C',
   'deduction-017': 'A,C',
@@ -35,6 +30,11 @@ const expected: Record<string, string> = {
   'deduction-028': 'B',
   'deduction-029': 'A',
   'deduction-030': 'E',
+  'deduction-031': 'C',
+  'deduction-032': 'B,C',
+  'deduction-033': 'C',
+  'deduction-034': 'A',
+  'deduction-035': 'B,C',
 };
 
 describe('推理パズル', () => {
