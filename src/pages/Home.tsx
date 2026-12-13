@@ -1,6 +1,6 @@
 import { useData } from '../store/store';
 import { link } from '../app/router';
-import { GENRES, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
+import { GENRE_GROUPS, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
 import { RoastBadge, StampCardView } from '../components/parts';
 import { GenreIcon } from '../components/icons';
 import { todayString } from '../lib/date';
@@ -33,17 +33,22 @@ export function Home() {
 
       <section class="section puzzles-section">
         <h2>パズルを選ぶ</h2>
-        <div class="genre-tiles">
-          {GENRES.map((g) => (
-            <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}>
-              <span class="genre-badge"><GenreIcon genre={g.id} /></span>
-              <span class="genre-tile-body">
-                <h3>{g.name}</h3>
-                <span class="genre-short">{g.short}</span>
-              </span>
-            </a>
-          ))}
-        </div>
+        {GENRE_GROUPS.map((grp) => (
+          <div key={grp.name} class="genre-group">
+            <h3 class="genre-group-name">{grp.name}</h3>
+            <div class="genre-tiles">
+              {grp.genres.map((g) => (
+                <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}>
+                  <span class="genre-badge"><GenreIcon genre={g.id} /></span>
+                  <span class="genre-tile-body">
+                    <span class="genre-name">{g.name}</span>
+                    <span class="genre-short">{g.short}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section class="section daily-section">

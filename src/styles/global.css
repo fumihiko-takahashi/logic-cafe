@@ -106,7 +106,9 @@ button { font: inherit; color: inherit; }
 .genre-tile .genre-badge { width: 38px; height: 38px; }
 .genre-tile .genre-badge svg { width: 23px; height: 23px; }
 .genre-tile-body { display: grid; gap: 2px; min-width: 0; }
-.genre-tile h3 { font-size: 1rem; line-height: 1.35; }
+.genre-tile .genre-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.genre-group + .genre-group { margin-top: 18px; }
+.genre-group-name { margin: 0 0 8px; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; color: var(--sub); }
 .genre-short { color: var(--sub); font-size: 0.78rem; line-height: 1.4; }
 
 /* 問題一覧 */
@@ -449,7 +451,7 @@ ul.plain li, ol.flow li { line-height: 1.8; }
   .home .puzzles-section { grid-column: 2; grid-row: 2 / span 2; }
   .home .daily-section { grid-column: 2; grid-row: 4; }
   .home .stampcard-link { max-width: 460px; }
-  .home .genre-tiles { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .home .genre-tiles { gap: 12px; } /* 4 つずつのまとまりが 2 段にそろうよう、2 列のまま */
   .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

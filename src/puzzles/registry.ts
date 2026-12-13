@@ -16,16 +16,15 @@ import { packGenre } from './pack';
 import { slideGenre } from './slide';
 import { flipGenre } from './flip';
 
-export const GENRES: Genre[] = [
-  // 数字を入れる
-  nanpureGenre, cageGenre, sumGenre, magicGenre,
-  // 線を引く・塗る・置く
-  loopGenre, nonogramGenre, bridgesGenre, lampGenre,
-  // 動かす・試す
-  packGenre, slideGenre, flipGenre, guessGenre,
-  // 読んで考える
-  deductionGenre, maskedGenre, insightGenre,
+/** ホームでの並び。遊び方の近いものをまとめる */
+export const GENRE_GROUPS: { name: string; genres: Genre[] }[] = [
+  { name: '数字を入れる', genres: [nanpureGenre, cageGenre, sumGenre, magicGenre] },
+  { name: '線を引く・塗る・置く', genres: [loopGenre, nonogramGenre, bridgesGenre, lampGenre] },
+  { name: '動かして試す', genres: [packGenre, slideGenre, flipGenre, guessGenre] },
+  { name: '読んで考える', genres: [deductionGenre, maskedGenre, insightGenre] },
 ];
+
+export const GENRES: Genre[] = GENRE_GROUPS.flatMap((g) => g.genres);
 
 export function getGenre(id: string): Genre | undefined {
   return GENRES.find((g) => g.id === id);
