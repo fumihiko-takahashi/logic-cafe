@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
+import { HintGate } from '../../components/Hints';
 import {
   analyze, applyMove, bestMove, COLS, DIMS, DIR_NAME, DIRS, distOf, generate, GOAL_C, GOAL_R, isGoalPieces,
   rooms as roomsOf, ROWS, type Analysis, type Kind, type Move, type Piece,
@@ -393,7 +394,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button onClick={redo} disabled={st.pos >= st.log.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
-            <button class="btn ghost" onClick={askHint}>{hintLabel}</button>
+            <HintGate used={st.hints} onClick={askHint}>{hintLabel}</HintGate>
             <StartOver disabled={st.pos === 0} onConfirm={startOver} />
           </div>
           {hint && (

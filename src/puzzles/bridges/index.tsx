@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
+import { HintGate } from '../../components/Hints';
 import { generate, isValid, keepFixed, nextStep, readFixed, SIZE, type Bridges, type Step } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -429,9 +430,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
-            <button class="btn ghost" onClick={askHint}>
+            <HintGate used={st.hints} onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.wrong ? '橋を直す' : '橋をかける') : 'ヒント'}
-            </button>
+            </HintGate>
             <StartOver disabled={!canReset} onConfirm={reset} />
           </div>
           {hint && (

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { HintGate } from '../../components/Hints';
 import './pack.css';
 import {
   clearLoose, decodeState, dims, fitsAt, generate, hasLoose, initialStates, isSolved, lockStates, occupancy, planHint, sameState, shapeOf, SIZE,
@@ -535,9 +536,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           </div>
           <p class="pack-guide">板をドラッグして盤へ。タップで選び、「回す」「裏返す」で向きを変えます。</p>
           <div class="row" style={{ justifyContent: 'center' }}>
-            <button class="btn ghost" onClick={askHint} disabled={thinking}>
+            <HintGate used={st.hints} onClick={askHint} disabled={thinking}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.plan.kind === 'blocked' ? 'トレイに戻す' : '置く') : 'ヒント'}
-            </button>
+            </HintGate>
             <StartOver
               disabled={!canReset}
               onConfirm={() => commit(clearLoose(st.pcs, st.fixed))}
