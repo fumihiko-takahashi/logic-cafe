@@ -1,4 +1,5 @@
 import type { JSX } from 'preact';
+import { HintGate } from '../../components/Hints';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { cluesOf, generate, keepFixed, lineOk, nextStep, SIZE, validFixed, type Step } from './engine';
 import { pictures, type Picture } from './pictures';
@@ -409,9 +410,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
-            <button class="btn ghost" onClick={askHint}>
+            <HintGate used={st.hints} onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '塗る' : '× をつける') : 'ヒント'}
-            </button>
+            </HintGate>
             <StartOver disabled={!st.marks.some((m, c) => m >= 0 && !isFixed(c))} onConfirm={() => commit({ ...st, marks: keepFixed(empty.marks, st.fixed, solution) })} />
           </div>
           {hint && (

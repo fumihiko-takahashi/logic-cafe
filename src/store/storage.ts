@@ -8,6 +8,11 @@ export interface SolveRecord {
   date: string; // YYYY-MM-DD（端末のローカル日付）
   hintsUsed: number;
   daily: boolean;
+  /**
+   * 「ヒントを使って解いたらスタンプなし」の決まりができてから記録した解答には true が付く。
+   * それより前の記録には付かず、ヒントを使っていてもスタンプはそのまま（押したスタンプを減らさないため）
+   */
+  hintRule?: boolean;
 }
 
 export interface Settings {
@@ -50,7 +55,8 @@ function isSolve(v: unknown): v is SolveRecord {
     && ROASTS.includes(v.roast as Roast)
     && typeof v.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date)
     && typeof v.hintsUsed === 'number'
-    && typeof v.daily === 'boolean';
+    && typeof v.daily === 'boolean'
+    && (v.hintRule === undefined || typeof v.hintRule === 'boolean');
 }
 
 /** 設定は 1 項目ずつ確かめ、知らない値は初期値に戻す */

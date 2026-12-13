@@ -7,10 +7,13 @@ import { ROASTS, type Genre, type PuzzleMeta } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import type { SaveData, SolveRecord } from '../store/storage';
 
+/** クリア＝ヒントを見ずに解いたとき。消印もクリア回数も、クリアだけを数える */
+const unaided = (s: SolveRecord) => s.hintsUsed === 0;
+
 function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
-  const solve = d.solves.find((s) => s.puzzleId === m.id);
+  const solve = d.solves.find((s) => s.puzzleId === m.id && unaided(s));
   if (solve) {
-    // 解いた問題には、スタンプカードと同じ消印を押す
+    // ヒントなしで解いた問題には、スタンプカードと同じ消印を押す（最初にヒントなしで解いたときのもの）
     return (
       <span class={`solved-mark stamp${solve.daily ? ' gold' : ''}`}>
         <span class="stamp-ink" style={{ transform: `rotate(${tiltOf(m.id)}deg)` }}>
@@ -21,6 +24,7 @@ function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
     );
   }
   if (d.inProgress[m.id]) return <span class="status">途中から</span>;
+  if (d.solves.some((s) => s.puzzleId === m.id)) return <span class="status">ヒントで正解</span>;
   return <span class="status">目安 {m.estMinutes} 分</span>;
 }
 
@@ -37,7 +41,7 @@ function Item({ d, m }: { d: SaveData; m: PuzzleMeta }) {
   );
 }
 
-/** その難しさの消印。一度でも解いていれば、最初に解いたときの消印を押す */
+/** その難しさの消印。一度でもヒントなしで解いていれば、最初にヒントなしで解いたときの消印を押す */
 function SolvedMark({ id, solve }: { id: string; solve: SolveRecord }) {
   return (
     <span class={`solved-mark stamp${solve.daily ? ' gold' : ''}`}>
@@ -56,8 +60,8 @@ function Generator({ d, g }: { d: SaveData; g: Genre }) {
       <h2>{gen.title}</h2>
       <div class="list">
         {ROASTS.map((r) => {
-          // 自動で作った問題を、この難しさで解いた記録（解いた順）
-          const cleared = d.solves.filter((s) => s.genre === g.id && s.roast === r && gen.isGenerated(s.puzzleId));
+          // 自動で作った問題を、この難しさでクリアした記録（ヒントを見ずに解いたもの。解いた順）
+          const cleared = d.solves.filter((s) => s.genre === g.id && s.roast === r && gen.isGenerated(s.puzzleId) && unaided(s));
           return (
             <button
               key={r}

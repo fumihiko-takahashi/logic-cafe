@@ -12,12 +12,20 @@ export interface Stamp {
   date: string;
 }
 
-/** 初めて解いた問題だけを、解いた順に並べる（解き直しは数えない） */
+/** その解答でスタンプがもらえるか（ヒントを使って解いたときはもらえない。決まりができる前の記録は除く） */
+export function earnsStamp(s: SolveRecord): boolean {
+  return !(s.hintRule && s.hintsUsed > 0);
+}
+
+/**
+ * スタンプがもらえる解答のうち、問題ごとに最初のものだけを、解いた順に並べる（解き直しは数えない）。
+ * ヒントを使って解いた問題も、あとでヒントなしで解けば、そのときにスタンプが押される
+ */
 export function stamps(solves: SolveRecord[]): Stamp[] {
   const seen = new Set<string>();
   const out: Stamp[] = [];
   for (const s of solves) {
-    if (seen.has(s.puzzleId)) continue;
+    if (seen.has(s.puzzleId) || !earnsStamp(s)) continue;
     seen.add(s.puzzleId);
     out.push({ puzzleId: s.puzzleId, genre: s.genre, roast: s.roast, daily: s.daily, date: s.date });
   }

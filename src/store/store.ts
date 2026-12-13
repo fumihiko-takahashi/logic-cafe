@@ -46,7 +46,7 @@ export function clearProgress(id: string): void {
 }
 
 export function recordSolve(p: { puzzleId: string; genre: GenreId; roast: Roast; hintsUsed: number; daily: boolean }): void {
-  const rec: SolveRecord = { ...p, date: todayString() };
+  const rec: SolveRecord = { ...p, date: todayString(), hintRule: true };
   update((d) => {
     const inProgress = { ...d.inProgress };
     delete inProgress[p.puzzleId];

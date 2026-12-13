@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { HintGate } from '../../components/Hints';
 import { LENGTH, TYPICAL, candidates, feedback, isValidGuess, memoMistake, pickFact, secretFor, suggest, type Fact, type Row } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -264,9 +265,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             </div>
 
             <div class="row" style={{ justifyContent: 'center' }}>
-              <button class="btn ghost" onClick={askHint}>
+              <HintGate used={S().hints} onClick={askHint}>
                 {hint?.stage === 1 ? '確実なことを教えて' : hint?.stage === 2 ? '候補を一つ入れる' : 'ヒント'}
-              </button>
+              </HintGate>
               <StartOver disabled={!st.guesses.length} onConfirm={startOver} />
             </div>
             {hint && <p class="hint" role="status"><b>ヒント</b>{hintText}</p>}
