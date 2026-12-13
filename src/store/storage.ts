@@ -1,4 +1,5 @@
 import { GENRE_IDS, ROASTS, type GenreId, type Roast } from '../puzzles/types';
+import { debugSolves } from './debugSeed';
 
 export interface SolveRecord {
   puzzleId: string;
@@ -85,12 +86,19 @@ export function normalize(raw: unknown): SaveData {
   };
 }
 
+/** 確認用アーティファクトでは、スタンプカードが 10 枚ほど埋まった状態にする（自分の解答ログはその後ろに続く） */
+function withDebugSolves(data: SaveData): SaveData {
+  if (import.meta.env.MODE !== 'artifact') return data;
+  const own = data.solves.filter((s) => !s.puzzleId.startsWith('debug-'));
+  return { ...data, solves: [...debugSolves(), ...own] };
+}
+
 export function loadData(): SaveData {
   try {
     const text = localStorage.getItem(STORAGE_KEY);
-    return text ? normalize(JSON.parse(text)) : defaultData();
+    return withDebugSolves(text ? normalize(JSON.parse(text)) : defaultData());
   } catch {
-    return defaultData();
+    return withDebugSolves(defaultData());
   }
 }
 

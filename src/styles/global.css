@@ -288,7 +288,29 @@ button { font: inherit; color: inherit; }
 .loop-hint { stroke: var(--ok); stroke-width: 12; stroke-linecap: round; opacity: 0.45; }
 .loop-cursor { fill: var(--select); stroke: var(--accent); stroke-width: 1.5; }
 .rules { margin-top: 8px; font-size: 0.9rem; color: var(--sub); }
-.rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.rules summary {
+  cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px;
+  list-style: none; color: var(--ink); font-weight: 500; user-select: none;
+}
+.rules summary::-webkit-details-marker { display: none; }
+/* 開け閉めできることが分かるよう、矢印と「タップで開く」を添える */
+.rules summary::before {
+  content: ''; flex-shrink: 0; width: 7px; height: 7px;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg); margin: 0 4px 0 2px;
+  transition: transform 0.2s ease-out;
+}
+.rules[open] summary::before { transform: rotate(45deg); }
+.rules summary::after {
+  content: 'タップで開く'; font-size: 0.75rem; font-weight: 400; color: var(--sub);
+  padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px;
+}
+.rules[open] summary::after { content: 'タップで閉じる'; }
+@media (hover: hover) and (pointer: fine) {
+  .rules summary::after { content: 'クリックで開く'; }
+  .rules[open] summary::after { content: 'クリックで閉じる'; }
+}
+.rules summary:hover::after { border-color: var(--accent); color: var(--accent); }
 .rules ul { padding-left: 1.2em; }
 
 /* 設定 */
@@ -549,3 +571,25 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
 @media (prefers-reduced-motion: reduce) {
   .steam-cup .wisp { animation: none; opacity: 0.5; stroke-dashoffset: 0; }
 }
+
+/* 埋まったスタンプカードの束（左にスライドして過去のカードを見る） */
+.stampdeck { max-width: 460px; }
+.stampdeck .deck {
+  display: grid; position: relative;
+  padding: 6px 6px 34px; margin: -6px -6px 0;
+  overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab;
+  border-radius: 16px; outline-offset: 2px;
+}
+.stampdeck .deck.dragging { cursor: grabbing; }
+.stampdeck .deck-card {
+  grid-area: 1 / 1;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.35s ease-out;
+  will-change: transform;
+}
+.stampdeck .deck.dragging .deck-card { transition: none; }
+.stampdeck .deck-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.stampdeck .deck-nav .btn { min-width: 44px; font-size: 1.3rem; line-height: 1; }
+.stampdeck .deck-caption { margin: 0; text-align: center; color: var(--sub); font-size: 0.85rem; }
+.stampdeck .deck-no { display: block; font-family: var(--font-head); color: var(--ink); font-size: 0.95rem; }
+.stampdeck .deck-hint { margin: 6px 0 0; text-align: center; color: var(--sub); font-size: 0.78rem; }
