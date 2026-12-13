@@ -36,7 +36,7 @@ export function StampDeck({ cards }: { cards: Stamp[][] }) {
     const from = posRef.current;
     const dist = Math.abs(to - from);
     if (dist < 0.001 || reduced()) { setP(to); setMoving(false); return; }
-    const dur = Math.min(1400, 260 + 170 * Math.sqrt(dist) * Math.min(dist, 3));
+    const dur = Math.min(1800, 260 + 170 * Math.sqrt(dist) * Math.min(dist, 3));
     const t0 = performance.now();
     setMoving(true);
     const step = (now: number) => {
@@ -89,7 +89,7 @@ export function StampDeck({ cards }: { cards: Stamp[][] }) {
     const v = -(e.clientX - a.x) / dt / width();
     // 慣性：速さに比例して先まで流れる（指を止めてから離したら流れない）
     const fresh = performance.now() - samples.current[samples.current.length - 1].t < 60;
-    const glide = fresh ? v * 320 : 0;
+    const glide = fresh ? v * 600 : 0;
     let target = Math.round(posRef.current + glide);
     // 軽く払っただけでも 1 枚は動かす
     if (fresh && Math.abs(v) > 0.0012 && target === Math.round(s.from)) target = Math.round(s.from) + Math.sign(v);
