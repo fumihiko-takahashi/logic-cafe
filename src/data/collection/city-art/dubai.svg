@@ -1,0 +1,29 @@
+<!-- ドバイ：空にそびえる高い塔と、風の塔のある古い家並み、入り江の渡し舟。手前にポットと小さなカップ -->
+<rect class="f c-dusk" width="200" height="100"/>
+<path class="o c-stone" d="M140 100V60H146V40H150V20H153V6L155 2L157 6V20H160V40H164V60H170V100Z"/>
+<path class="det" d="M149 26h8M147 46h12M143 66h24M143 80h24"/>
+<path class="hatch" d="M162 62V96M165 62V96M158 42V58"/>
+<path class="hl" d="M142 64V96"/>
+<path class="o c-sand" d="M0 100V70H26V58H40V70H60V100Z"/>
+<path class="o c-sand" d="M60 100V76H96V64H110V76H124V100Z"/>
+<path class="det" d="M29 62v8M33 62v8M37 62v8M99 68v8M103 68v8M107 68v8M8 80h6M44 80h6M70 84h6M112 84h6"/>
+<path class="pen" d="M14 100V90Q18 86 22 90V100M78 100V90Q82 86 86 90V100"/>
+<path class="o c-sand" d="M176 100V80H200V100Z"/>
+<rect class="f c-water" y="100" width="200" height="16"/>
+<path class="pen" d="M0 100H200"/>
+<path class="o c-wood" d="M30 104L34 110H74L78 104Z"/>
+<path class="o c-white" d="M40 104V98H68V104Z"/>
+<path class="hatch" d="M90 106h20M130 110h18M8 112h14"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="o c-gold" d="M150 134Q140 134 140 124Q140 116 150 114Q160 116 160 124Q160 134 150 134Z"/>
+<path class="o c-gold" d="M144 114L146 106H154L156 114Z"/>
+<path class="o c-gold" d="M145 106Q150 98 155 106Z"/>
+<path class="pen" d="M150 100V97"/>
+<path class="ln c-gold" d="M141 122Q130 118 126 104"/>
+<path class="lnin" d="M141 122Q130 118 126 104"/>
+<path class="ln c-gold" d="M159 112Q168 116 160 130"/>
+<path class="lnin" d="M159 112Q168 116 160 130"/>
+<path class="hl" d="M144 122Q144 118 147 116"/>
+<path class="o c-cream" d="M172 134L171 128H181L180 134Z"/>
+<path class="o c-choco" d="M186 134h4v-3h-4zM188 130h4v-3h-4zM191 134h4v-3h-4z"/>

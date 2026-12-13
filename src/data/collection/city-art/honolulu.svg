@@ -1,0 +1,25 @@
+<!-- ホノルル：海に突き出た火山のクレーターの山と、白い砂浜と椰子、手前にコナコーヒーのカップ -->
+<rect class="f c-sky" width="200" height="96"/>
+<path class="o c-green2" d="M70 96Q90 62 110 52Q122 46 132 54Q140 48 150 56Q176 74 200 84V96Z"/>
+<path class="det" d="M112 60L118 76M126 58L128 74M140 60L138 76M152 64L150 80"/>
+<path class="hatch" d="M160 74L166 90M168 78L174 92M176 82L180 92"/>
+<rect class="o c-wall" x="6" y="70" width="14" height="26"/>
+<rect class="o c-white" x="22" y="58" width="16" height="38"/>
+<rect class="o c-wall2" x="40" y="74" width="14" height="22"/>
+<path class="det" d="M10 76h6M10 86h6M26 64h8M26 74h8M26 84h8M44 80h6"/>
+<rect class="f c-sea" y="96" width="200" height="22"/>
+<path class="pen" d="M0 96H200"/>
+<path class="hatch" d="M20 104h20M70 108h22M120 102h18M160 110h22"/>
+<path class="o c-white" d="M100 104L110 92L112 104Z"/>
+<path class="pen" d="M110 92V106"/>
+<path class="o c-sand" d="M0 140V118Q60 110 120 116Q170 120 200 116V140Z"/>
+<path class="ln c-wood2" d="M30 128Q30 92 40 66"/>
+<path class="lnin" d="M30 128Q30 92 40 66"/>
+<path class="o c-green" d="M40 66Q28 56 14 62Q28 58 38 68Q28 72 22 86Q34 72 40 68Q48 74 50 88Q52 72 42 66Q56 58 68 64Q54 52 40 66Z"/>
+<path class="hatch" d="M60 130h16M90 126h14M18 134h14"/>
+<path class="o c-white" d="M134 130H196V135H134Z"/>
+<path class="pen" d="M140 135V140M190 135V140"/>
+<path class="o c-cream" d="M150 130L149 116H165L164 130Z"/>
+<path class="det" d="M165 119c4 0 4 7-1 7"/>
+<path class="o c-red" d="M176 130c0-5 2-9 6-9c4 0 6 4 6 9z"/>
+<path class="steam" d="M153 112c-2-2 2-4 0-7M158 112c-2-2 2-4 0-7M162 111c-2-2 2-4 0-6"/>

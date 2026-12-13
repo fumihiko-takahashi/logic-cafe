@@ -1,0 +1,26 @@
+<!-- パナマシティ：緑の丘のあいだの運河の閘門を進む大きな船、手前に香り高い一杯 -->
+<rect class="f c-sky" width="200" height="90"/>
+<path class="o c-green2" d="M0 90V54Q24 38 50 50Q70 40 92 56V90Z"/>
+<path class="o c-green" d="M108 90V60Q130 42 156 52Q180 42 200 54V90Z"/>
+<path class="det" d="M14 60L20 72M36 56L40 70M126 60L130 72M160 58L164 72"/>
+<rect class="f c-water" x="40" y="88" width="112" height="24"/>
+<path class="o c-red" d="M50 92V70H140V92Z"/>
+<path class="o c-blue" d="M60 70V56H78V70ZM80 70V56H98V70ZM100 70V56H118V70Z"/>
+<path class="o c-white" d="M124 70V48H138V70Z"/>
+<path class="o c-white" d="M126 48V40H136V48Z"/>
+<path class="det" d="M62 63h14M82 63h14M102 63h14M128 54h6M128 60h6"/>
+<path class="hatch" d="M134 50V68M136 50V68"/>
+<path class="o c-wood2" d="M44 92L50 102H140L148 92Z"/>
+<path class="o c-stone" d="M0 90V112H40V90Z"/>
+<path class="o c-stone" d="M152 90V112H200V90Z"/>
+<path class="det" d="M4 98h30M156 98h40M44 92V112M148 92V112"/>
+<path class="hatch" d="M60 106h20M100 108h20"/>
+<rect class="f c-green" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200"/>
+<path class="hatch" d="M10 122h16M40 130h18M80 124h14"/>
+<path class="o c-wood" d="M120 130H196V135H120Z"/>
+<path class="pen" d="M126 135V140M190 135V140"/>
+<path class="o c-cream" d="M166 130h12v-10h-12z"/>
+<path class="det" d="M178 122c3 0 3 5-.4 5"/>
+<path class="o c-white" d="M184 126c-2-3 0-6 3-5c1-3 5-2 4 1c3 1 2 5-1 4c0 3-4 3-4 0c-1 1-2 0-2 0z"/>
+<path class="steam" d="M169 116c-2-2 2-4 0-7M173 116c-2-2 2-4 0-6"/>

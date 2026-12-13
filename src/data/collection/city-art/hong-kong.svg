@@ -1,0 +1,29 @@
+<!-- 香港：山を背にした港の高層ビルと渡し船、手前の食堂の卓に鴛鴦茶のグラス -->
+<rect class="f c-sky" width="200" height="96"/>
+<path class="o c-green2" d="M0 96V58Q30 30 62 44Q90 22 122 40Q150 28 176 44Q190 50 200 46V96Z"/>
+<rect class="o c-wall" x="12" y="62" width="14" height="34"/>
+<rect class="o c-stone" x="30" y="50" width="12" height="46"/>
+<rect class="o c-blue" x="46" y="40" width="14" height="56"/>
+<path class="o c-blue" d="M46 40L53 30L60 40Z"/>
+<rect class="o c-wall2" x="64" y="58" width="16" height="38"/>
+<path class="o c-stone" d="M84 96V30L92 20L100 30V96Z"/>
+<rect class="o c-wall" x="104" y="54" width="14" height="42"/>
+<rect class="o c-stone2" x="122" y="44" width="12" height="52"/>
+<rect class="o c-wall2" x="138" y="64" width="18" height="32"/>
+<rect class="o c-stone" x="160" y="56" width="12" height="40"/>
+<rect class="o c-wall" x="176" y="68" width="16" height="28"/>
+<path class="det" d="M16 70h6M16 80h6M34 58h4M34 68h4M34 78h4M50 50h6M50 62h6M50 74h6M68 66h8M68 76h8M88 40h8M88 52h8M88 64h8M88 76h8M108 62h6M108 74h6M126 54h4M126 66h4M126 78h4M142 72h10M164 64h4M164 76h4M180 76h8"/>
+<path class="hatch" d="M57 44V92M98 34V92M132 48V92"/>
+<path class="hl" d="M48 44V90"/>
+<rect class="f c-sea" y="96" width="200" height="44"/>
+<path class="pen" d="M0 96H200"/>
+<path class="hatch" d="M6 108h18M100 106h22M150 112h20M20 128h16"/>
+<path class="o c-white" d="M40 118L46 126H96L102 118Z"/>
+<path class="o c-green" d="M50 118V110H92V118Z"/>
+<path class="det" d="M56 114h6M66 114h6M76 114h6"/>
+<path class="o c-wood" d="M118 132H200V140H118Z"/>
+<path class="o c-milk" d="M150 132L148 112H164L162 132Z"/>
+<path class="det" d="M148.6 118H163.4"/>
+<path class="hl" d="M151 116L152 129"/>
+<path class="o c-yellow" d="M172 132h12v-4h-12z"/>
+<path class="steam" d="M154 108c-2-2 2-4 0-7M158 108c-2-2 2-4 0-6"/>

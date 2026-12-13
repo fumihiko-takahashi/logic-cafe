@@ -1,0 +1,30 @@
+<!-- シンガポール：三本の塔に船をのせたようなホテルと、手前の色とりどりのショップハウスのコーヒー店 -->
+<rect class="f c-sky" width="200" height="120"/>
+<rect class="o c-stone" x="62" y="24" width="16" height="62"/>
+<rect class="o c-stone" x="92" y="24" width="16" height="62"/>
+<rect class="o c-stone" x="122" y="24" width="16" height="62"/>
+<path class="o c-stone2" d="M52 24H150L146 18H56Z"/>
+<path class="det" d="M66 34h8M66 46h8M66 58h8M96 34h8M96 46h8M96 58h8M126 34h8M126 46h8M126 58h8"/>
+<path class="hatch" d="M76 28V82M106 28V82M136 28V82"/>
+<path class="o c-yellow" d="M0 120V72H36V120Z"/>
+<path class="o c-roof" d="M0 72H38L34 66H0Z"/>
+<path class="o c-leaf" d="M36 120V76H70V120Z"/>
+<path class="o c-roof" d="M34 76H72L68 70H38Z"/>
+<path class="o c-pink" d="M70 120V80H110V120Z"/>
+<path class="o c-roof" d="M68 80H112L108 74H72Z"/>
+<path class="o c-blue" d="M110 120V78H146V120Z"/>
+<path class="o c-roof" d="M108 78H148L144 72H112Z"/>
+<path class="o c-wall" d="M146 120V74H200V120Z"/>
+<path class="o c-roof" d="M144 74H200V68H148Z"/>
+<path class="det" d="M8 80v10M16 80v10M24 80v10M44 84v10M54 84v10M62 84v10M80 88v10M90 88v10M100 88v10M118 86v10M128 86v10M138 86v10M156 82v10M168 82v10M180 82v10M192 82v10"/>
+<path class="pen" d="M0 104H200"/>
+<path class="pen" d="M8 120V110Q14 104 20 110V120M46 120V110Q52 104 58 110V120M82 120V110Q90 104 98 110V120M120 120V110Q128 104 136 110V120"/>
+<rect class="f c-stone2" y="120" width="200" height="20"/>
+<path class="pen" d="M0 120H200"/>
+<ellipse class="o c-white" cx="168" cy="124" rx="20" ry="4.5"/>
+<path class="pen" d="M168 128.5V139M160 139H176"/>
+<ellipse class="o c-cream" cx="162" cy="121" rx="7" ry="1.6"/>
+<path class="o c-cream" d="M158 114h8v4c0 2-1.6 3-4 3s-4-1-4-3z"/>
+<path class="det" d="M166 115.5c2.4 0 2.4 3-.2 3"/>
+<path class="o c-yellow" d="M172 121L182 117L184 121Z"/>
+<path class="steam" d="M160 110c-2-2 2-4 0-7M164 109c-2-2 2-4 0-6"/>

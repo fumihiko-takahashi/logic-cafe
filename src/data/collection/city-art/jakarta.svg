@@ -1,0 +1,29 @@
+<!-- ジャカルタ：先端に金の炎をいただく独立記念塔と椰子、手前の屋台にグラスのコーヒー -->
+<rect class="f c-sky" width="200" height="112"/>
+<path class="o c-wall2" d="M0 112V80H22V112Z"/>
+<path class="o c-wall" d="M170 112V74H200V112Z"/>
+<path class="det" d="M6 88h10M6 98h10M176 82h6M188 82h6M176 94h6M188 94h6"/>
+<path class="o c-stone" d="M56 112L64 98H136L144 112Z"/>
+<path class="o c-stone" d="M70 98L76 88H124L130 98Z"/>
+<path class="o c-stone" d="M93 88L96 30H104L107 88Z"/>
+<path class="o c-stone2" d="M90 30H110L108 24H92Z"/>
+<path class="o c-gold" d="M100 24Q92 16 98 8Q98 14 100 12Q100 4 104 2Q102 10 106 14Q108 20 100 24Z"/>
+<path class="det" d="M70 106h60M98 40V84"/>
+<path class="hatch" d="M104 34V86M106 50V86M126 100L130 108M122 100L126 108"/>
+<path class="hl" d="M95 36V84"/>
+<path class="ln c-wood2" d="M30 112Q32 80 40 58"/>
+<path class="lnin" d="M30 112Q32 80 40 58"/>
+<path class="o c-green" d="M40 58Q26 50 16 58Q26 52 38 60Q30 64 24 76Q34 64 40 60Q46 66 48 78Q50 64 42 58Q54 52 64 58Q54 48 40 58Z"/>
+<path class="ln c-wood2" d="M160 112Q158 86 152 66"/>
+<path class="lnin" d="M160 112Q158 86 152 66"/>
+<path class="o c-green" d="M152 66Q140 58 130 64Q140 60 150 68Q142 74 138 84Q148 72 152 68Q158 74 160 84Q162 72 154 66Q166 60 176 66Q164 56 152 66Z"/>
+<rect class="f c-sand" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200"/>
+<path class="hatch" d="M10 124h16M44 132h18M80 122h14"/>
+<path class="o c-red" d="M118 120H196V126H118Z"/>
+<path class="pen" d="M124 126V140M190 126V140"/>
+<path class="o c-dark" d="M142 120L140 104H154L152 120Z"/>
+<path class="det" d="M140.6 108H153.4"/>
+<path class="hl" d="M143 107L144 118"/>
+<path class="o c-milk" d="M164 120L163 110H175L174 120Z"/>
+<path class="steam" d="M145 100c-2-2 2-4 0-7M149 100c-2-2 2-4 0-6"/>

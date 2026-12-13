@@ -1,0 +1,27 @@
+<!-- カイロ：夕方の空にピラミッド、川向こうのドームと尖塔、手前の喫茶の卓に小さなコーヒーカップ -->
+<rect class="f c-dusk" width="200" height="98"/>
+<path class="o c-sand" d="M100 98L140 40L180 98Z"/>
+<path class="hatch" d="M146 50L170 92M150 56L172 92M156 66L176 94"/>
+<path class="o c-sand" d="M150 98L174 66L198 98Z"/>
+<path class="o c-sand" d="M60 98L80 72L100 98Z"/>
+<path class="o c-stone" d="M0 98V74H18V98Z"/>
+<path class="o c-stone" d="M18 98V82H56V98Z"/>
+<path class="o c-stone" d="M24 82Q37 62 50 82Z"/>
+<rect class="o c-stone" x="58" y="56" width="6" height="42"/>
+<path class="o c-stone" d="M56 56H66L61 46Z"/>
+<path class="pen" d="M61 46V40M57 70H65"/>
+<path class="det" d="M4 82h8M4 90h8M26 90h4M34 90h4M42 90h4"/>
+<rect class="f c-water" y="98" width="200" height="14"/>
+<path class="pen" d="M0 98H200"/>
+<path class="o c-white" d="M110 98L120 72L122 98Z"/>
+<path class="pen" d="M120 72V102M108 102H130"/>
+<path class="hatch" d="M10 104h18M40 108h16M150 104h20"/>
+<rect class="f c-stone2" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200"/>
+<ellipse class="o c-gold" cx="154" cy="124" rx="26" ry="5"/>
+<path class="pen" d="M146 129L142 139M162 129L166 139"/>
+<path class="o c-white" d="M140 122L139 113H149L148 122Z"/>
+<path class="det" d="M139.4 116H148.6"/>
+<path class="o c-cream" d="M160 122L159 113H169L168 122Z"/>
+<path class="det" d="M169 115c2.4 0 2.4 3-.4 3"/>
+<path class="steam" d="M162 109c-2-2 2-4 0-7M166 109c-2-2 2-4 0-6"/>

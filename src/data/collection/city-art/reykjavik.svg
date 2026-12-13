@@ -1,0 +1,30 @@
+<!-- レイキャビク：玄武岩の柱のように段をなす教会の塔と、色とりどりのトタン屋根の家、手前に湯気の立つカップ -->
+<rect class="f c-sky" width="200" height="110"/>
+<path class="o c-mount" d="M0 84Q30 60 70 70Q110 54 150 68Q180 60 200 70V110H0Z"/>
+<path class="o c-white" d="M30 66Q40 62 50 66L46 68Q40 66 34 68Z"/>
+<path class="o c-stone" d="M60 110V82H76V74H86V64H92V110Z"/>
+<path class="o c-stone" d="M140 110V82H124V74H114V64H108V110Z"/>
+<path class="o c-stone" d="M92 110V22L100 8L108 22V110Z"/>
+<path class="det" d="M96 30V50M100 30V50M104 30V50M68 88v8M80 80v8M126 80v8M132 88v8M96 70h8"/>
+<path class="pen" d="M100 8V2"/>
+<path class="hatch" d="M106 26V106M110 68V106M118 78V106"/>
+<path class="hl" d="M94 26V104"/>
+<path class="pen" d="M94 110V96Q100 88 106 96V110"/>
+<path class="o c-yellow" d="M0 110V88H26V110Z"/>
+<path class="o c-red" d="M-2 88L13 76L28 88Z"/>
+<path class="o c-blue" d="M26 110V92H52V110Z"/>
+<path class="o c-green2" d="M24 92L39 82L54 92Z"/>
+<path class="o c-white" d="M150 110V90H174V110Z"/>
+<path class="o c-red" d="M148 90L162 80L176 90Z"/>
+<path class="o c-wall2" d="M174 110V92H200V110Z"/>
+<path class="o c-blue" d="M172 92L187 82L202 92Z"/>
+<path class="det" d="M6 96h6M16 96h6M32 98h6M42 98h6M156 96h4M164 96h4M180 98h6M190 98h6"/>
+<rect class="f c-stone2" y="110" width="200" height="30"/>
+<path class="pen" d="M0 110H200"/>
+<path class="hatch" d="M10 120h16M40 128h18M80 122h14M110 132h16"/>
+<path class="o c-wood" d="M136 128H196V134H136Z"/>
+<path class="pen" d="M142 134V140M190 134V140"/>
+<path class="o c-cream" d="M152 128L150 112H166L164 128Z"/>
+<path class="det" d="M166 115c4 0 4 7-1 7"/>
+<path class="o c-gold" d="M174 128c0-4 4-6 6-4c2-2 6 0 6 4z"/>
+<path class="steam" d="M155 108c-2-2 2-4 0-7M160 108c-2-2 2-4 0-7M164 107c-2-2 2-4 0-6"/>
