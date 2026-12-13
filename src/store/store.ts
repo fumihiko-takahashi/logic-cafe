@@ -35,6 +35,16 @@ export function saveProgress(id: string, state: unknown): void {
   update((d) => ({ ...d, inProgress: { ...d.inProgress, [id]: state } }));
 }
 
+/** 途中の盤面を消す（解き終えた問題を、最初から解き直すとき） */
+export function clearProgress(id: string): void {
+  update((d) => {
+    if (!(id in d.inProgress)) return d;
+    const inProgress = { ...d.inProgress };
+    delete inProgress[id];
+    return { ...d, inProgress };
+  });
+}
+
 export function recordSolve(p: { puzzleId: string; genre: GenreId; roast: Roast; hintsUsed: number; daily: boolean }): void {
   const rec: SolveRecord = { ...p, date: todayString() };
   update((d) => {

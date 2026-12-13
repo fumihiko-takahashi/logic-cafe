@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { getData, isSolved, markSeen, recordSolve, saveProgress, useData } from '../store/store';
+import { clearProgress, getData, isSolved, markSeen, recordSolve, saveProgress, useData } from '../store/store';
 import { link, navigate } from '../app/router';
 import { genreOfPuzzle, nextPuzzleId } from '../puzzles/registry';
 import { Back, RoastBadge, StampSlot } from '../components/parts';
@@ -29,6 +29,8 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
   const d = useData();
   const [done, setDone] = useState<Done | null>(null);
   const [memo, setMemo] = useState(false);
+  /** 「もう一度解く」を押した回数。盤面の部品をこの値ごとに作り直し、最初の状態に戻す */
+  const [attempt, setAttempt] = useState(0);
   const solvedBefore = isSolved(d, id);
 
   const onSolved = (r: SolvedResult) => {
@@ -59,6 +61,15 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
     navigate(nid ? `play/${nid}` : `menu/${genre.id}`);
   };
 
+  const retry = () => {
+    clearProgress(id);
+    setDone(null);
+    setFresh([]);
+    setMemo(false);
+    setAttempt((n) => n + 1);
+    window.scrollTo({ top: 0 });
+  };
+
   return (
     <div class="page">
       <Back to={daily ? '' : `menu/${genre.id}`}>{daily ? 'トップに戻る' : `${genre.name}の問題一覧へ`}</Back>
@@ -78,7 +89,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
       </header>
 
       <genre.Play
-        key={id}
+        key={`${id}:${attempt}`}
         id={id}
         saved={d.inProgress[id]}
         solved={done !== null}
@@ -124,6 +135,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
           )}
           <div class="row">
             {!daily && <button class="btn" onClick={next}>次の問題へ</button>}
+            <button class="btn ghost" onClick={retry}>もう一度解く</button>
             <a class={`btn${daily ? '' : ' ghost'}`} href={link(daily ? '' : `menu/${genre.id}`)}>
               {daily ? 'トップに戻る' : '問題一覧に戻る'}
             </a>
