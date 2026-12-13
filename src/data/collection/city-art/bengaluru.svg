@@ -1,0 +1,35 @@
+<!-- ベンガルール：ドームを戴く石造りの議事堂と並木、手前に金属のコップと受け皿のフィルターコーヒー -->
+<rect class="f c-sky" width="200" height="112"/>
+<path class="o c-green" d="M0 112V80Q6 66 20 70Q30 60 40 72Q46 80 44 112Z"/>
+<path class="o c-green" d="M156 112Q154 80 162 72Q172 60 182 70Q194 64 200 76V112Z"/>
+<rect class="o c-stone" x="40" y="74" width="120" height="38"/>
+<path class="det" d="M46 82h8M46 92h8M146 82h8M146 92h8M62 82h6M132 82h6M62 92h6M132 92h6"/>
+<path class="o c-stone2" d="M38 74H162V70H38Z"/>
+<rect class="o c-stone" x="40" y="60" width="16" height="10"/>
+<path class="o c-stone" d="M40 60Q48 48 56 60Z"/>
+<rect class="o c-stone" x="144" y="60" width="16" height="10"/>
+<path class="o c-stone" d="M144 60Q152 48 160 60Z"/>
+<path class="pen" d="M48 51V46M152 51V46"/>
+<rect class="o c-stone" x="74" y="48" width="52" height="22"/>
+<path class="o c-stone2" d="M72 48H128V44H72Z"/>
+<rect class="o c-stone" x="84" y="34" width="32" height="10"/>
+<path class="o c-stone" d="M82 34Q84 14 100 12Q116 14 118 34Z"/>
+<path class="det" d="M90 34Q91 22 100 17M110 34Q109 22 100 17"/>
+<path class="pen" d="M100 12V5"/>
+<path class="o c-stone" d="M78 74H122V70H78Z"/>
+<path class="pen" d="M82 112V78M91 112V78M100 112V78M109 112V78M118 112V78"/>
+<path class="det" d="M80 54h6M90 54h6M104 54h6M114 54h6M88 38h4M98 38h4M108 38h4"/>
+<path class="hatch" d="M150 76V110M153 76V110M156 76V110M122 50V68M124 50V68M112 20L116 32"/>
+<path class="hl" d="M86 32Q88 20 96 15M44 76V108"/>
+<rect class="f c-sand" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200"/>
+<path class="hatch" d="M8 122h16M36 130h18M66 120h14M90 134h16"/>
+<path class="o c-wood" d="M118 128H196V134H118Z"/>
+<path class="pen" d="M124 134V140M190 134V140"/>
+<path class="o c-metal" d="M132 128Q132 122 146 122Q160 122 160 128Z"/>
+<path class="o c-metal" d="M138 124L136 106H156L154 124Z"/>
+<path class="det" d="M137 110H155M138 120H154"/>
+<path class="o c-metal" d="M168 128L170 116H186L188 128Z"/>
+<path class="o c-foam" d="M170 116Q178 113 186 116Q178 119 170 116Z"/>
+<path class="hl" d="M140 108L141 122"/>
+<path class="steam" d="M174 111c-2-2 2-4 0-7M180 111c-2-2 2-4 0-6"/>
