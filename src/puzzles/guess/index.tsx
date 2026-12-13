@@ -231,7 +231,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         <>
           <div class="gs-input" role="group" aria-label={`入力中の数、${n} 桁中 ${st.input.length} 桁`}>
             {Array.from({ length: n }, (_, i) => (
-              <span key={i} class={`gs-slot${i === st.input.length ? ' cur' : ''}${hintSlot === i ? ' hint-cell' : ''}`} aria-label={st.input[i] !== undefined ? `${i + 1} 桁目 ${st.input[i]}` : `${i + 1} 桁目 空`}>
+              <span key={i} class={`gs-slot${i === st.input.length ? ' cur' : ''}${hintSlot === i ? ' hint-cell' : ''}`} role="img" aria-label={st.input[i] !== undefined ? `${i + 1} 桁目 ${st.input[i]}` : `${i + 1} 桁目 空`}>
                 {st.input[i] ?? ''}
               </span>
             ))}

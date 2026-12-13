@@ -541,7 +541,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 export const packGenre: Genre = {
   id: 'pack',
   name: '敷き詰め',
-  short: '板をすきまなく詰める',
+  short: '板を詰める',
   description: 'いろいろな形の板を、回したり裏返したりして、わくの中にすきまなく詰めます。どんな詰め方でも、全部入れば完成です。',
   meta,
   Play,
