@@ -6,6 +6,7 @@ import { Back, RoastBadge, StampSlot } from '../components/parts';
 import { GenreIcon, MemoIcon } from '../components/icons';
 import { STAMPS_PER_CARD, stamps } from '../progress/rules';
 import type { Genre, PuzzleMeta, SolvedResult } from '../puzzles/types';
+import type { SolveRecord } from '../store/storage';
 import { NotFound } from './NotFound';
 import { MemoPad } from '../components/MemoPad';
 import { SteamCup } from '../components/SteamCup';
@@ -32,18 +33,12 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
   /** 「もう一度解く」を押した回数。盤面の部品をこの値ごとに作り直し、最初の状態に戻す */
   const [attempt, setAttempt] = useState(0);
   const solvedBefore = isSolved(d, id);
-  const hasStamp = (solves = d.solves) => stamps(solves).some((s) => s.puzzleId === id);
-  const stampedBefore = hasStamp();
-  // 解き終える前に、ヒントなしで解いたことがあったか（問題一覧の消印はヒントなしで解いたときだけ）
-  const [unaidedBefore, setUnaidedBefore] = useState(false);
-  // 解き終える前に、この問題のスタンプがあったか（決まりができる前にヒントを使って解いた問題にもある）
-  const [hadStamp, setHadStamp] = useState(false);
+  const hasStamp = (solves: SolveRecord[]) => stamps(solves).some((s) => s.puzzleId === id);
+  // ヒントを見ずに解いたときだけ「クリア」。ヒントを見て正解しても、クリアにも消印にもスタンプにもならない
+  const clearedBefore = d.solves.some((s) => s.puzzleId === id && s.hintsUsed === 0);
 
   const onSolved = (r: SolvedResult) => {
-    const had = hasStamp(getData().solves);
-    const stamped = !had && r.hintsUsed === 0;
-    setHadStamp(had);
-    setUnaidedBefore(getData().solves.some((s) => s.puzzleId === id && s.hintsUsed === 0));
+    const stamped = r.hintsUsed === 0 && !hasStamp(getData().solves);
     recordSolve({ puzzleId: id, genre: genre.id, roast: meta.roast, hintsUsed: r.hintsUsed, daily });
     setDone({ ...r, stamped });
     saveMemo(id, []); // 解き終えたら、その問題のメモ帳は消す（容量を使わないように）
@@ -92,7 +87,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
           <RoastBadge roast={meta.roast} />
           {solvedBefore && !done && (
             <span class="status solved">
-              {stampedBefore ? '解いたことがある問題です（スタンプは初回のみ）' : 'ヒントで解いた問題です（ヒントなしで解くとスタンプ）'}
+              {clearedBefore ? 'クリアしたことがある問題です（スタンプは初回のみ）' : 'ヒントを見て正解した問題です（ヒントなしで解くとクリア）'}
             </span>
           )}
           <button class="memo-toggle" aria-expanded={memo} onClick={() => setMemo((m) => !m)}>
@@ -114,11 +109,13 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
         <section class="card solved" aria-live="polite">
           <div class="solved-head">
             <SteamCup />
-            <h2>お見事です</h2>
+            <h2>{done.hintsUsed > 0 ? '正解です' : 'お見事です'}</h2>
           </div>
           {done.explanation && <p class="explain">{done.explanation}</p>}
           {done.explanationFigure && <div class="explain-figure">{done.explanationFigure}</div>}
-          {done.stamped && latest ? (
+          {done.hintsUsed > 0 ? (
+            <p class="lead">ヒントを見たので、クリアにはなりません（スタンプと消印もありません）。「もう一度解く」でヒントなしで解くとクリアです。</p>
+          ) : done.stamped && latest ? (
             <div class="stamp-line">
               <StampSlot stamp={latest} fresh />
               <span>
@@ -128,12 +125,8 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
                   : `スタンプカード ${card.completed + 1} 枚目：${card.current.length} / ${STAMPS_PER_CARD}`}
               </span>
             </div>
-          ) : done.hintsUsed > 0 && !hadStamp ? (
-            <p class="lead">ヒントを使ったので、スタンプと問題一覧の消印はまだです。「もう一度解く」でヒントなしで解くと押されます。</p>
-          ) : done.hintsUsed > 0 && !unaidedBefore ? (
-            <p class="lead">解き直しのため、スタンプはありません。ヒントなしで解くと、問題一覧に消印が押されます。</p>
           ) : (
-            <p class="lead">解き直しのため、スタンプはありません。</p>
+            <p class="lead">クリアしました。解き直しのため、スタンプはありません。</p>
           )}
           {fresh.map((cid) => {
             const series = seriesOf(cid);

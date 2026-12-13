@@ -7,7 +7,7 @@ import { ROASTS, type Genre, type PuzzleMeta } from '../puzzles/types';
 import { NotFound } from './NotFound';
 import type { SaveData, SolveRecord } from '../store/storage';
 
-/** 消印を押すのは、ヒントを使わずに解けたときだけ */
+/** クリア＝ヒントを見ずに解いたとき。消印もクリア回数も、クリアだけを数える */
 const unaided = (s: SolveRecord) => s.hintsUsed === 0;
 
 function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
@@ -24,7 +24,7 @@ function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
     );
   }
   if (d.inProgress[m.id]) return <span class="status">途中から</span>;
-  if (d.solves.some((s) => s.puzzleId === m.id)) return <span class="status">ヒントで解いた</span>;
+  if (d.solves.some((s) => s.puzzleId === m.id)) return <span class="status">ヒントで正解</span>;
   return <span class="status">目安 {m.estMinutes} 分</span>;
 }
 
@@ -60,9 +60,8 @@ function Generator({ d, g }: { d: SaveData; g: Genre }) {
       <h2>{gen.title}</h2>
       <div class="list">
         {ROASTS.map((r) => {
-          // 自動で作った問題を、この難しさで解いた記録（解いた順）
-          const cleared = d.solves.filter((s) => s.genre === g.id && s.roast === r && gen.isGenerated(s.puzzleId));
-          const firstUnaided = cleared.find(unaided);
+          // 自動で作った問題を、この難しさでクリアした記録（ヒントを見ずに解いたもの。解いた順）
+          const cleared = d.solves.filter((s) => s.genre === g.id && s.roast === r && gen.isGenerated(s.puzzleId) && unaided(s));
           return (
             <button
               key={r}
@@ -83,7 +82,7 @@ function Generator({ d, g }: { d: SaveData; g: Genre }) {
               </span>
               <span class="gen-side">
                 <span class="status">はじめる ›</span>
-                {firstUnaided && <SolvedMark id={`${g.id}-${r}`} solve={firstUnaided} />}
+                {cleared.length > 0 && <SolvedMark id={`${g.id}-${r}`} solve={cleared[0]} />}
               </span>
             </button>
           );
