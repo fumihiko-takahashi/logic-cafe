@@ -166,7 +166,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
-      const onButton = (e.target as HTMLElement | null)?.tagName === 'BUTTON';
+      const t = e.target as HTMLElement | null;
+      const onButton = !!t?.closest('button, summary') && !t.closest('.gs-nums, .gs-tools');
       const k = e.key;
       if (/^[0-9]$/.test(k)) type(Number(k));
       else if (k === 'Backspace' || k === 'Delete') erase();

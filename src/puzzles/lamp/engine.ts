@@ -139,8 +139,9 @@ function propagate(T: Topo, clues: (number | null)[], s: Uint8Array): boolean {
   return true;
 }
 
-/** 仮置き：1 つでも決まれば true、矛盾が出たら 'bad' */
-function trialPass(T: Topo, clues: (number | null)[], s: Uint8Array): boolean | 'bad' {
+/** 仮置きを全マスに一巡する。決まったマスの数、矛盾が出たら 'bad' */
+function trialPass(T: Topo, clues: (number | null)[], s: Uint8Array): number | 'bad' {
+  let found = 0;
   for (const c of T.whites) {
     if (s[c] !== 0) continue;
     const a = s.slice();
@@ -152,10 +153,11 @@ function trialPass(T: Topo, clues: (number | null)[], s: Uint8Array): boolean | 
     if (aBad && bBad) return 'bad';
     if (aBad || bBad) {
       s[c] = aBad ? 2 : 1;
-      return propagate(T, clues, s) ? true : 'bad';
+      if (!propagate(T, clues, s)) return 'bad';
+      found++;
     }
   }
-  return false;
+  return found;
 }
 
 export interface SolveResult {
@@ -171,7 +173,7 @@ export function solveWith(T: Topo, clues: (number | null)[], level: Level, start
     if (T.whites.every((c) => s[c] !== 0)) return { solved: true, state: s };
     if (level === 'basic') return { solved: false, state: s };
     const r = trialPass(T, clues, s);
-    if (r !== true) return { solved: false, state: s };
+    if (r === 'bad' || r === 0) return { solved: false, state: s };
   }
 }
 

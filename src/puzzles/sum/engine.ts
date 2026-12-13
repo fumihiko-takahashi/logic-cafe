@@ -307,7 +307,7 @@ export function nextStep(p: Sum, values: ArrayLike<number>): Step | null {
 }
 
 // ---------- 盤面の生成 ----------
-function makeLayout(n: number, rng: () => number, density: number): boolean[] | null {
+export function makeLayout(n: number, rng: () => number, density: number): boolean[] | null {
   // white[i]：白マスか。0 行目・0 列目は常に黒
   const white = new Array<boolean>(n * n).fill(false);
   for (let r = 1; r < n; r++) for (let c = 1; c < n; c++) white[r * n + c] = true;
@@ -371,7 +371,7 @@ function makeLayout(n: number, rng: () => number, density: number): boolean[] | 
   return null;
 }
 
-function fillDigits(white: boolean[], n: number, rng: () => number): number[] | null {
+export function fillDigits(white: boolean[], n: number, rng: () => number): number[] | null {
   const sol = new Array<number>(n * n).fill(0);
   const order = white.map((w, i) => (w ? i : -1)).filter((i) => i >= 0);
   let budget = 4000;
@@ -393,7 +393,7 @@ function fillDigits(white: boolean[], n: number, rng: () => number): number[] | 
   return rec(0) ? sol : null;
 }
 
-function withClues(n: number, sol: number[]): Sum {
+export function withClues(n: number, sol: number[]): Sum {
   const across = new Array<number>(n * n).fill(0);
   const down = new Array<number>(n * n).fill(0);
   for (let i = 0; i < n * n; i++) {
