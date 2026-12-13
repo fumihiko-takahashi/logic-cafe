@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { LENGTH, TYPICAL, candidates, feedback, isValidGuess, memoMistake, pickFact, secretFor, suggest, type Fact, type Row } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -61,6 +61,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const n = LENGTH[p.roast];
   const secret = useMemo(() => secretFor(p.roast, p.seed), [id]);
   const [st, setSt] = useState<State>(isState(saved, n) ? saved : emptyState());
+  const stRef = useRef(st);
   const [past, setPast] = useState<IM[]>([]);
   const [future, setFuture] = useState<IM[]>([]);
   const [hint, setHint] = useState<{ stage: 1 | 2; fact?: Fact } | null>(null);
@@ -70,42 +71,43 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const rows: Row[] = useMemo(() => st.guesses.map((g) => ({ guess: g, ...feedback(secret, g) })), [st.guesses, secret]);
   const cands = useMemo(() => candidates(n, rows), [rows, n]);
 
-  const persist = (next: State) => { setSt(next); onSave(next); };
+  const persist = (next: State) => { stRef.current = next; setSt(next); onSave(next); };
+  const S = () => stRef.current;
 
   /** 入力・メモの変更（戻す・進むの対象） */
   const change = (im: Partial<IM>, extra: Partial<State> = {}, say = '') => {
-    setPast((h) => [...h.slice(-200), { input: st.input, memo: st.memo }]);
+    setPast((h) => [...h.slice(-200), { input: S().input, memo: S().memo }]);
     setFuture([]);
     setHint(null);
     setNotice('');
     setSaid(say);
-    persist({ ...st, ...im, ...extra });
+    persist({ ...S(), ...im, ...extra });
   };
 
   const type = (d: number) => {
     if (solved) return;
-    if (st.input.includes(d)) { setNotice('同じ数字は、一度しか使えません。'); setSaid('同じ数字は、一度しか使えません'); return; }
-    if (st.input.length >= n) { setNotice(`${n} 桁そろっています。「決める」を押してください。`); return; }
-    change({ input: [...st.input, d] }, {}, `${d} を入れました`);
+    if (S().input.includes(d)) { setNotice('同じ数字は、一度しか使えません。'); setSaid('同じ数字は、一度しか使えません'); return; }
+    if (S().input.length >= n) { setNotice(`${n} 桁そろっています。「決める」を押してください。`); return; }
+    change({ input: [...S().input, d] }, {}, `${d} を入れました`);
   };
   const erase = () => {
-    if (solved || !st.input.length) return;
-    change({ input: st.input.slice(0, -1) }, {}, '一つ消しました');
+    if (solved || !S().input.length) return;
+    change({ input: S().input.slice(0, -1) }, {}, '一つ消しました');
   };
   const cycle = (d: number) => {
     if (solved) return;
-    const memo = st.memo.slice();
+    const memo = S().memo.slice();
     memo[d] = (memo[d] + 1) % 3;
     change({ memo }, {}, `${d} は ${MEMO_LABEL[memo[d]]}`);
   };
 
   const submit = () => {
-    if (solved || st.input.length !== n || !isValidGuess(st.input, n)) return;
-    if (st.guesses.some((g) => g.every((x, i) => x === st.input[i]))) {
+    if (solved || S().input.length !== n || !isValidGuess(S().input, n)) return;
+    if (S().guesses.some((g) => g.every((x, i) => x === S().input[i]))) {
       setNotice('その数は、もう試しています。'); setSaid('その数は、もう試しています'); return;
     }
-    const f = feedback(secret, st.input);
-    const next: State = { ...st, guesses: [...st.guesses, st.input], input: [] };
+    const f = feedback(secret, S().input);
+    const next: State = { ...S(), guesses: [...S().guesses, S().input], input: [] };
     setPast([]); setFuture([]); setHint(null); setNotice('');
     setSaid(`${next.guesses.length} 回目。位置も合う ${f.hit}、数だけ合う ${f.blow}`);
     persist(next);
@@ -121,46 +123,46 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const undo = () => {
     if (!past.length) return;
     const prev = past[past.length - 1];
-    setFuture((f) => [{ input: st.input, memo: st.memo }, ...f]);
+    setFuture((f) => [{ input: S().input, memo: S().memo }, ...f]);
     setPast((h) => h.slice(0, -1));
     setHint(null);
-    persist({ ...st, ...prev });
+    persist({ ...S(), ...prev });
   };
   const redo = () => {
     if (!future.length) return;
     const [next, ...rest] = future;
-    setPast((h) => [...h, { input: st.input, memo: st.memo }]);
+    setPast((h) => [...h, { input: S().input, memo: S().memo }]);
     setFuture(rest);
     setHint(null);
-    persist({ ...st, ...next });
+    persist({ ...S(), ...next });
   };
 
   const startOver = () => {
     setPast([]); setFuture([]); setHint(null); setNotice('');
     setSaid('最初からにしました');
-    persist({ ...emptyState(), hints: st.hints });
+    persist({ ...emptyState(), hints: S().hints });
   };
 
   const askHint = () => {
     if (solved) return;
     if (hint?.stage === 1) {
-      setHint({ stage: 2, fact: pickFact(cands, st.memo) });
-      persist({ ...st, hints: st.hints + 1 });
+      setHint({ stage: 2, fact: pickFact(cands, S().memo) });
+      persist({ ...S(), hints: S().hints + 1 });
       return;
     }
     if (hint?.stage === 2) {
       const c = suggest(cands);
       if (!c) return;
-      setPast((h) => [...h.slice(-200), { input: st.input, memo: st.memo }]);
+      setPast((h) => [...h.slice(-200), { input: S().input, memo: S().memo }]);
       setFuture([]);
       setHint(null);
       setNotice('入力欄に入れました。内容を確かめて「決める」を押してください。');
-      persist({ ...st, input: c, hints: st.hints + 1 });
+      persist({ ...S(), input: c, hints: S().hints + 1 });
       return;
     }
     setNotice('');
     setHint({ stage: 1 });
-    persist({ ...st, hints: st.hints + 1 });
+    persist({ ...S(), hints: S().hints + 1 });
   };
 
   useEffect(() => {

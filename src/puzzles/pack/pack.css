@@ -1,0 +1,65 @@
+.pack { max-width: 460px; margin: 0 auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pack-board { display: block; width: 100%; touch-action: none; }
+.pack-paper { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.pack-cell { fill: var(--soft); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* 板の色：色の変数を混ぜて、見分けやすくする */
+.tone-0 { --tone: var(--accent); --tp: 26%; }
+.tone-1 { --tone: var(--ok); --tp: 30%; }
+.tone-2 { --tone: var(--gold); --tp: 34%; }
+.tone-3 { --tone: var(--warn); --tp: 30%; }
+.tone-4 { --tone: var(--accent); --tp: 52%; }
+.tone-5 { --tone: var(--ok); --tp: 56%; }
+.tone-6 { --tone: var(--gold); --tp: 60%; }
+.tone-7 { --tone: var(--warn); --tp: 54%; }
+.tone-8 { --tone: var(--sub); --tp: 22%; }
+.tone-9 { --tone: var(--sub); --tp: 46%; }
+.tone-10 { --tone: var(--ink); --tp: 16%; }
+.tone-11 { --tone: var(--ink); --tp: 34%; }
+.pack-fill {
+  fill: color-mix(in srgb, var(--tone) var(--tp), var(--surface));
+  stroke: color-mix(in srgb, var(--tone) 45%, var(--surface));
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.pack-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 70%, var(--ink));
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pack-piece { cursor: grab; touch-action: none; outline: none; }
+.pack-piece.lifted { opacity: 0.25; }
+.pack-piece.sel .pack-edge, .pack-item.sel .pack-edge { stroke: var(--ink); stroke-width: 3; }
+.pack-piece:focus-visible .pack-edge { stroke: var(--ink); stroke-width: 3.6; stroke-dasharray: 6 3; }
+.pack-piece.hinted .pack-edge, .pack-item.hinted .pack-edge { stroke: var(--accent); stroke-width: 3.6; }
+.pack-piece.hinted .pack-fill { fill: color-mix(in srgb, var(--warn) 40%, var(--surface)); }
+.pack-hintcell { fill: color-mix(in srgb, var(--accent) 28%, transparent); stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; animation: pack-pulse 1.4s ease-in-out infinite; }
+@keyframes pack-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .pack-hintcell { animation: none; } }
+.pack-ghost { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pack-ghost.bad { fill: color-mix(in srgb, var(--warn) 28%, transparent); stroke: var(--warn); }
+
+.pack-tools { margin-top: 12px; }
+.pack-tray {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px;
+  margin-top: 10px; padding: 8px; min-height: 76px;
+  border: 1px dashed var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--soft) 55%, var(--bg));
+}
+.pack-item {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 5px;
+  border-radius: var(--radius); border: 1px solid transparent; cursor: grab; touch-action: none; outline: none;
+}
+.pack-item svg { display: block; overflow: visible; pointer-events: none; }
+.pack-item.sel { background: var(--select); border-color: var(--accent); }
+.pack-item.lifted { opacity: 0.3; }
+.pack-item:focus-visible { border-color: var(--ink); border-style: dashed; }
+.pack-item.hinted { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.pack-empty { margin: 8px; color: var(--sub); font-size: 0.9rem; }
+.pack-guide { margin: 8px 0 4px; text-align: center; font-size: 0.82rem; color: var(--sub); }
+
+.pack-float { position: fixed; z-index: 50; pointer-events: none; opacity: 0.88; filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--ink) 35%, transparent)); }
+.pack-float svg { display: block; overflow: visible; }

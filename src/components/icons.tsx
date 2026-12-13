@@ -110,23 +110,6 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <circle cx="18" cy="29.5" r="1.3" fill="currentColor" stroke="none" />
       <circle cx="24" cy="29.5" r="1.3" />
     </g>
-  ) : genre === 'cage' ? (
-    <g fill="none" stroke="currentColor">
-      <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" stroke-width="0.9" />
-      <path d="M17 17h9.3v4.7h-4.6v4.6H17z" stroke-width="2.2" stroke-linejoin="round" />
-      <path d="M18.6 19.3h2.2M19.7 18.2v2.2" stroke-width="1" />
-    </g>
-  ) : genre === 'sum' ? (
-    <g fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M17 17h14v14H17zM24 17v14M17 24h14" />
-      <path d="M17 17l7 7" stroke-width="1.2" />
-      <path d="M24 17h7v7h-7zM17 24h7v7h-7z" fill="currentColor" stroke="none" opacity="0.18" />
-    </g>
-  ) : genre === 'magic' ? (
-    <g fill="none" stroke="currentColor">
-      <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" stroke-width="1.2" />
-      <path d="M17 17l14 14M31 17L17 31" stroke-width="1.6" stroke-linecap="round" />
-    </g>
   ) : genre === 'pack' ? (
     <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
       <path d="M17 17h14v14H17z" stroke-width="1" />

@@ -31,7 +31,6 @@ export const DIR_NAME = ['上', '下', '左', '右'];
 
 // ---------- 盤面 ⇄ 駒 ----------
 const CODE_KIND: Record<number, Kind> = { 1: 's', 2: 'h', 4: 'v', 6: 'm' };
-const KIND_CODE: Record<Kind, number> = { s: 1, h: 2, v: 4, m: 6 };
 
 function place(g: Uint8Array, kind: Kind, r: number, c: number) {
   const i = r * COLS + c;
@@ -227,10 +226,24 @@ export interface Slide {
 
 export const RANGE: Record<Roast, [number, number]> = { light: [10, 20], medium: [25, 45], dark: [60, 999] };
 
-/** 大駒を置き、空き 2 マスを決め、残りをランダムな駒で敷き詰める */
-function randomLayout(rng: () => number, singleW: number): Uint8Array {
+/** 駒の組み合わせ（小駒・横長・縦長の数）。小駒 + 2 × (横長 + 縦長) = 14 マス。重みは、実際に解ける盤が多く作れるものほど大きい */
+const MIXES: { s: number; h: number; v: number; w: number }[] = [
+  { s: 4, h: 1, v: 4, w: 6 },
+  { s: 4, h: 0, v: 5, w: 2 },
+  { s: 4, h: 4, v: 1, w: 2 },
+  { s: 4, h: 5, v: 0, w: 1 },
+  { s: 2, h: 2, v: 4, w: 2 },
+  { s: 2, h: 1, v: 5, w: 1 },
+  { s: 2, h: 3, v: 3, w: 2 },
+  { s: 2, h: 4, v: 2, w: 2 },
+  { s: 6, h: 4, v: 0, w: 1 },
+];
+
+/** 大駒を置き、空き 2 マスを決め、残りを（指定の組み合わせになるまで）ランダムな駒で敷き詰める */
+function randomLayout(rng: () => number, mix: { s: number; h: number; v: number }): Uint8Array {
   const g = new Uint8Array(CELLS);
   const taken = new Uint8Array(CELLS);
+  const singleW = mix.s / (mix.s + mix.h + mix.v);
   for (;;) {
     taken.fill(0);
     const mr = Math.floor(rng() * (ROWS - 1)), mc = Math.floor(rng() * (COLS - 1));
@@ -243,25 +256,37 @@ function randomLayout(rng: () => number, singleW: number): Uint8Array {
     }
     g.fill(0);
     place(g, 'm', mr, mc);
+    const n = { s: 0, h: 0, v: 0 };
     for (let i = 0; i < CELLS; i++) {
       if (taken[i]) continue;
       const r = Math.floor(i / COLS), c = i % COLS;
       const canH = c < COLS - 1 && !taken[i + 1];
       const canV = r < ROWS - 1 && !taken[i + COLS];
-      const x = rng();
       let kind: Kind = 's';
-      if (x >= singleW) {
-        if (canH && canV) kind = rng() < 0.5 ? 'h' : 'v';
+      if (rng() >= singleW) {
+        if (canH && canV) kind = rng() * (mix.h + mix.v) < mix.h ? 'h' : 'v';
         else if (canH) kind = 'h';
         else if (canV) kind = 'v';
       }
+      n[kind as 's' | 'h' | 'v']++;
       place(g, kind, r, c);
       taken[i] = 1;
       if (kind === 'h') taken[i + 1] = 1;
       if (kind === 'v') taken[i + COLS] = 1;
     }
-    return g;
+    if (n.s === mix.s && n.h === mix.h && n.v === mix.v) return g;
   }
+}
+
+/** よく知られた配置（ここでは使わない）：大駒が上中央、縦長が両脇、横長が真ん中、小駒が 4 つ */
+const FAMOUS = new Set<number>();
+{
+  const f = piecesOf(Uint8Array.from([4, 6, 7, 4, 5, 8, 9, 5, 4, 2, 3, 4, 5, 1, 1, 5, 1, 0, 0, 1]));
+  const g = toGrid(f);
+  FAMOUS.add(keyOf(g));
+  const m = new Uint8Array(CELLS); // 左右反転
+  for (const p of f) place(m, p.kind, p.r, COLS - p.c - DIMS[p.kind][0]);
+  FAMOUS.add(keyOf(m));
 }
 
 const CAP = 30000;
@@ -273,9 +298,9 @@ export function generate(roast: Roast, seed: number): Slide {
   const [lo, hi] = RANGE[roast];
   let fallback: Slide | null = null;
   for (let t = 0; t < TRIES; t++) {
-    // 小駒の割合：やさしいほど多め（動きが自由）、むずかしいほど少なめ（窮屈）
-    const singleW = roast === 'light' ? 0.35 + rng() * 0.2 : roast === 'medium' ? 0.25 + rng() * 0.2 : 0.12 + rng() * 0.18;
-    const g0 = randomLayout(rng, singleW);
+    let x = rng() * MIXES.reduce((a, m) => a + m.w, 0);
+    const mix = MIXES.find((m) => (x -= m.w) < 0) ?? MIXES[0];
+    const g0 = randomLayout(rng, mix);
     const gr = enumerate(g0, CAP);
     if (!gr || !gr.goals.length) continue;
     const d = distances(gr);
@@ -284,7 +309,7 @@ export function generate(roast: Roast, seed: number): Slide {
     // 範囲に入る状態から選ぶ。むずかしいは、その盤でいちばん遠い付近から
     const floor = roast === 'dark' ? Math.max(lo, maxd - 4) : lo;
     const pool: number[] = [];
-    for (let i = 0; i < d.length; i++) if (d[i] >= floor && d[i] <= hi) pool.push(i);
+    for (let i = 0; i < d.length; i++) if (d[i] >= floor && d[i] <= hi && !FAMOUS.has(keyOf(gr.states[i]))) pool.push(i);
     if (pool.length) {
       const pick = pool[Math.floor(rng() * pool.length)];
       return { roast, seed, pieces: piecesOf(gr.states[pick]), optimal: d[pick], states: gr.states.length };
@@ -300,4 +325,3 @@ export function generate(roast: Roast, seed: number): Slide {
   return fallback!;
 }
 
-export { KIND_CODE };

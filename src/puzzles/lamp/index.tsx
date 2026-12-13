@@ -87,7 +87,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const explain = (): string => {
     const first = nextStep(puzzle, new Array<number>(n * n).fill(0));
-    const lead = first ? `はじめの一手は、${describe(first)}` : '';
+    const lead = first ? `たとえば、${describe(first)}` : '';
     return `${lead}数字の壁のまわりと、「この暗いマスを照らせる場所は 1 か所だけ」というマスから、置く場所を一つずつ決めていくと、答えは 1 通りに決まります。`;
   };
 

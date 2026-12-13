@@ -9,17 +9,13 @@ import { nonogramGenre } from './nonogram';
 import { bridgesGenre } from './bridges';
 import { lampGenre } from './lamp';
 import { guessGenre } from './guess';
-import { cageGenre } from './cage';
-import { sumGenre } from './sum';
-import { magicGenre } from './magic';
 import { packGenre } from './pack';
 import { slideGenre } from './slide';
 import { flipGenre } from './flip';
 
 /** ホームでの並び。遊び方の近いものをまとめる */
 export const GENRE_GROUPS: { name: string; genres: Genre[] }[] = [
-  { name: '数字を入れる', genres: [nanpureGenre, cageGenre, sumGenre, magicGenre] },
-  { name: '線を引く・塗る・置く', genres: [loopGenre, nonogramGenre, bridgesGenre, lampGenre] },
+  { name: '盤面に書きこむ', genres: [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, lampGenre] },
   { name: '動かして試す', genres: [packGenre, slideGenre, flipGenre, guessGenre] },
   { name: '読んで考える', genres: [deductionGenre, maskedGenre, insightGenre] },
 ];

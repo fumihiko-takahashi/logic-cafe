@@ -266,7 +266,7 @@ function frameFor(roast: Roast, rng: () => number): { rows: number; cols: number
   return { rows: 8, cols: 8, frame, sizes: new Array(12).fill(5) };
 }
 
-/** わくを、指定の大きさの板に切り分ける。うまくいかなければ null */
+/** わくを、指定の大きさの板に切り分ける。行き止まりになったら、その板だけ何度かやり直す */
 function partition(rows: number, cols: number, frame: boolean[], sizes: number[], rng: () => number): Cell[][] | null {
   const n = rows * cols;
   const owner = new Int16Array(n).fill(-1);
@@ -282,24 +282,52 @@ function partition(rows: number, cols: number, frame: boolean[], sizes: number[]
     if (c < cols - 1) o.push(x + 1);
     return o;
   };
+  // 残りの空き領域が、残りの板の大きさで埋められる大きさか
+  const roomsOk = (from: number): boolean => {
+    const reach = new Uint8Array(n + 1);
+    reach[0] = 1;
+    for (let k = from; k < left.length; k++) for (let v = n; v >= left[k]; v--) if (reach[v - left[k]]) reach[v] = 1;
+    const seen = new Uint8Array(n);
+    for (let s0 = 0; s0 < n; s0++) {
+      if (owner[s0] !== -1 || seen[s0]) continue;
+      const st = [s0];
+      seen[s0] = 1;
+      let size = 0;
+      while (st.length) {
+        const x = st.pop()!;
+        size++;
+        for (const y of nb(x)) if (owner[y] === -1 && !seen[y]) { seen[y] = 1; st.push(y); }
+      }
+      if (!reach[size]) return false;
+    }
+    return true;
+  };
   for (let p = 0; p < sizes.length; p++) {
     let s = 0;
     while (s < n && owner[s] !== -1) s++;
     if (s >= n) return null;
     const size = left[p];
-    const cells = [s];
-    owner[s] = p;
-    const straight = rng() < 0.35;
-    while (cells.length < size) {
-      const pool: number[] = [];
-      const src = straight && rng() < 0.6 ? [cells[cells.length - 1]] : cells;
-      for (const x of src) for (const y of nb(x)) if (owner[y] === -1) pool.push(y);
-      if (!pool.length) return null;
-      const y = pool[Math.floor(rng() * pool.length)];
-      owner[y] = p;
-      cells.push(y);
+    let done = false;
+    for (let attempt = 0; attempt < 14 && !done; attempt++) {
+      const cells = [s];
+      owner[s] = p;
+      const straight = rng() < 0.3;
+      let ok = true;
+      while (cells.length < size) {
+        const pool: number[] = [];
+        const src = straight && rng() < 0.6 ? [cells[cells.length - 1]] : cells;
+        for (const x of src) for (const y of nb(x)) if (owner[y] === -1) pool.push(y);
+        if (!pool.length) { ok = false; break; }
+        const y = pool[Math.floor(rng() * pool.length)];
+        owner[y] = p;
+        cells.push(y);
+      }
+      if (ok && roomsOk(p + 1)) {
+        pieces.push(cells.map((x) => [(x / cols) | 0, x % cols] as Cell));
+        done = true;
+      } else for (const x of cells) owner[x] = -1;
     }
-    pieces.push(cells.map((x) => [(x / cols) | 0, x % cols] as Cell));
+    if (!done) return null;
   }
   return owner.some((v) => v === -1) ? null : pieces;
 }
