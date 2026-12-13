@@ -5,7 +5,7 @@ import { Back, RoastBadge, tiltOf } from '../components/parts';
 import { GenreIcon, StampMark } from '../components/icons';
 import { ROASTS, type Genre, type PuzzleMeta } from '../puzzles/types';
 import { NotFound } from './NotFound';
-import type { SaveData } from '../store/storage';
+import type { SaveData, SolveRecord } from '../store/storage';
 
 function Status({ d, m }: { d: SaveData; m: PuzzleMeta }) {
   const solve = d.solves.find((s) => s.puzzleId === m.id);
@@ -37,27 +37,52 @@ function Item({ d, m }: { d: SaveData; m: PuzzleMeta }) {
   );
 }
 
-function Generator({ g }: { g: Genre }) {
+/** その難しさの消印。一度でも解いていれば、最初に解いたときの消印を押す */
+function SolvedMark({ id, solve }: { id: string; solve: SolveRecord }) {
+  return (
+    <span class={`solved-mark stamp${solve.daily ? ' gold' : ''}`}>
+      <span class="stamp-ink" style={{ transform: `rotate(${tiltOf(id)}deg)` }}>
+        <StampMark genre={solve.genre} date={solve.date} />
+      </span>
+      <span class="sr-only">クリアしました</span>
+    </span>
+  );
+}
+
+function Generator({ d, g }: { d: SaveData; g: Genre }) {
   const gen = g.generator!;
   return (
     <section class="section">
       <h2>{gen.title}</h2>
       <div class="list">
-        {ROASTS.map((r) => (
-          <button
-            key={r}
-            class="card card-link item"
-            style={{ textAlign: 'left', cursor: 'pointer', width: '100%' }}
-            onClick={() => navigate(`play/${gen.newId(r, Math.floor(Math.random() * 1e9))}`)}
-          >
-            <span>
-              <RoastBadge roast={r} />
-              <br />
-              <span class="meta">{gen.note[r]}</span>
-            </span>
-            <span class="status">はじめる ›</span>
-          </button>
-        ))}
+        {ROASTS.map((r) => {
+          // 自動で作った問題を、この難しさで解いた記録（解いた順）
+          const cleared = d.solves.filter((s) => s.genre === g.id && s.roast === r && gen.isGenerated(s.puzzleId));
+          return (
+            <button
+              key={r}
+              class="card card-link item"
+              style={{ textAlign: 'left', cursor: 'pointer', width: '100%' }}
+              onClick={() => navigate(`play/${gen.newId(r, Math.floor(Math.random() * 1e9))}`)}
+            >
+              <span>
+                <RoastBadge roast={r} />
+                <br />
+                <span class="meta">{gen.note[r]}</span>
+                {cleared.length > 0 && (
+                  <>
+                    <br />
+                    <span class="clear-count">クリア {cleared.length} 回</span>
+                  </>
+                )}
+              </span>
+              <span class="gen-side">
+                <span class="status">はじめる ›</span>
+                {cleared.length > 0 && <SolvedMark id={`${g.id}-${r}`} solve={cleared[0]} />}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
@@ -108,7 +133,7 @@ export function Menu({ genre }: { genre: string }) {
 
       {g.generator && (
         <>
-          <Generator g={g} />
+          <Generator d={d} g={g} />
           <InProgress d={d} g={g} />
         </>
       )}
