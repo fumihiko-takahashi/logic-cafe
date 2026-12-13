@@ -17,3 +17,4 @@
 .bridges-island.ok .bridges-num { fill: var(--sub); opacity: 0.6; }
 .bridges-island.over .bridges-num { fill: var(--warn); }
 .bridges-cursor { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.bridges-bridge.fixed { stroke: var(--ink); stroke-width: 4; }

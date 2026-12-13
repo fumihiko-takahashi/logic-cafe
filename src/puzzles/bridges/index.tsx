@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { generate, isValid, nextStep, SIZE, type Bridges, type Step } from './engine';
+import { generate, isValid, keepFixed, nextStep, readFixed, SIZE, type Bridges, type Step } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -27,12 +27,20 @@ function meta(id: string): PuzzleMeta | undefined {
 interface State {
   counts: number[];
   hints: number;
+  /** ヒントで確定した link（橋の数が答えと同じで、変えられない） */
+  fixed: number[];
 }
 
-const isState = (v: unknown, n: number): v is State => {
-  const s = v as State | null;
-  return !!s && typeof s === 'object' && Array.isArray(s.counts) && s.counts.length === n && s.counts.every((x) => x === 0 || x === 1 || x === 2) && Number.isInteger(s.hints);
+/** 保存データを読む。古い保存（fixed なし）は fixed を空として読む。fixed がおかしければ捨てる */
+const readState = (v: unknown, solution: ArrayLike<number>): State | null => {
+  const s = v as Partial<State> | null;
+  const n = solution.length;
+  if (!s || typeof s !== 'object' || !Array.isArray(s.counts) || s.counts.length !== n || !s.counts.every((x) => x === 0 || x === 1 || x === 2) || !Number.isInteger(s.hints)) return null;
+  const fixed = readFixed(s.fixed, s.counts, solution) ?? [];
+  return { counts: s.counts, hints: s.hints as number, fixed };
 };
+
+const FIXED_NOTICE = 'ヒントで確定したところは変えられません。';
 
 interface Hint {
   stage: 1 | 2;
@@ -54,8 +62,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const puzzle: Bridges = useMemo(() => generate(p.roast, p.seed), [id]);
   const { rows, cols, islands, links, inc, solution } = puzzle;
 
-  const empty: State = { counts: new Array<number>(links.length).fill(0), hints: 0 };
-  const [st, setSt] = useState<State>(isState(saved, links.length) ? saved : empty);
+  const empty: State = { counts: new Array<number>(links.length).fill(0), hints: 0, fixed: [] };
+  const [st, setSt] = useState<State>(() => readState(saved, solution) ?? empty);
   const [past, setPast] = useState<State[]>([]);
   const [future, setFuture] = useState<State[]>([]);
   const [hint, setHint] = useState<Hint | null>(null);
@@ -95,6 +103,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     finish(next);
   };
 
+  /** 別の履歴に移るとき、いまの確定とヒントの回数を引き継ぎ、確定した橋は答えにそろえる */
+  const keep = (s: State): State => ({ ...s, counts: keepFixed(s.counts, st.fixed, solution), fixed: st.fixed, hints: st.hints });
+  const isFixed = (l: number) => st.fixed.includes(l);
+
   const countHint = () => {
     const next = { ...st, hints: st.hints + 1 };
     setSt(next);
@@ -110,6 +122,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   /** 0 → 1 → 2 → 0 と切り替える。ほかの橋と交わるときは何もしない */
   const cycle = (l: number): number | null => {
     if (solved || l < 0) return null;
+    if (isFixed(l)) {
+      setNotice(FIXED_NOTICE);
+      return null;
+    }
     if (blocked(st.counts, l)) {
       setNotice('ほかの橋と交わるので、ここには橋をかけられません。');
       return null;
@@ -123,7 +139,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const undo = () => {
     if (!past.length) return;
     setFuture((f) => [st, ...f]);
-    const prev = past[past.length - 1];
+    const prev = keep(past[past.length - 1]);
     setPast((h) => h.slice(0, -1));
     setSt(prev);
     setHint(null);
@@ -133,16 +149,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const redo = () => {
     if (!future.length) return;
     setPast((h) => [...h, st]);
-    const [next, ...rest] = future;
+    const [first, ...rest] = future;
+    const next = keep(first);
     setFuture(rest);
     setSt(next);
     setHint(null);
     finish(next);
   };
+  const canReset = st.counts.some((x, l) => x > 0 && !st.fixed.includes(l));
   const reset = () => {
-    if (st.counts.some((x) => x > 0)) {
+    if (canReset) {
       setPicked(-1);
-      commit({ ...st, counts: empty.counts });
+      commit({ ...st, counts: keepFixed(empty.counts, st.fixed, solution) });
     }
   };
 
@@ -269,7 +287,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       return;
     }
     if (hint && hint.stage === 2) {
-      setCount(hint.link, hint.value, { ...st });
+      setCount(hint.link, hint.value, { ...st, fixed: st.fixed.includes(hint.link) ? st.fixed : [...st.fixed, hint.link] });
       return;
     }
     const wrong = st.counts.findIndex((m, l) => m > solution[l]);
@@ -288,10 +306,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const dirs: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   const describeIsland = (i: number) => {
     const s = islands[i];
-    const parts = inc[i].filter((l) => st.counts[l] > 0).map((l) => {
+    const parts = inc[i].filter((l) => st.counts[l] > 0 || isFixed(l)).map((l) => {
       const o = islands[links[l].a === i ? links[l].b : links[l].a];
       const k = o.r < s.r ? 0 : o.r > s.r ? 1 : o.c < s.c ? 2 : 3;
-      return `${DIR_NAME[k]}に${st.counts[l]}本`;
+      return `${DIR_NAME[k]}に${st.counts[l] ? `${st.counts[l]}本` : '橋なし'}${isFixed(l) ? '（ヒントで確定）' : ''}`;
     });
     return `${s.r + 1} 行 ${s.c + 1} 列、島の数字 ${s.n}。橋は${parts.length ? parts.join('、') : 'まだありません'}。`;
   };
@@ -368,7 +386,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           const [x2, y2] = end(l.b, l.a);
           const offs = k === 2 ? [-3.6, 3.6] : [0];
           return offs.map((o, j) => (
-            <line key={`${i}-${j}`} class="bridges-bridge" x1={x1 + (l.horizontal ? 0 : o)} x2={x2 + (l.horizontal ? 0 : o)} y1={y1 + (l.horizontal ? o : 0)} y2={y2 + (l.horizontal ? o : 0)} />
+            <line key={`${i}-${j}`} class={`bridges-bridge${st.fixed.includes(i) ? ' fixed' : ''}`} x1={x1 + (l.horizontal ? 0 : o)} x2={x2 + (l.horizontal ? 0 : o)} y1={y1 + (l.horizontal ? o : 0)} y2={y2 + (l.horizontal ? o : 0)} />
           ));
         })}
         {pull && (() => {
@@ -414,7 +432,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.wrong ? '橋を直す' : '橋をかける') : 'ヒント'}
             </button>
-            <StartOver disabled={!(st.counts.some((x) => x > 0))} onConfirm={reset} />
+            <StartOver disabled={!canReset} onConfirm={reset} />
           </div>
           {hint && (
             <p class="hint" role="status">
@@ -431,6 +449,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>橋どうしは交わらず、島の上も通りません。</li>
               <li>島の数字は、その島につながる橋の数です。</li>
               <li>島から隣の島へなぞると、橋が 1 本かかります。もう一度なぞると 2 本、さらにもう一度で外れます。</li>
+              <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>かかっている橋をタップしても、本数が変わります。島をタップしてから、つなぎたい島をタップする方法もあります。</li>
             </ul>
           </details>

@@ -468,14 +468,15 @@ const HINT_BUDGET = 60000;
 const HINT_PAIR_MAX = 5;
 
 /** いま置いてある板から、答えまで進めるかを調べ、次の一手（置ける場所がいちばん少ない板）を返す */
-export function planHint(p: Pack, states: PieceState[]): HintPlan {
+export function planHint(p: Pack, states: PieceState[], fixed: readonly number[] = []): HintPlan {
   const n = p.rows * p.cols;
   const free = new Uint8Array(n);
   p.frame.forEach((x, i) => { free[i] = x ? 1 : 0; });
+  /** 動かせる（ヒントで確定していない）置いた板。確定した板は正しいので、「ふさいでいる板」には数えない */
   const placed: number[] = [];
   states.forEach((s, i) => {
     if (!s.at) return;
-    placed.push(i);
+    if (!fixed.includes(i)) placed.push(i);
     for (const x of cellsAt(p, shapeOf(p, i, s), s.at[0], s.at[1])!) free[x] = 0;
   });
   const rest = p.pieces.map((_, i) => i).filter((i) => !states[i].at);
@@ -534,11 +535,40 @@ export function planHint(p: Pack, states: PieceState[]): HintPlan {
 export interface SavedState {
   pcs: PieceState[];
   hints: number;
+  /** ヒントで置いて確定した板の番号（動かせない） */
+  fixed: number[];
 }
+
+const sameState = (a: PieceState, b: PieceState) => a.rot === b.rot && a.flip === b.flip && a.at?.[0] === b.at?.[0] && a.at?.[1] === b.at?.[1];
+
+/**
+ * 別の履歴の盤面 states に、確定した板（fixed）を current の状態でかぶせる。
+ * 確定した板とぶつかる板はトレイに戻す。
+ */
+export function lockStates(p: Pack, states: PieceState[], current: PieceState[], fixed: readonly number[]): PieceState[] {
+  if (!fixed.length) return states;
+  const out = states.map((s, i) => (fixed.includes(i) ? current[i] : s));
+  const occ = new Uint8Array(p.rows * p.cols);
+  for (const i of fixed) for (const x of cellsAt(p, shapeOf(p, i, current[i]), current[i].at![0], current[i].at![1])!) occ[x] = 1;
+  return out.map((s, i) => {
+    if (fixed.includes(i) || !s.at) return s;
+    const cs = cellsAt(p, shapeOf(p, i, s), s.at[0], s.at[1]);
+    return cs && cs.every((x) => !occ[x]) ? s : { ...s, at: null };
+  });
+}
+
+/** 最初から：確定した板だけを残して、あとはトレイに戻す */
+export const clearLoose = (states: PieceState[], fixed: readonly number[]): PieceState[] =>
+  states.map((s, i) => (fixed.includes(i) || !s.at ? s : { ...s, at: null }));
+
+/** 動かせる板が盤の上にあるか */
+export const hasLoose = (states: PieceState[], fixed: readonly number[]): boolean => states.some((s, i) => s.at && !fixed.includes(i));
+
+export { sameState };
 
 /** 保存データを読み戻す。形が正しくなければ null */
 export function decodeState(puz: Pack, v: unknown): SavedState | null {
-  const o = v as { p?: unknown; hints?: unknown } | null;
+  const o = v as { p?: unknown; hints?: unknown; fixed?: unknown } | null;
   if (!o || typeof o !== 'object' || !Array.isArray(o.p)) return null;
   if (!Number.isInteger(o.hints) || (o.hints as number) < 0) return null;
   if (o.p.length !== puz.pieces.length) return null;
@@ -548,5 +578,13 @@ export function decodeState(puz: Pack, v: unknown): SavedState | null {
     const [rot, flip, r, c] = e as number[];
     pcs.push({ rot, flip, at: r < 0 ? null : [r, c] });
   }
-  return validStates(puz, pcs) ? { pcs, hints: o.hints as number } : null;
+  if (!validStates(puz, pcs)) return null;
+  // fixed は、盤の上にある板の番号であること。おかしければ捨てる（古い保存には fixed がない）
+  let fixed: number[] = [];
+  if (Array.isArray(o.fixed)) {
+    const seen = new Set<number>();
+    const ok = o.fixed.every((i) => Number.isInteger(i) && i >= 0 && i < pcs.length && pcs[i].at !== null && !seen.has(i) && !!seen.add(i));
+    if (ok) fixed = o.fixed as number[];
+  }
+  return { pcs, hints: o.hints as number, fixed };
 }

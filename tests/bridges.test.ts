@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Roast } from '../src/puzzles/types';
-import { generate, solve, isValid, nextStep, SIZE } from '../src/puzzles/bridges/engine';
+import { generate, solve, isValid, nextStep, SIZE, keepFixed, readFixed } from '../src/puzzles/bridges/engine';
 
 const roasts: Roast[] = ['light', 'medium', 'dark'];
 
@@ -54,5 +54,32 @@ describe('bridges hints', () => {
     const broken = p.solution.slice();
     broken[broken.findIndex((x) => x > 0)] = 0;
     expect(isValid(p, broken)).toBe(false);
+  });
+});
+
+describe('bridges fixed links', () => {
+  const p = generate('light', 1);
+  const zeros = p.solution.map(() => 0);
+  it('keepFixed forces fixed links to the solution and leaves the rest', () => {
+    const l = p.solution.findIndex((x) => x > 0);
+    const wrong = zeros.map(() => 1);
+    const out = keepFixed(wrong, [l], p.solution);
+    expect(out[l]).toBe(p.solution[l]);
+    expect(out.filter((_, i) => i !== l).every((x) => x === 1)).toBe(true);
+    expect(keepFixed(zeros, [], p.solution)).toEqual(zeros);
+  });
+  it('keepFixed also fixes links whose solution is 0', () => {
+    const l = p.solution.findIndex((x) => x === 0);
+    if (l >= 0) expect(keepFixed(p.solution.map(() => 2), [l], p.solution)[l]).toBe(0);
+  });
+  it('readFixed accepts old saves, rejects bad indices', () => {
+    expect(readFixed(undefined, p.solution, p.solution)).toEqual([]);
+    expect(readFixed([0, 1], p.solution, p.solution)).toEqual([0, 1]);
+    expect(readFixed([0, 0], p.solution, p.solution)).toBeNull();
+    expect(readFixed([-1], p.solution, p.solution)).toBeNull();
+    expect(readFixed([p.solution.length], p.solution, p.solution)).toBeNull();
+    expect(readFixed('x', p.solution, p.solution)).toBeNull();
+    const l = p.solution.findIndex((x) => x > 0);
+    expect(readFixed([l], zeros, p.solution)).toBeNull(); // 盤面が答えと違う
   });
 });

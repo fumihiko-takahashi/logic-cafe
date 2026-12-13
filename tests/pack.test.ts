@@ -2,7 +2,7 @@ import { mulberry32 } from '../src/lib/random';
 import { describe, it, expect } from 'vitest';
 import type { Roast } from '../src/puzzles/types';
 import {
-  canon, cellsAt, countSolutions, decodeState, fitsAt, generate, initialStates, isSolved, occupancy, orients, planHint, shapeOf, validStates, xf,
+  canon, cellsAt, clearLoose, countSolutions, decodeState, hasLoose, lockStates, fitsAt, generate, initialStates, isSolved, occupancy, orients, planHint, shapeOf, validStates, xf,
   type Pack, type PieceState,
 } from '../src/puzzles/pack/engine';
 
@@ -166,5 +166,54 @@ describe('pack decode', () => {
   it('rejects negative or fractional hints', () => {
     expect(decodeState(p, { ...base, hints: -1 })).toBeNull();
     expect(decodeState(p, { ...base, hints: 1.5 })).toBeNull();
+  });
+});
+
+describe('pack fixed pieces', () => {
+  const p = generate('light', 1);
+  const sol = solved(p);
+  it('decodeState accepts old saves without fixed and validates fixed', () => {
+    const enc = (st: PieceState[], extra: object = {}) => ({ p: st.map((s) => [s.rot, s.flip, s.at ? s.at[0] : -1, s.at ? s.at[1] : -1]), hints: 0, ...extra });
+    expect(decodeState(p, enc(sol))?.fixed).toEqual([]);
+    expect(decodeState(p, enc(sol, { fixed: [0, 1] }))?.fixed).toEqual([0, 1]);
+    expect(decodeState(p, enc(sol, { fixed: [0, 0] }))?.fixed).toEqual([]);
+    expect(decodeState(p, enc(sol, { fixed: [99] }))?.fixed).toEqual([]);
+    expect(decodeState(p, enc(initialStates(p), { fixed: [0] }))?.fixed).toEqual([]); // 置かれていない板は確定できない
+  });
+  it('lockStates keeps fixed pieces and sends colliding pieces to the tray', () => {
+    const cur = initialStates(p);
+    cur[0] = sol[0];
+    // 別の履歴：板 1 が、確定した板 0 のマスに重なる位置にある
+    const other = initialStates(p);
+    other[1] = { rot: sol[1].rot, flip: sol[1].flip, at: sol[0].at };
+    const out = lockStates(p, other, cur, [0]);
+    expect(out[0]).toEqual(sol[0]);
+    expect(out[1].at).toBeNull();
+    // 重ならない板は残る
+    const ok = initialStates(p);
+    ok[1] = sol[1];
+    expect(lockStates(p, ok, cur, [0])[1]).toEqual(sol[1]);
+    expect(lockStates(p, ok, cur, [])).toBe(ok);
+  });
+  it('clearLoose and hasLoose ignore fixed pieces', () => {
+    expect(hasLoose(sol, [])).toBe(true);
+    expect(hasLoose(sol, sol.map((_, i) => i))).toBe(false);
+    const out = clearLoose(sol, [0]);
+    expect(out[0].at).not.toBeNull();
+    expect(out.slice(1).every((s) => s.at === null)).toBe(true);
+  });
+  it('planHint never blames a fixed piece', () => {
+    // 確定していない板を 1 枚、答えと違う場所に置いて詰ませる
+    let checked = 0;
+    for (let seed = 1; seed <= 6 && checked < 3; seed++) {
+      const q = generate('light', seed);
+      const s2 = solved(q);
+      const st = initialStates(q);
+      st[0] = s2[0];
+      const h = planHint(q, st, [0]);
+      if (h.kind === 'blocked') expect(h.piece).not.toBe(0);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
   });
 });

@@ -63,3 +63,8 @@
 
 .pack-float { position: fixed; z-index: 50; pointer-events: none; opacity: 0.88; filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--ink) 35%, transparent)); }
 .pack-float svg { display: block; overflow: visible; }
+
+/* ヒントで確定した板：インクの色の、すこし太い枠 */
+.pack-piece.fixed { cursor: default; }
+.pack-piece.fixed .pack-edge { stroke: var(--ink); stroke-width: 3.2; }
+.pack-piece.fixed.sel .pack-edge { stroke-width: 3.8; }
