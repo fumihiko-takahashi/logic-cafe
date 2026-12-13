@@ -44,7 +44,7 @@ function replay(start: Piece[], log: Move[], pos: number): Piece[] | null {
 function readState(v: unknown, start: Piece[]): State | null {
   const s = v as State | null;
   if (!s || typeof s !== 'object' || !Array.isArray(s.log) || !Number.isInteger(s.pos) || !Number.isInteger(s.hints) || s.hints < 0) return null;
-  if (s.pos < 0 || s.pos > s.log.length || s.log.length > 2000) return null;
+  if (s.pos < 0 || s.pos > s.log.length || s.log.length > 100000) return null;
   const okMove = (m: unknown) => Array.isArray(m) && m.length === 3 && m.every((x) => Number.isInteger(x));
   if (!s.log.every(okMove)) return null;
   return replay(start, s.log, s.log.length) ? s : null;
@@ -77,7 +77,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const [drag, setDrag] = useState<{ id: number; dx: number; dy: number } | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const els = useRef<Record<number, SVGGElement | null>>({});
-  const gesture = useRef<{ id: number; sx: number; sy: number; axis: 'x' | 'y' | null; dx: number; dy: number; rm: number[] } | null>(null);
+  const gesture = useRef<{ pointer: number; id: number; sx: number; sy: number; axis: 'x' | 'y' | null; dx: number; dy: number; rm: number[] } | null>(null);
   const analysis = useRef<Analysis | null>(null);
 
   const pieces = useMemo(() => replay(start, st.log, st.pos) ?? start, [start, st.log, st.pos]);
@@ -123,7 +123,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const undo = () => {
     if (locked) return;
     if (st.pos > 0) apply({ ...st, pos: st.pos - 1 });
-    else if (cleared) { apply(cleared); setCleared(null); }
+    else if (cleared) { apply({ ...cleared, hints: st.hints }); setCleared(null); }
     setSel(null);
   };
   const redo = () => {
@@ -154,17 +154,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const onDown = (ev: PointerEvent) => {
     if (locked || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (gesture.current) return; // 2 本目の指は無視する
     const t = ev.target as Element;
     if (t.closest('[data-chev]')) return;
     const g = t.closest('[data-pid]');
     if (!g) { setSel(null); return; }
     const pid = Number(g.getAttribute('data-pid'));
     svgRef.current!.setPointerCapture(ev.pointerId);
-    gesture.current = { id: pid, sx: ev.clientX, sy: ev.clientY, axis: null, dx: 0, dy: 0, rm: rm[pid] };
+    gesture.current = { pointer: ev.pointerId, id: pid, sx: ev.clientX, sy: ev.clientY, axis: null, dx: 0, dy: 0, rm: rm[pid] };
   };
   const onMove = (ev: PointerEvent) => {
     const g = gesture.current;
-    if (!g) return;
+    if (!g || ev.pointerId !== g.pointer) return;
     let dx = toUnits(ev.clientX - g.sx), dy = toUnits(ev.clientY - g.sy);
     if (!g.axis) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 5) return;
@@ -179,9 +180,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   const onUp = (ev: PointerEvent) => {
     const g = gesture.current;
+    if (!g || ev.pointerId !== g.pointer) return;
     gesture.current = null;
     setDrag(null);
-    if (!g) return;
     if (ev.type === 'pointercancel') return;
     if (g.axis) {
       const k = Math.round((g.axis === 'x' ? g.dx : g.dy) / U);
@@ -407,7 +408,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>箱の中の駒を、空いているところへすべらせます。駒は上下左右にだけ動き、持ち上げたり回したりはできません。</li>
               <li>1 つの駒を同じ向きに、空いている限り何マスでもすべらせて 1 手です。</li>
               <li>大きな駒（濃い色の 2×2）を、下の出口の位置（点線の枠）まで運べば完成です。</li>
-              <li>駒をなぞると、指に合わせてすべります。動く向きが 1 つだけの駒は、タップするだけで動きます。向きが複数ある駒はタップすると矢印が出ます。</li>
+              <li>駒をなぞると、指に合わせてすべります。動く向きが 1 つだけの駒は、タップするだけで動きます。向きが複数ある駒はタップすると矢印が出ます。同じ駒を同じ向きへ続けて動かしたときは、まとめて 1 手と数えます。</li>
               <li>キーボードでは、矢印キーで駒を選び、Shift ＋ 矢印キーで動かします。</li>
               <li>少ない手数を目指すと、画面上の「最短」に近づけます。</li>
             </ul>
