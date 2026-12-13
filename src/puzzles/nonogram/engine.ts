@@ -266,3 +266,23 @@ export function generate(roast: Roast, seed: number): Nonogram {
   }
   return { n, clues: cluesOf(n, solution), solution };
 }
+
+// ---------- ヒントで確定したマス ----------
+
+/** 確定したマスを答えの値にそろえた印の配列を返す */
+export function keepFixed(marks: readonly number[], fixed: readonly number[], solution: readonly number[]): number[] {
+  const out = marks.slice();
+  for (const c of fixed) out[c] = solution[c];
+  return out;
+}
+
+/** 保存された fixed が正しいか：範囲内・重複なし・盤面の値が答えと同じ */
+export function validFixed(fixed: unknown, marks: readonly number[], solution: readonly number[]): fixed is number[] {
+  if (!Array.isArray(fixed)) return false;
+  const seen = new Set<number>();
+  for (const c of fixed) {
+    if (!Number.isInteger(c) || c < 0 || c >= marks.length || seen.has(c) || marks[c] !== solution[c]) return false;
+    seen.add(c);
+  }
+  return true;
+}

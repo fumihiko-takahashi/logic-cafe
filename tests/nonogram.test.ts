@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Roast } from '../src/puzzles/types';
-import { cluesOf, generate, lineClue, nextStep, SIZE, solve, solveLine } from '../src/puzzles/nonogram/engine';
+import { cluesOf, generate, keepFixed, validFixed, lineClue, nextStep, SIZE, solve, solveLine } from '../src/puzzles/nonogram/engine';
 import { pictures } from '../src/puzzles/nonogram/pictures';
 import { nonogramGenre } from '../src/puzzles/nonogram';
 
@@ -141,5 +141,26 @@ describe('nonogram genre', () => {
       expect(l.length).toBe(pictures.filter((p) => p.roast === r).length);
       expect(l.every((m) => m.roast === r)).toBe(true);
     }
+  });
+});
+
+describe('nonogram fixed cells', () => {
+  const sol = bits(pictures[0].rows);
+  it('keepFixed forces fixed cells to the solution', () => {
+    const marks = sol.map(() => -1);
+    const c = sol.findIndex((x) => x === 1);
+    const out = keepFixed(marks, [c], sol);
+    expect(out[c]).toBe(1);
+    expect(marks[c]).toBe(-1);
+  });
+  it('validFixed accepts old saves and rejects bad lists', () => {
+    const marks = sol.map(() => -1);
+    marks[2] = sol[2];
+    expect(validFixed([], marks, sol)).toBe(true);
+    expect(validFixed([2], marks, sol)).toBe(true);
+    expect(validFixed([2, 2], marks, sol)).toBe(false);
+    expect(validFixed([sol.length], marks, sol)).toBe(false);
+    expect(validFixed([3], marks, sol)).toBe(false);
+    expect(validFixed(undefined, marks, sol)).toBe(false);
   });
 });

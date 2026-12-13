@@ -7,6 +7,8 @@ import {
   countSolutions,
   logicalSolve,
   nextStep,
+  keepFixed,
+  validFixed,
 } from '../src/puzzles/nanpure/engine';
 
 const roasts: Roast[] = ['light', 'medium', 'dark'];
@@ -61,5 +63,29 @@ describe('nextStep walkthrough', () => {
   it('returns null on a full grid', () => {
     const p = generate('light', 1);
     expect(nextStep(p.solution, p.size)).toBeNull();
+  });
+});
+
+describe('nanpure fixed cells', () => {
+  const p = generate('light', 1);
+  const n = p.solution.length;
+  const empty = p.givens.findIndex((v) => v === 0);
+  const values = p.givens.map(() => 0);
+  it('keepFixed forces fixed cells to the solution', () => {
+    const v = values.slice();
+    v[empty] = 0;
+    const out = keepFixed(v, [empty], p.solution);
+    expect(out[empty]).toBe(p.solution[empty]);
+    expect(v[empty]).toBe(0);
+  });
+  it('validFixed accepts old saves and rejects bad lists', () => {
+    const v = values.slice();
+    v[empty] = p.solution[empty];
+    expect(validFixed([], v, p.solution, p.givens)).toBe(true);
+    expect(validFixed([empty], v, p.solution, p.givens)).toBe(true);
+    expect(validFixed([empty, empty], v, p.solution, p.givens)).toBe(false);
+    expect(validFixed([n], v, p.solution, p.givens)).toBe(false);
+    expect(validFixed([p.givens.findIndex((g) => g > 0)], v, p.solution, p.givens)).toBe(false);
+    expect(validFixed(undefined, v, p.solution, p.givens)).toBe(false);
   });
 });

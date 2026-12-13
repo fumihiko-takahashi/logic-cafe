@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { boxDims, generate, nextStep, sizeForRoast, type Nanpure, type Step } from './engine';
+import { boxDims, generate, keepFixed, nextStep, sizeForRoast, validFixed, type Nanpure, type Step } from './engine';
 import { useData } from '../../store/store';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -34,12 +34,16 @@ interface State {
   values: number[];
   notes: number[];
   hints: number;
+  /** ヒントで確定したマス（変えられない） */
+  fixed: number[];
 }
 
-const isState = (v: unknown, n: number): v is State => {
+const isState = (v: unknown, n: number): boolean => {
   const s = v as State | null;
   return !!s && typeof s === 'object' && Array.isArray(s.values) && s.values.length === n && Array.isArray(s.notes) && s.notes.length === n && Number.isInteger(s.hints);
 };
+
+const FIXED_NOTICE = 'ヒントで確定したところは変えられません。';
 
 interface Hint {
   stage: 1 | 2;
@@ -69,8 +73,21 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const { rows: bRows, cols: bCols } = boxDims(size);
   const settings = useData().settings;
 
-  const empty: State = { values: givens.map(() => 0), notes: givens.map(() => 0), hints: 0 };
-  const [st, setSt] = useState<State>(isState(saved, givens.length) ? saved : empty);
+  const empty: State = { values: givens.map(() => 0), notes: givens.map(() => 0), hints: 0, fixed: [] };
+  const [st, setSt] = useState<State>(() => {
+    if (!isState(saved, givens.length)) return empty;
+    const s = saved as State;
+    // 古い保存（fixed なし）は空として読む。正しくない fixed は捨てる
+    return { ...s, fixed: validFixed(s.fixed ?? [], s.values, solution, givens) ? (s.fixed ?? []) : [] };
+  });
+  const isFixed = (i: number) => st.fixed.includes(i);
+  /** 別の履歴の状態へ移るとき、確定したマスとヒント回数は今のまま残す */
+  const keep = (s: State): State => {
+    const values = keepFixed(s.values, st.fixed, solution);
+    const notes = s.notes.slice();
+    for (const i of st.fixed) notes[i] = 0;
+    return { ...s, values, notes, fixed: st.fixed, hints: st.hints };
+  };
   const [sel, setSel] = useState<number>(givens.findIndex((v) => v === 0));
   const [memo, setMemo] = useState(false);
   const [past, setPast] = useState<State[]>([]);
@@ -110,6 +127,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const input = (n: number) => {
     if (solved || sel < 0 || givens[sel]) return;
+    if (isFixed(sel)) {
+      setNotice(FIXED_NOTICE);
+      return;
+    }
     if (memo) {
       if (st.values[sel]) return;
       const notes = st.notes.slice();
@@ -130,6 +151,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const erase = () => {
     if (solved || sel < 0 || givens[sel]) return;
+    if (isFixed(sel)) {
+      setNotice(FIXED_NOTICE);
+      return;
+    }
     const values = st.values.slice();
     const notes = st.notes.slice();
     values[sel] = 0;
@@ -140,7 +165,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const undo = () => {
     if (!past.length) return;
     setFuture((f) => [st, ...f]);
-    const prev = past[past.length - 1];
+    const prev = keep(past[past.length - 1]);
     setPast((h) => h.slice(0, -1));
     setSt(prev);
     onSave(prev);
@@ -148,7 +173,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const redo = () => {
     if (!future.length) return;
     setPast((h) => [...h, st]);
-    const [next, ...rest] = future;
+    const [first, ...rest] = future;
+    const next = keep(first);
     setFuture(rest);
     setSt(next);
     onSave(next);
@@ -168,7 +194,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       const notes = st.notes.slice();
       notes[hint.cell] = 0;
       setSel(hint.cell);
-      commit({ ...st, values, notes, hints: st.hints + 1 });
+      commit({ ...st, values, notes, hints: st.hints + 1, fixed: hint.value && !isFixed(hint.cell) ? [...st.fixed, hint.cell] : st.fixed });
       return;
     }
     const wrong = st.values.findIndex((v, i) => v && v !== solution[i]);
@@ -222,12 +248,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             (r + 1) % bRows === 0 && r < size - 1 ? 'bb' : '',
             settings.nanpureMistakeHighlight && !givens[i] && v && v !== solution[i] ? 'wrong' : '',
             hint && hint.stage === 2 && hint.cell === i ? 'hint-cell' : '',
+            isFixed(i) ? 'locked' : '',
           ].filter(Boolean).join(' ');
           return (
             <button
               key={i}
               class={cls}
-              aria-label={`${r + 1} 行 ${c + 1} 列、${v ? v : '空欄'}${givens[i] ? '（最初から）' : ''}`}
+              aria-label={`${r + 1} 行 ${c + 1} 列、${v ? v : '空欄'}${givens[i] ? '（問題の数字）' : ''}${isFixed(i) ? '（ヒントで確定）' : ''}`}
+              style={isFixed(i) ? { color: 'var(--ink)', fontWeight: 700 } : undefined}
               onClick={() => setSel(i)}
             >
               {v ? (
@@ -261,7 +289,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '答えを入れる' : 'そのマスを消す') : 'ヒント'}
             </button>
-            <StartOver disabled={!(st.values.some((v) => v) || st.notes.some((v) => v))} onConfirm={() => commit({ ...st, values: empty.values, notes: empty.notes })} />
+            <StartOver disabled={!(st.values.some((v, i) => v && !isFixed(i)) || st.notes.some((v) => v))} onConfirm={() => commit({ ...st, values: keepFixed(empty.values, st.fixed, solution), notes: empty.notes })} />
           </div>
           {hint && (
             <p class="hint" role="status">
@@ -270,6 +298,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             </p>
           )}
           {notice && <p class="notice" role="status">{notice}</p>}
+          <details class="rules">
+            <summary>ルール</summary>
+            <ul class="plain">
+              <li>空いているマスに 1 から {size} の数字を入れます。</li>
+              <li>同じ行・同じ列・太線で囲まれたブロックに、同じ数字は入りません。</li>
+              <li>ヒントで入れたところは確定し、あとから変えられません。</li>
+            </ul>
+          </details>
         </div>
       )}
     </div>

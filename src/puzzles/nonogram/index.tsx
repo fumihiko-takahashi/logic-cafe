@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { cluesOf, generate, lineOk, nextStep, SIZE, type Step } from './engine';
+import { cluesOf, generate, keepFixed, lineOk, nextStep, SIZE, validFixed, type Step } from './engine';
 import { pictures, type Picture } from './pictures';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -42,12 +42,16 @@ function list(roast?: Roast): PuzzleMeta[] {
 interface State {
   marks: number[];
   hints: number;
+  /** ヒントで確定したマス（変えられない） */
+  fixed: number[];
 }
 
-const isState = (v: unknown, cells: number): v is State => {
+const isState = (v: unknown, cells: number): boolean => {
   const s = v as State | null;
   return !!s && typeof s === 'object' && Array.isArray(s.marks) && s.marks.length === cells && s.marks.every((x) => x === -1 || x === 0 || x === 1) && Number.isInteger(s.hints);
 };
+
+const FIXED_NOTICE = 'ヒントで確定したところは変えられません。';
 
 interface Hint {
   stage: 1 | 2;
@@ -90,8 +94,17 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const { n, clues, solution } = puzzle;
   const cells = n * n;
 
-  const empty: State = { marks: new Array<number>(cells).fill(-1), hints: 0 };
-  const [st, setSt] = useState<State>(isState(saved, cells) ? saved : empty);
+  const empty: State = { marks: new Array<number>(cells).fill(-1), hints: 0, fixed: [] };
+  const [st, setSt] = useState<State>(() => {
+    if (!isState(saved, cells)) return empty;
+    const s = saved as State;
+    // 古い保存（fixed なし）は空として読む。正しくない fixed は捨てる
+    return { ...s, fixed: validFixed(s.fixed ?? [], s.marks, solution) ? (s.fixed ?? []) : [] };
+  });
+  const isFixed = (c: number) => st.fixed.includes(c);
+  /** 別の履歴の状態へ移るとき、確定したマスとヒント回数は今のまま残す */
+  const keep = (s: State): State => ({ ...s, marks: keepFixed(s.marks, st.fixed, solution), fixed: st.fixed, hints: st.hints });
+  const [notice, setNotice] = useState('');
   const [tool, setTool] = useState<Tool>('fill');
   const [past, setPast] = useState<State[]>([]);
   const [future, setFuture] = useState<State[]>([]);
@@ -121,6 +134,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const finish = (next: State) => {
     onSave(next);
+    setNotice('');
     if (next.marks.every((x, c) => (x === 1 ? 1 : 0) === solution[c])) {
       onSolved({
         hintsUsed: next.hints,
@@ -147,6 +161,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const modeFor = (c: number, t: Tool = tool): number => (t === 'fill' ? (st.marks[c] === 1 ? -1 : 1) : st.marks[c] === 0 ? -1 : 0);
   /** 1 マスに mode を当てる。消すときは、同じ種類の印だけ消す */
   const paint = (marks: number[], c: number, mode: number, t: Tool = tool) => {
+    if (isFixed(c)) return;
     const cur = marks[c];
     if (mode === -1) {
       if (cur === (t === 'fill' ? 1 : 0)) marks[c] = -1;
@@ -157,16 +172,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const undo = () => {
     if (!past.length) return;
     setFuture((f) => [st, ...f]);
-    const prev = past[past.length - 1];
+    const prev = keep(past[past.length - 1]);
     setPast((h) => h.slice(0, -1));
     setSt(prev);
     setHint(null);
+    setNotice('');
     onSave(prev);
   };
   const redo = () => {
     if (!future.length) return;
     setPast((h) => [...h, st]);
-    const [next, ...rest] = future;
+    const [first, ...rest] = future;
+    const next = keep(first);
     setFuture(rest);
     setSt(next);
     setHint(null);
@@ -188,7 +205,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (!at) return;
     svgRef.current!.setPointerCapture(ev.pointerId);
     const start = at.r * n + at.c;
-    const mode = modeFor(start);
+    // 確定したマスから始めたときは、道具の通りに塗る向きにする（確定したマスは変わらない）
+    const mode = isFixed(start) ? (tool === 'fill' ? 1 : 0) : modeFor(start);
     const marks = st.marks.slice();
     paint(marks, start, mode);
     drag.current = { from: st, start, mode, axis: null, marks };
@@ -219,8 +237,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const d = drag.current;
     drag.current = null;
     if (!d) return;
-    if (d.marks.every((x, i) => x === d.from.marks[i])) setSt(d.from);
-    else commit({ ...d.from, marks: d.marks }, d.from);
+    if (d.marks.every((x, i) => x === d.from.marks[i])) {
+      setSt(d.from);
+      if (!d.axis && isFixed(d.start)) setNotice(FIXED_NOTICE);
+    } else commit({ ...d.from, marks: d.marks }, d.from);
   };
   const onCancel = () => {
     const d = drag.current;
@@ -238,7 +258,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (hint && hint.stage === 2) {
       const marks = st.marks.slice();
       marks[hint.cell] = hint.value;
-      commit({ ...st, marks, hints: st.hints + 1 }, st);
+      commit({ ...st, marks, hints: st.hints + 1, fixed: isFixed(hint.cell) ? st.fixed : [...st.fixed, hint.cell] }, st);
       return;
     }
     const wrong = st.marks.findIndex((m, c) => m >= 0 && m !== solution[c]);
@@ -262,7 +282,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   // ---------- キーボード：矢印でマスを動かし、Space か Enter で今の道具を使う ----------
   const describeCell = (c: number) => {
     const m = st.marks[c];
-    return `${Math.floor(c / n) + 1} 行 ${(c % n) + 1} 列、${m === 1 ? '塗りました' : m === 0 ? '×' : '何もなし'}`;
+    return `${Math.floor(c / n) + 1} 行 ${(c % n) + 1} 列、${m === 1 ? '塗りました' : m === 0 ? '×' : '何もなし'}${isFixed(c) ? '（ヒントで確定）' : ''}`;
   };
   const onKey = (ev: KeyboardEvent) => {
     if (solved || ev.metaKey || ev.ctrlKey || ev.altKey) return;
@@ -272,6 +292,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       const nc = Math.min(n - 1, Math.max(0, c + (ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0)));
       setCursor(nr * n + nc);
       setSaid(describeCell(nr * n + nc));
+    } else if ((ev.key === ' ' || ev.key === 'Enter') && isFixed(cursor)) {
+      setNotice(FIXED_NOTICE);
+      setSaid(`${r + 1} 行 ${c + 1} 列は、ヒントで確定したので変えられません`);
     } else if (ev.key === ' ' || ev.key === 'Enter') {
       const marks = st.marks.slice();
       paint(marks, cursor, modeFor(cursor));
@@ -326,10 +349,22 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <path class="nono-guide" d={guide.join('')} />
           {shown.map((m, c) => {
             const x = px(c % n), y = py(Math.floor(c / n));
-            if (m === 1) return <rect key={c} class="nono-fill" x={x + 1.5} y={y + 1.5} width={U - 3} height={U - 3} rx="2" />;
+            const fx = !solved && isFixed(c);
+            const pos = `${Math.floor(c / n) + 1} 行 ${(c % n) + 1} 列`;
+            if (m === 1) {
+              if (fx) {
+                return (
+                  <g key={c} role="img" aria-label={`${pos}：塗る（ヒントで確定）`}>
+                    <rect class="nono-fill" x={x + 0.5} y={y + 0.5} width={U - 1} height={U - 1} rx="2" />
+                    <rect x={x + 5} y={y + 5} width={U - 10} height={U - 10} rx="1.5" fill="none" stroke="var(--surface)" stroke-width="1.4" />
+                  </g>
+                );
+              }
+              return <rect key={c} class="nono-fill" x={x + 1.5} y={y + 1.5} width={U - 3} height={U - 3} rx="2" />;
+            }
             if (m === 0 && !solved) {
               const s = U * 0.22, mx = x + U / 2, my = y + U / 2;
-              return <path key={c} class="nono-cross" d={`M${mx - s} ${my - s}L${mx + s} ${my + s}M${mx + s} ${my - s}L${mx - s} ${my + s}`} />;
+              return <path key={c} class="nono-cross" role={fx ? 'img' : undefined} aria-label={fx ? `${pos}：×（ヒントで確定）` : undefined} style={fx ? { stroke: 'var(--ink)', strokeWidth: 2.6 } : undefined} d={`M${mx - s} ${my - s}L${mx + s} ${my + s}M${mx + s} ${my - s}L${mx - s} ${my + s}`} />;
             }
             return null;
           })}
@@ -377,7 +412,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '塗る' : '× をつける') : 'ヒント'}
             </button>
-            <StartOver disabled={!(st.marks.some((m) => m >= 0))} onConfirm={() => commit({ ...st, marks: empty.marks })} />
+            <StartOver disabled={!st.marks.some((m, c) => m >= 0 && !isFixed(c))} onConfirm={() => commit({ ...st, marks: keepFixed(empty.marks, st.fixed, solution) })} />
           </div>
           {hint && (
             <p class="hint" role="status">
@@ -385,12 +420,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               {hint.stage === 1 ? hint.text : hint.value ? '光っているマスは塗るマスです。' : '光っているマスは空きのマスです。'}
             </p>
           )}
+          {notice && <p class="notice" role="status">{notice}</p>}
           <details class="rules">
             <summary>ルール</summary>
             <ul class="plain">
               <li>行の左と列の上の数字は、その並びで続けて塗るマスの数です。「3 1」なら、3 つ続けて塗り、1 つ以上あけて、1 つ塗ります。</li>
               <li>数字の順に、上から下、左から右へ並びます。数字の間は、かならず 1 マス以上あきます。「0」はその行や列を塗らないことを表します。</li>
               <li>数字が合うと、その数字が薄くなります。塗らないと分かったマスには × をつけておくと便利です。</li>
+              <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>マスをタップで塗る、もう一度で消えます。指をすべらせると、まっすぐ続けて塗れます。</li>
             </ul>
           </details>

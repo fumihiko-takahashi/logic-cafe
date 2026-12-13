@@ -419,3 +419,23 @@ export function generate(roast: Roast, seed: number): Nanpure {
   }
   return best as Nanpure;
 }
+
+// ---------- ヒントで確定したマス ----------
+
+/** 確定したマスを答えの数字にそろえた配列を返す */
+export function keepFixed(values: readonly number[], fixed: readonly number[], solution: readonly number[]): number[] {
+  const out = values.slice();
+  for (const i of fixed) out[i] = solution[i];
+  return out;
+}
+
+/** 保存された fixed が正しいか：範囲内・重複なし・問題の数字ではない・盤面の値が答えと同じ */
+export function validFixed(fixed: unknown, values: readonly number[], solution: readonly number[], givens: readonly number[]): fixed is number[] {
+  if (!Array.isArray(fixed)) return false;
+  const seen = new Set<number>();
+  for (const i of fixed) {
+    if (!Number.isInteger(i) || i < 0 || i >= values.length || seen.has(i) || givens[i] || values[i] !== solution[i]) return false;
+    seen.add(i);
+  }
+  return true;
+}
