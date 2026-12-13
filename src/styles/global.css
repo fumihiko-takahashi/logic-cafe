@@ -106,7 +106,9 @@ button { font: inherit; color: inherit; }
 .genre-tile .genre-badge { width: 38px; height: 38px; }
 .genre-tile .genre-badge svg { width: 23px; height: 23px; }
 .genre-tile-body { display: grid; gap: 2px; min-width: 0; }
-.genre-tile h3 { font-size: 1rem; line-height: 1.35; }
+.genre-tile .genre-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.genre-group + .genre-group { margin-top: 18px; }
+.genre-group-name { margin: 0 0 8px; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; color: var(--sub); }
 .genre-short { color: var(--sub); font-size: 0.78rem; line-height: 1.4; }
 
 /* 問題一覧 */
@@ -449,7 +451,7 @@ ul.plain li, ol.flow li { line-height: 1.8; }
   .home .puzzles-section { grid-column: 2; grid-row: 2 / span 2; }
   .home .daily-section { grid-column: 2; grid-row: 4; }
   .home .stampcard-link { max-width: 460px; }
-  .home .genre-tiles { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .home .genre-tiles { gap: 12px; } /* 4 つずつのまとまりが 2 段にそろうよう、2 列のまま */
   .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -522,4 +524,28 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
   .memo-pad.leaving { animation-name: memo-out; }
   @keyframes memo-in { from { transform: translateX(calc(100% + 16px)); } to { transform: none; } }
   @keyframes memo-out { from { transform: none; } to { transform: translateX(calc(100% + 16px)); } }
+}
+
+/* 解いたときの湯気 */
+.solved-head { display: flex; align-items: flex-end; gap: 12px; }
+.steam-cup { width: 52px; height: 58px; flex: none; overflow: visible; }
+.steam-cup .cup { stroke: var(--accent); }
+.steam-cup .cup .body { fill: var(--accent); fill-opacity: 0.16; }
+.steam-cup .wisp {
+  stroke: var(--sub);
+  opacity: 0;
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: steam 3s ease-out infinite both;
+}
+.steam-cup .w2 { animation-delay: 0.45s; }
+.steam-cup .w3 { animation-delay: 0.9s; }
+@keyframes steam {
+  0% { opacity: 0; stroke-dashoffset: 44; transform: translateY(4px); }
+  25% { opacity: 0.75; }
+  60% { stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam-cup .wisp { animation: none; opacity: 0.5; stroke-dashoffset: 0; }
 }

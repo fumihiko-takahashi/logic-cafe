@@ -2,8 +2,13 @@ import type { VNode } from 'preact';
 import type { ComponentType } from 'preact';
 
 export type Roast = 'light' | 'medium' | 'dark';
-export type GenreId = 'nanpure' | 'deduction' | 'masked' | 'insight' | 'loop' | 'nonogram' | 'bridges';
-export const GENRE_IDS: readonly GenreId[] = ['nanpure', 'deduction', 'masked', 'insight', 'loop', 'nonogram', 'bridges'];
+export type GenreId =
+  | 'nanpure' | 'deduction' | 'masked' | 'insight' | 'loop' | 'nonogram' | 'bridges'
+  | 'lamp' | 'guess' | 'pack' | 'slide' | 'flip';
+export const GENRE_IDS: readonly GenreId[] = [
+  'nanpure', 'deduction', 'masked', 'insight', 'loop', 'nonogram', 'bridges',
+  'lamp', 'guess', 'pack', 'slide', 'flip',
+];
 
 /** ヒントを使える最大回数 */
 export const MAX_HINTS = 3;

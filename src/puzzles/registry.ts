@@ -7,8 +7,20 @@ import { insightGenre } from './insight';
 import { loopGenre } from './loop';
 import { nonogramGenre } from './nonogram';
 import { bridgesGenre } from './bridges';
+import { lampGenre } from './lamp';
+import { guessGenre } from './guess';
+import { packGenre } from './pack';
+import { slideGenre } from './slide';
+import { flipGenre } from './flip';
 
-export const GENRES: Genre[] = [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, deductionGenre, maskedGenre, insightGenre];
+/** ホームでの並び。遊び方の近いものをまとめる */
+export const GENRE_GROUPS: { name: string; genres: Genre[] }[] = [
+  { name: '盤面に書きこむ', genres: [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, lampGenre] },
+  { name: '動かして試す', genres: [packGenre, slideGenre, flipGenre, guessGenre] },
+  { name: '読んで考える', genres: [deductionGenre, maskedGenre, insightGenre] },
+];
+
+export const GENRES: Genre[] = GENRE_GROUPS.flatMap((g) => g.genres);
 
 export function getGenre(id: string): Genre | undefined {
   return GENRES.find((g) => g.id === id);
