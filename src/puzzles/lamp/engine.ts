@@ -307,3 +307,26 @@ export function generate(roast: Roast, seed: number): Lamp {
   }
   return fallback!;
 }
+
+// ---------- ヒントで確定したマス ----------
+/** 確定したマスの印（答えが照明なら 1、そうでなければ ・ = 2） */
+export const fixedMark = (solution: ArrayLike<number | boolean>, c: number): 1 | 2 => (solution[c] ? 1 : 2);
+
+/** 確定したマスの印を答えどおりにそろえる（それ以外はそのまま） */
+export function keepFixed(marks: ArrayLike<number>, fixed: readonly number[], solution: ArrayLike<number | boolean>): number[] {
+  const out = Array.from(marks);
+  for (const c of fixed) out[c] = fixedMark(solution, c);
+  return out;
+}
+
+/** 保存された fixed を読む。なければ []、おかしければ null */
+export function readFixed(v: unknown, marks: ArrayLike<number>, solution: ArrayLike<number | boolean>): number[] | null {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) return null;
+  const seen = new Set<number>();
+  for (const c of v) {
+    if (!Number.isInteger(c) || c < 0 || c >= solution.length || seen.has(c) || marks[c] !== fixedMark(solution, c)) return null;
+    seen.add(c);
+  }
+  return v as number[];
+}

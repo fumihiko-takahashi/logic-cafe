@@ -339,3 +339,23 @@ export function generate(roast: Roast, seed: number): Bridges {
   return best ?? finish(n, n, grow(n, n, min, rng));
 }
 
+
+// ---------- ヒントで確定した link ----------
+/** 確定した link の橋の数を答えの数にそろえる（それ以外はそのまま） */
+export function keepFixed(counts: ArrayLike<number>, fixed: readonly number[], solution: ArrayLike<number>): number[] {
+  const out = Array.from(counts);
+  for (const l of fixed) out[l] = solution[l];
+  return out;
+}
+
+/** 保存された fixed を読む。なければ空、おかしければ捨てる（ここで返す fixed は、盤面が答えと合っているもの） */
+export function readFixed(v: unknown, counts: ArrayLike<number>, solution: ArrayLike<number>): number[] | null {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) return null;
+  const seen = new Set<number>();
+  for (const l of v) {
+    if (!Number.isInteger(l) || l < 0 || l >= solution.length || seen.has(l) || counts[l] !== solution[l]) return null;
+    seen.add(l);
+  }
+  return v as number[];
+}

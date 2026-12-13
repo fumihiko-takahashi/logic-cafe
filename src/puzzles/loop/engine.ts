@@ -445,3 +445,23 @@ export function generate(roast: Roast, seed: number): Loop {
     return { rows: size, cols: size, clues, solution };
   }
 }
+
+// ---------- ヒントで確定した辺 ----------
+
+/** 確定した辺を答えの値にそろえた印の配列を返す */
+export function keepFixed(marks: readonly number[], fixed: readonly number[], solution: readonly number[]): number[] {
+  const out = marks.slice();
+  for (const e of fixed) out[e] = solution[e];
+  return out;
+}
+
+/** 保存された fixed が正しいか：範囲内・重複なし・盤面の値が答えと同じ */
+export function validFixed(fixed: unknown, marks: readonly number[], solution: readonly number[]): fixed is number[] {
+  if (!Array.isArray(fixed)) return false;
+  const seen = new Set<number>();
+  for (const e of fixed) {
+    if (!Number.isInteger(e) || e < 0 || e >= marks.length || seen.has(e) || marks[e] !== solution[e]) return false;
+    seen.add(e);
+  }
+  return true;
+}

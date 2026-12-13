@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { conflicts, generate, isSolved, litCells, nextStep, SIZE, topoOf, type Step } from './engine';
+import { conflicts, generate, isSolved, keepFixed, litCells, nextStep, readFixed, SIZE, topoOf, type Step } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -27,15 +27,21 @@ function meta(id: string): PuzzleMeta | undefined {
 interface State {
   marks: number[];
   hints: number;
+  /** ヒントで確定したマス（印が答えと同じで、変えられない） */
+  fixed: number[];
 }
 
-const isState = (v: unknown, wall: boolean[]): v is State => {
-  const s = v as State | null;
-  return (
-    !!s && typeof s === 'object' && Array.isArray(s.marks) && s.marks.length === wall.length &&
-    s.marks.every((x, i) => (x === 0 || x === 1 || x === 2) && !(wall[i] && x !== 0)) && Number.isInteger(s.hints) && s.hints >= 0
-  );
+/** 保存データを読む。古い保存（fixed なし）は fixed を空として読む。fixed がおかしければ捨てる */
+const readState = (v: unknown, wall: boolean[], solution: ArrayLike<number>): State | null => {
+  const s = v as Partial<State> | null;
+  if (
+    !s || typeof s !== 'object' || !Array.isArray(s.marks) || s.marks.length !== wall.length ||
+    !s.marks.every((x, i) => (x === 0 || x === 1 || x === 2) && !(wall[i] && x !== 0)) || !Number.isInteger(s.hints) || (s.hints as number) < 0
+  ) return null;
+  return { marks: s.marks, hints: s.hints as number, fixed: readFixed(s.fixed, s.marks, solution) ?? [] };
 };
+
+const FIXED_NOTICE = 'ヒントで確定したところは変えられません。';
 
 interface Hint {
   stage: 1 | 2;
@@ -58,8 +64,8 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const { n, wall, clues, solution } = puzzle;
   const T = useMemo(() => topoOf(puzzle), [puzzle]);
 
-  const empty: State = { marks: new Array<number>(n * n).fill(0), hints: 0 };
-  const [st, setSt] = useState<State>(isState(saved, wall) ? saved : empty);
+  const empty: State = { marks: new Array<number>(n * n).fill(0), hints: 0, fixed: [] };
+  const [st, setSt] = useState<State>(() => readState(saved, wall, solution) ?? empty);
   const [tool, setTool] = useState<Tool>('light');
   const [past, setPast] = useState<State[]>([]);
   const [future, setFuture] = useState<State[]>([]);
@@ -100,6 +106,10 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     finish(next);
   };
 
+  /** 別の履歴に移るとき、いまの確定とヒントの回数を引き継ぎ、確定したマスは答えにそろえる */
+  const keep = (s: State): State => ({ ...s, marks: keepFixed(s.marks, st.fixed, solution), fixed: st.fixed, hints: st.hints });
+  const isFixed = (c: number) => st.fixed.includes(c);
+
   const countHint = () => {
     const next = { ...st, hints: st.hints + 1 };
     setSt(next);
@@ -108,7 +118,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   /** 道具に合わせて 1 マスの印を切り替える（新しい値を返す） */
   const apply = (marks: number[], c: number, t: Tool, mode: 'add' | 'remove'): boolean => {
-    if (wall[c]) return false;
+    if (wall[c] || isFixed(c)) return false;
     const m = marks[c];
     const want = t === 'light' ? 1 : 2;
     if (mode === 'add') {
@@ -123,6 +133,10 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const toggle = (c: number, t: Tool = tool) => {
     if (solved || wall[c]) return;
+    if (isFixed(c)) {
+      setNotice(FIXED_NOTICE);
+      return;
+    }
     const marks = st.marks.slice();
     const mode = marks[c] === (t === 'light' ? 1 : 2) ? 'remove' : 'add';
     if (t === 'dot' && marks[c] === 1) marks[c] = 2;
@@ -133,7 +147,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const undo = () => {
     if (!past.length) return;
     setFuture((f) => [st, ...f]);
-    const prev = past[past.length - 1];
+    const prev = keep(past[past.length - 1]);
     setPast((h) => h.slice(0, -1));
     setSt(prev);
     setHint(null);
@@ -143,7 +157,8 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const redo = () => {
     if (!future.length) return;
     setPast((h) => [...h, st]);
-    const [next, ...rest] = future;
+    const [first, ...rest] = future;
+    const next = keep(first);
     setFuture(rest);
     setSt(next);
     setHint(null);
@@ -164,6 +179,10 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const c = cellAt(ev);
     if (c < 0 || wall[c]) return;
+    if (isFixed(c)) {
+      setNotice(FIXED_NOTICE);
+      return;
+    }
     svgRef.current!.setPointerCapture(ev.pointerId);
     const marks = st.marks.slice();
     const want = tool === 'light' ? 1 : 2;
@@ -220,7 +239,9 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (hint && hint.stage === 2) {
       const marks = st.marks.slice();
       marks[hint.cell] = hint.value;
-      commit({ ...st, marks });
+      // 答えの印を入れたときだけ確定する（誤りの印を消すだけのときは確定しない）
+      const fixed = hint.value !== 0 && !st.fixed.includes(hint.cell) ? [...st.fixed, hint.cell] : st.fixed;
+      commit({ ...st, marks, fixed });
       return;
     }
     const wrongLight = st.marks.findIndex((m, c) => m === 1 && !solution[c]);
@@ -249,7 +270,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const r = Math.floor(cursor / n), c = cursor % n;
     const describeCell = (cell: number, marks: number[]) => {
       if (wall[cell]) return `${at(cell)}、壁${clues[cell] != null ? `、数字${clues[cell]}` : ''}`;
-      return `${at(cell)}、${marks[cell] === 1 ? '照明あり' : marks[cell] === 2 ? '・' : litCells(T, marks)[cell] ? '照らされています' : '暗いマス'}`;
+      return `${at(cell)}、${marks[cell] === 1 ? '照明あり' : marks[cell] === 2 ? '・' : litCells(T, marks)[cell] ? '照らされています' : '暗いマス'}${st.fixed.includes(cell) ? '（ヒントで確定）' : ''}`;
     };
     if (ev.key.startsWith('Arrow')) {
       const nr = Math.min(n - 1, Math.max(0, r + (ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0)));
@@ -265,7 +286,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         const was = after[cursor];
         const want = t === 'light' ? 1 : 2;
         after[cursor] = was === want ? 0 : want;
-        setSaid(describeCell(cursor, after));
+        setSaid(isFixed(cursor) ? `${describeCell(cursor, st.marks)}。${FIXED_NOTICE}` : describeCell(cursor, after));
       }
     } else if (ev.key === 't' || ev.key === 'T') {
       setTool((x) => (x === 'light' ? 'dot' : 'light'));
@@ -276,6 +297,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
 
   // ---------- 描画 ----------
+  const canReset = st.marks.some((m, c) => m > 0 && !st.fixed.includes(c));
   const lit = litCells(T, st.marks);
   const clash = new Set(conflicts(T, st.marks));
   const count = (w: number) => T.nbr[w].filter((v) => st.marks[v] === 1).length;
@@ -324,9 +346,10 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <g key={c}>
               <rect class="lamp-cell" x={x} y={y} width={U} height={U} />
               {lit[c] ? <rect class="lamp-lit" x={x} y={y} width={U} height={U} /> : null}
-              {st.marks[c] === 2 && <circle class="lamp-dot" cx={x + U / 2} cy={y + U / 2} r="3.4" />}
+              {st.fixed.includes(c) && <rect class="lamp-fixed" x={x + 2.5} y={y + 2.5} width={U - 5} height={U - 5} rx="3" />}
+              {st.marks[c] === 2 && <circle class={`lamp-dot${isFixed(c) ? ' fixed' : ''}`} cx={x + U / 2} cy={y + U / 2} r="3.4" />}
               {st.marks[c] === 1 && (
-                <g class={clash.has(c) ? 'lamp-clash' : ''}>
+                <g class={`${clash.has(c) ? 'lamp-clash' : ''}${isFixed(c) ? ' lamp-fixedbulb' : ''}`}>
                   <circle class="lamp-bulb" cx={x + U / 2} cy={y + U / 2 - 1.5} r="11" />
                   <path class="lamp-gleam" d={`M${x + U / 2 - 6} ${y + U / 2 - 3}a6.5 6.5 0 0 1 5-5`} />
                   <rect class="lamp-cap" x={x + U / 2 - 5} y={y + U / 2 + 9.5} width="10" height="4" rx="1.5" />
@@ -362,7 +385,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button class="btn ghost" onClick={askHint}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value === 1 ? '照明を置く' : hint.value === 2 ? '・をつける' : '印を消す') : 'ヒント'}
             </button>
-            <StartOver disabled={!st.marks.some((m) => m > 0)} onConfirm={() => commit({ ...st, marks: empty.marks })} />
+            <StartOver disabled={!canReset} onConfirm={() => commit({ ...st, marks: keepFixed(empty.marks, st.fixed, solution) })} />
           </div>
           {hint && (
             <p class="hint" role="status">
@@ -377,6 +400,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>白いマスに照明を置いて、白いマスをすべて照らします。照明は上下左右にまっすぐ、黒い壁まで照らします。</li>
               <li>照明どうしは、照らし合ってはいけません（同じ列・行で、間に壁がなければ NG）。</li>
               <li>壁の数字は、その壁の上下左右に接する照明の数です。数字のない壁は、いくつでもかまいません。</li>
+              <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>マスをタップすると照明を置いたり外したりできます。「・」の道具では、照明を置けないと分かったマスに印をつけられます。なぞると、同じ操作を続けて行えます。</li>
             </ul>
           </details>

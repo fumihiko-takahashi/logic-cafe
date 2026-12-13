@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Roast } from '../src/puzzles/types';
-import { generate, solve, isSolved, nextStep, conflicts, litCells, topoOf, SIZE } from '../src/puzzles/lamp/engine';
+import { generate, solve, isSolved, nextStep, conflicts, litCells, topoOf, SIZE, keepFixed, readFixed, fixedMark } from '../src/puzzles/lamp/engine';
 
 const roasts: Roast[] = ['light', 'medium', 'dark'];
 
@@ -78,5 +78,34 @@ describe('lamp timing', () => {
     const N = 40;
     for (let s = 100; s < 100 + N; s++) generate(roast, s);
     expect((performance.now() - t) / N).toBeLessThan(150);
+  });
+});
+
+describe('lamp fixed cells', () => {
+  const p = generate('light', 1);
+  const light = p.solution.findIndex((x) => x === 1);
+  const dot = p.solution.findIndex((x, c) => x === 0 && !p.wall[c]);
+  const empty = p.solution.map(() => 0);
+  it('fixedMark is light for solution lights and dot otherwise', () => {
+    expect(fixedMark(p.solution, light)).toBe(1);
+    expect(fixedMark(p.solution, dot)).toBe(2);
+  });
+  it('keepFixed forces fixed cells and leaves the rest', () => {
+    const out = keepFixed(empty, [light, dot], p.solution);
+    expect(out[light]).toBe(1);
+    expect(out[dot]).toBe(2);
+    expect(out.filter((x) => x > 0)).toHaveLength(2);
+    const wrong = empty.slice();
+    wrong[light] = 2;
+    expect(keepFixed(wrong, [light], p.solution)[light]).toBe(1);
+  });
+  it('readFixed accepts old saves, rejects bad fixed', () => {
+    const marks = keepFixed(empty, [light, dot], p.solution);
+    expect(readFixed(undefined, empty, p.solution)).toEqual([]);
+    expect(readFixed([light, dot], marks, p.solution)).toEqual([light, dot]);
+    expect(readFixed([light, light], marks, p.solution)).toBeNull();
+    expect(readFixed([light], empty, p.solution)).toBeNull();
+    expect(readFixed([999], marks, p.solution)).toBeNull();
+    expect(readFixed(3, marks, p.solution)).toBeNull();
   });
 });

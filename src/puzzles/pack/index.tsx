@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import './pack.css';
 import {
-  decodeState, dims, fitsAt, generate, initialStates, isSolved, occupancy, planHint, shapeOf, SIZE,
+  clearLoose, decodeState, dims, fitsAt, generate, hasLoose, initialStates, isSolved, lockStates, occupancy, planHint, sameState, shapeOf, SIZE,
   type Cell, type HintPlan, type PieceState, type SavedState,
 } from './engine';
 import { seededId } from '../seeded';
@@ -32,7 +32,9 @@ const PAD = 8;
 type State = SavedState;
 
 /** 保存の形：板ごとに [rot, flip, 行, 列]（トレイは行 = -1） */
-const encode = (st: State) => ({ p: st.pcs.map((s) => [s.rot, s.flip, s.at ? s.at[0] : -1, s.at ? s.at[1] : -1]), hints: st.hints });
+const encode = (st: State) => ({ p: st.pcs.map((s) => [s.rot, s.flip, s.at ? s.at[0] : -1, s.at ? s.at[1] : -1]), hints: st.hints, fixed: st.fixed });
+
+const FIXED_NOTICE = 'ヒントで確定したところは変えられません。';
 
 interface Hint {
   stage: 1 | 2;
@@ -81,7 +83,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const vbW = cols * U + PAD * 2;
   const vbH = rows * U + PAD * 2;
 
-  const [st, setSt] = useState<State>(() => decodeState(puz, saved) ?? { pcs: initialStates(puz), hints: 0 });
+  const [st, setSt] = useState<State>(() => decodeState(puz, saved) ?? { pcs: initialStates(puz), hints: 0, fixed: [] });
   const [past, setPast] = useState<PieceState[][]>([]);
   const [future, setFuture] = useState<PieceState[][]>([]);
   const [sel, setSel] = useState<number | null>(null);
@@ -139,8 +141,15 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       });
     }
   };
-  const commit = (pcs: PieceState[], from = st.pcs, hints = st.hints) => {
-    const next = { pcs, hints };
+  const isFixed = (i: number) => st.fixed.includes(i);
+  /** 別の履歴に移るとき、確定した板はそのまま残す */
+  const keep = (pcs: PieceState[]) => lockStates(puz, pcs, st.pcs, st.fixed);
+  const refuse = (i: number) => {
+    setNotice(FIXED_NOTICE);
+    say(`板 ${i + 1} はヒントで確定しているので、変えられません。`);
+  };
+  const commit = (pcs: PieceState[], from = st.pcs, hints = st.hints, fixed = st.fixed) => {
+    const next = { pcs, hints, fixed };
     setPast((h) => [...h.slice(-200), from]);
     setFuture([]);
     setSt(next);
@@ -150,15 +159,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   const undo = (focusPiece = -1) => {
     if (!past.length) return;
-    const prev = past[past.length - 1];
+    const prev = keep(past[past.length - 1]);
     if (focusPiece >= 0) {
-      const same = (a: PieceState, b: PieceState) => a.rot === b.rot && a.flip === b.flip && a.at?.[0] === b.at?.[0] && a.at?.[1] === b.at?.[1];
-      const changed = prev.map((x, k) => (same(x, st.pcs[k]) ? -1 : k)).filter((k) => k >= 0);
+      const changed = prev.map((x, k) => (sameState(x, st.pcs[k]) ? -1 : k)).filter((k) => k >= 0);
       pendingFocus.current = changed.includes(focusPiece) ? focusPiece : (changed[0] ?? null);
     }
     setFuture((f) => [st.pcs, ...f]);
     setPast((h) => h.slice(0, -1));
-    const next = { pcs: prev, hints: st.hints };
+    const next = { pcs: prev, hints: st.hints, fixed: st.fixed };
     setSt(next);
     setHint(null);
     setNotice('');
@@ -167,10 +175,11 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   const redo = () => {
     if (!future.length) return;
-    const [nx, ...rest] = future;
+    const [first, ...rest] = future;
+    const nx = keep(first);
     setPast((h) => [...h, st.pcs]);
     setFuture(rest);
-    const next = { pcs: nx, hints: st.hints };
+    const next = { pcs: nx, hints: st.hints, fixed: st.fixed };
     setSt(next);
     setHint(null);
     finish(next);
@@ -180,6 +189,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const setPiece = (i: number, s: PieceState, pcs = st.pcs) => pcs.map((x, k) => (k === i ? s : x));
 
   const lift = (i: number) => {
+    if (isFixed(i)) { refuse(i); return; }
     if (!st.pcs[i].at) { pendingFocus.current = null; return; }
     commit(setPiece(i, { ...st.pcs[i], at: null }));
     say('板をトレイに戻しました。');
@@ -188,6 +198,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   /** 向きを変える。盤の上なら、中心をなるべく変えずに、入る位置を探す */
   const turn = (i: number, kind: 'rot' | 'flip') => {
     if (solved) return;
+    if (isFixed(i)) { refuse(i); return; }
     const s = st.pcs[i];
     const ns: PieceState = kind === 'rot' ? { ...s, rot: (s.rot + (s.flip ? 3 : 1)) % 4 } : { ...s, flip: 1 - s.flip };
     if (!s.at) {
@@ -246,6 +257,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       return;
     }
     const i = Number(el.dataset.piece);
+    if (isFixed(i)) {
+      // 確定した板は動かせない（選ぶことはできる）
+      setSel(i);
+      setNotice(FIXED_NOTICE);
+      return;
+    }
     dragInfo.current = { i, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, started: false, touch: ev.pointerType !== 'mouse', origin: st.pcs[i].at ? 'board' : 'tray' };
     window.addEventListener('pointermove', onWinMove);
     window.addEventListener('pointerup', onWinUp);
@@ -329,6 +346,11 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const s = st.pcs[i];
     setSel(i);
     const k = ev.key;
+    if (isFixed(i) && (k in DIRS || 'rRfF'.includes(k) && k.length === 1 || k === 'Enter' || k === ' ' || k === 'Delete' || k === 'Backspace')) {
+      refuse(i);
+      ev.preventDefault();
+      return;
+    }
     if (k in DIRS) {
       if (!s.at) return;
       const [dr, dc, name] = DIRS[k];
@@ -379,7 +401,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       if (pl.kind === 'blocked') {
         commit(setPiece(pl.piece, { ...st.pcs[pl.piece], at: null }));
       } else if (pl.kind === 'next') {
-        commit(setPiece(pl.piece, { rot: pl.orient.rot, flip: pl.orient.flip, at: pl.at }));
+        // 置いた板は、答えの一部なので確定する
+        commit(setPiece(pl.piece, { rot: pl.orient.rot, flip: pl.orient.flip, at: pl.at }), st.pcs, st.hints, [...st.fixed, pl.piece]);
       }
       return;
     }
@@ -388,11 +411,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     setThinking(true);
     setNotice('');
     const base = st.pcs;
+    const baseFixed = st.fixed;
     const tray = trayIdx;
     // 調べものは重いことがあるので、「調べています」を表示してから始める
     requestAnimationFrame(() => setTimeout(() => {
       if (!aliveRef.current) return;
-      const plan = stRef.current.pcs === base ? planHint(puz, base) : null;
+      const plan = stRef.current.pcs === base ? planHint(puz, base, baseFixed) : null;
       thinkingRef.current = false;
       setThinking(false);
       if (!plan) return;
@@ -426,7 +450,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const g = drag ? ghostFor(drag) : null;
   const hintPiece = hint ? (hint.plan.kind === 'next' || hint.plan.kind === 'blocked' ? hint.plan.piece : -1) : -1;
   const hintCells = hint?.stage === 2 && hint.plan.kind === 'next' ? hint.plan.cells : [];
-  const pieceLabel = (i: number) => `板 ${i + 1}、${puz.pieces[i].length} マス、${where(i)}`;
+  const pieceLabel = (i: number) => `板 ${i + 1}、${puz.pieces[i].length} マス、${where(i)}${isFixed(i) ? '（ヒントで確定）' : ''}`;
+  const canReset = hasLoose(st.pcs, st.fixed);
 
   return (
     <div class="pack" ref={rootRef} onPointerDown={onDown} onKeyDown={onKey}>
@@ -448,7 +473,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           return (
             <g
               key={i}
-              class={`pack-piece ${tone(i)}${sel === i ? ' sel' : ''}${hintPiece === i ? ' hinted' : ''}${lifted ? ' lifted' : ''}`}
+              class={`pack-piece ${tone(i)}${isFixed(i) ? ' fixed' : ''}${sel === i ? ' sel' : ''}${hintPiece === i ? ' hinted' : ''}${lifted ? ' lifted' : ''}`}
               data-piece={i}
               tabindex={solved ? -1 : 0}
               role="button"
@@ -514,8 +539,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.plan.kind === 'blocked' ? 'トレイに戻す' : '置く') : 'ヒント'}
             </button>
             <StartOver
-              disabled={!st.pcs.some((s) => s.at)}
-              onConfirm={() => commit(st.pcs.map((s) => ({ ...s, at: null })))}
+              disabled={!canReset}
+              onConfirm={() => commit(clearLoose(st.pcs, st.fixed))}
             />
           </div>
           {hint && (
@@ -537,6 +562,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>板は回したり裏返したりして使えます。どんな詰め方でも、全部入れば完成です。</li>
               <li>板をドラッグして盤に近づけると、はまる場所がうっすら表示されます。離すと置かれ、入らない場所ではトレイに戻ります。盤の上の板もドラッグで動かせて、盤の外へ出すとトレイに戻ります。</li>
               <li>板をタップして選び、「回す」「裏返す」で向きを変えます。板をすばやく 2 回タップしても回ります。</li>
+              <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>キーボードでは、Tab で板を選び、Enter で置く・戻す、矢印で動かす、R で回す、F で裏返します。</li>
             </ul>
           </details>
