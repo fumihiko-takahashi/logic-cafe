@@ -23,7 +23,7 @@ export interface Pack {
   solution: { rot: number; flip: number; r: number; c: number }[];
 }
 
-export const SIZE: Record<Roast, string> = { light: '4×4〜4×5', medium: '6×6', dark: '8×8' };
+export const SIZE: Record<Roast, string> = { light: '4×4〜5×5', medium: '6×6', dark: '8×8' };
 
 // ---------- 形の計算 ----------
 export function normalize(cells: Cell[]): Cell[] {
@@ -127,7 +127,7 @@ export function solveTypes(
   cols: number,
   freeIn: Uint8Array,
   typesIn: Type[],
-  opts: { maxSolutions?: number; maxNodes?: number; rng?: () => number } = {},
+  opts: { maxSolutions?: number; maxNodes?: number; rng?: () => number; budget?: { nodes: number } } = {},
 ): SolveResult {
   const maxSol = opts.maxSolutions ?? 1;
   const maxNodes = opts.maxNodes ?? 200000;
@@ -144,16 +144,21 @@ export function solveTypes(
   const stack = new Int32Array(n);
 
   // 空き領域それぞれの大きさを、残りの板の大きさの足し合わせで作れるかを確かめる
+  const reachCache = new Map<string, Uint8Array>();
+  const maxSize = typesIn.reduce((m, t) => Math.max(m, t.size), 0);
+  const bySize = new Array<number>(maxSize + 1).fill(0);
   const feasible = (): boolean => {
-    const reach = new Uint8Array(n + 1);
-    reach[0] = 1;
+    // 残りの板を大きさごとに数えた数が同じなら、作れる合計も同じなので使い回す
+    bySize.fill(0);
     let any = false;
-    for (let t = 0; t < typesIn.length; t++) {
-      for (let k = 0; k < counts[t]; k++) {
-        any = true;
-        const s = typesIn[t].size;
-        for (let v = n; v >= s; v--) if (reach[v - s]) reach[v] = 1;
-      }
+    for (let t = 0; t < typesIn.length; t++) if (counts[t] > 0) { bySize[typesIn[t].size] += counts[t]; any = true; }
+    const ck = bySize.join(',');
+    let reach = reachCache.get(ck);
+    if (!reach) {
+      reach = new Uint8Array(n + 1);
+      reach[0] = 1;
+      for (let s = 1; s <= maxSize; s++) for (let q = 0; q < bySize[s]; q++) for (let v = n; v >= s; v--) if (reach[v - s]) reach[v] = 1;
+      reachCache.set(ck, reach);
     }
     seen.fill(0);
     for (let s = 0; s < n; s++) {
@@ -186,7 +191,7 @@ export function solveTypes(
       }
       return false;
     }
-    if (++nodes > maxNodes) { capped = true; return true; }
+    if (++nodes > maxNodes || (opts.budget && --opts.budget.nodes < 0)) { capped = true; return true; }
     if (!feasible()) return false;
     const fr = (f / cols) | 0, fc = f % cols;
     for (const t of order) {
@@ -456,7 +461,11 @@ export function isSolved(p: Pack, states: PieceState[]): boolean {
 export type HintPlan =
   | { kind: 'blocked'; piece: number }
   | { kind: 'next'; piece: number; fits: number; orient: Orient; at: [number, number]; cells: number[] }
+  | { kind: 'stuck' } // このままでは詰めきれないと分かったが、どの板が原因かまでは絞れなかった
   | { kind: 'unknown' };
+
+const HINT_BUDGET = 60000;
+const HINT_PAIR_MAX = 5;
 
 /** いま置いてある板から、答えまで進めるかを調べ、次の一手（置ける場所がいちばん少ない板）を返す */
 export function planHint(p: Pack, states: PieceState[]): HintPlan {
@@ -471,25 +480,36 @@ export function planHint(p: Pack, states: PieceState[]): HintPlan {
   });
   const rest = p.pieces.map((_, i) => i).filter((i) => !states[i].at);
   if (!rest.length) return { kind: 'unknown' };
+  // 調べる量は全体で決まった上限まで（超えたら「調べきれなかった」とする）
+  const budget = { nodes: HINT_BUDGET };
   const run = (fr: Uint8Array, idx: number[]) => {
     const { types, typeOf } = makeTypes(idx.map((i) => p.pieces[i]));
-    return { res: solveTypes(p.rows, p.cols, fr, types, { maxSolutions: 1, maxNodes: 400000 }), types, typeOf };
+    return { res: solveTypes(p.rows, p.cols, fr, types, { maxSolutions: 1, maxNodes: 400000, budget }), types, typeOf };
   };
   const first = run(free, rest);
   if (!first.res.solutions.length) {
     if (first.res.capped) return { kind: 'unknown' };
-    // どの板を戻せば進めるようになるか
-    const without = (drop: number[]) => {
+    // どの板を戻せば進めるようになるか（1 枚、だめなら 2 枚。置いた板が多いときは 1 枚だけ）
+    const without = (drop: number[]): boolean | null => {
       const fr = free.slice();
       for (const i of drop) for (const x of cellsAt(p, shapeOf(p, i, states[i]), states[i].at![0], states[i].at![1])!) fr[x] = 1;
       const r = run(fr, [...rest, ...drop]);
-      return r.res.solutions.length > 0;
+      if (r.res.solutions.length) return true;
+      return r.res.capped ? null : false;
     };
-    for (const i of placed) if (without([i])) return { kind: 'blocked', piece: i };
-    for (let a = 0; a < placed.length; a++) for (let b = a + 1; b < placed.length; b++) {
-      if (without([placed[a], placed[b]])) return { kind: 'blocked', piece: placed[a] };
+    for (const i of placed) {
+      const w = without([i]);
+      if (w === null) return { kind: 'stuck' };
+      if (w) return { kind: 'blocked', piece: i };
     }
-    return { kind: 'blocked', piece: placed[placed.length - 1] };
+    if (placed.length <= HINT_PAIR_MAX) {
+      for (let a = 0; a < placed.length; a++) for (let b = a + 1; b < placed.length; b++) {
+        const w = without([placed[a], placed[b]]);
+        if (w === null) return { kind: 'stuck' };
+        if (w) return { kind: 'blocked', piece: placed[a] };
+      }
+    }
+    return { kind: 'stuck' };
   }
   // 置ける場所がいちばん少ない板
   let pick = rest[0], fewest = Infinity;
@@ -508,4 +528,25 @@ export function planHint(p: Pack, states: PieceState[]): HintPlan {
   const r0 = Math.min(...cells.map((x) => (x / p.cols) | 0)), c0 = Math.min(...cells.map((x) => x % p.cols));
   const orient = orientFor(p.pieces[pick], target)!;
   return { kind: 'next', piece: pick, fits: fewest, orient, at: [r0, c0], cells };
+}
+
+// ---------- 保存の形 ----------
+export interface SavedState {
+  pcs: PieceState[];
+  hints: number;
+}
+
+/** 保存データを読み戻す。形が正しくなければ null */
+export function decodeState(puz: Pack, v: unknown): SavedState | null {
+  const o = v as { p?: unknown; hints?: unknown } | null;
+  if (!o || typeof o !== 'object' || !Array.isArray(o.p)) return null;
+  if (!Number.isInteger(o.hints) || (o.hints as number) < 0) return null;
+  if (o.p.length !== puz.pieces.length) return null;
+  const pcs: PieceState[] = [];
+  for (const e of o.p as unknown[]) {
+    if (!Array.isArray(e) || e.length !== 4 || !e.every((x) => Number.isInteger(x))) return null;
+    const [rot, flip, r, c] = e as number[];
+    pcs.push({ rot, flip, at: r < 0 ? null : [r, c] });
+  }
+  return validStates(puz, pcs) ? { pcs, hints: o.hints as number } : null;
 }

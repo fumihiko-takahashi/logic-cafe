@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import './pack.css';
 import {
-  dims, fitsAt, generate, initialStates, isSolved, occupancy, planHint, shapeOf, SIZE, validStates,
-  type Cell, type HintPlan, type Pack, type PieceState,
+  decodeState, dims, fitsAt, generate, initialStates, isSolved, occupancy, planHint, shapeOf, SIZE,
+  type Cell, type HintPlan, type PieceState, type SavedState,
 } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -12,8 +12,8 @@ import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 const EST: Record<Roast, number> = { light: 3, medium: 8, dark: 18 };
 
 const NOTE: Record<Roast, string> = {
-  light: '4×4〜4×5。3〜4 マスの板を 4〜6 枚。角から順に当てはめれば詰まります。',
-  medium: '6×6。3〜5 マスの板を 7〜9 枚。細いすきまに入る板から決めるのがコツです。',
+  light: '4×4〜5×5。3〜4 マスの板を 4〜6 枚。角から順に当てはめれば詰まります。',
+  medium: '6×6。3〜5 マスの板を 8〜9 枚。細いすきまに入る板から決めるのがコツです。',
   dark: '8×8 前後。ほとんどが 5 マスの板で、枚数も多め。置ける場所を絞りながら進めます。',
 };
 
@@ -29,25 +29,10 @@ function meta(id: string): PuzzleMeta | undefined {
 const U = 40;
 const PAD = 8;
 
-interface State {
-  pcs: PieceState[];
-  hints: number;
-}
+type State = SavedState;
 
 /** 保存の形：板ごとに [rot, flip, 行, 列]（トレイは行 = -1） */
 const encode = (st: State) => ({ p: st.pcs.map((s) => [s.rot, s.flip, s.at ? s.at[0] : -1, s.at ? s.at[1] : -1]), hints: st.hints });
-function decode(puz: Pack, v: unknown): State | null {
-  const o = v as { p?: unknown; hints?: unknown } | null;
-  if (!o || typeof o !== 'object' || !Array.isArray(o.p) || !Number.isInteger(o.hints)) return null;
-  if (o.p.length !== puz.pieces.length) return null;
-  const pcs: PieceState[] = [];
-  for (const e of o.p as unknown[]) {
-    if (!Array.isArray(e) || e.length !== 4 || !e.every((x) => Number.isInteger(x))) return null;
-    const [rot, flip, r, c] = e as number[];
-    pcs.push({ rot, flip, at: r < 0 ? null : [r, c] });
-  }
-  return validStates(puz, pcs) ? { pcs, hints: o.hints as number } : null;
-}
 
 interface Hint {
   stage: 1 | 2;
@@ -96,20 +81,26 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const vbW = cols * U + PAD * 2;
   const vbH = rows * U + PAD * 2;
 
-  const [st, setSt] = useState<State>(() => decode(puz, saved) ?? { pcs: initialStates(puz), hints: 0 });
+  const [st, setSt] = useState<State>(() => decodeState(puz, saved) ?? { pcs: initialStates(puz), hints: 0 });
   const [past, setPast] = useState<PieceState[][]>([]);
   const [future, setFuture] = useState<PieceState[][]>([]);
   const [sel, setSel] = useState<number | null>(null);
   const [hint, setHint] = useState<Hint | null>(null);
   const [notice, setNotice] = useState('');
+  const [thinking, setThinking] = useState(false);
   const [said, setSaid] = useState('');
   const [drag, setDrag] = useState<Drag | null>(null);
   const boardRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef<number | null>(null);
+  const stRef = useRef(st);
+  stRef.current = st;
+  const thinkingRef = useRef(false);
+  const aliveRef = useRef(true);
+  const grab = useRef({ gx: 0, gy: 0 });
   const lastTap = useRef<{ i: number; t: number } | null>(null);
-  const dragInfo = useRef<{ i: number; sx: number; sy: number; started: boolean; touch: boolean; origin: 'tray' | 'board' } | null>(null);
-  const live = useRef<{ move: (ev: PointerEvent) => void; up: (ev: PointerEvent) => void }>({ move: () => {}, up: () => {} });
+  const dragInfo = useRef<{ i: number; sx: number; sy: number; pid: number; started: boolean; touch: boolean; origin: 'tray' | 'board' } | null>(null);
+  const live = useRef<{ move: (ev: PointerEvent) => void; up: (ev: PointerEvent, cancelled?: boolean) => void }>({ move: () => {}, up: () => {} });
   const onWinMove = useRef((ev: PointerEvent) => live.current.move(ev)).current;
   const onWinUp = useRef((ev: PointerEvent) => live.current.up(ev)).current;
 
@@ -121,6 +112,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     }
   });
   useEffect(() => () => {
+    aliveRef.current = false;
     window.removeEventListener('pointermove', onWinMove);
     window.removeEventListener('pointerup', onWinUp);
     window.removeEventListener('pointercancel', onWinUp);
@@ -156,9 +148,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     setNotice('');
     finish(next);
   };
-  const undo = () => {
+  const undo = (focusPiece = -1) => {
     if (!past.length) return;
     const prev = past[past.length - 1];
+    if (focusPiece >= 0) {
+      const same = (a: PieceState, b: PieceState) => a.rot === b.rot && a.flip === b.flip && a.at?.[0] === b.at?.[0] && a.at?.[1] === b.at?.[1];
+      const changed = prev.map((x, k) => (same(x, st.pcs[k]) ? -1 : k)).filter((k) => k >= 0);
+      pendingFocus.current = changed.includes(focusPiece) ? focusPiece : (changed[0] ?? null);
+    }
     setFuture((f) => [st.pcs, ...f]);
     setPast((h) => h.slice(0, -1));
     const next = { pcs: prev, hints: st.hints };
@@ -183,7 +180,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const setPiece = (i: number, s: PieceState, pcs = st.pcs) => pcs.map((x, k) => (k === i ? s : x));
 
   const lift = (i: number) => {
-    if (!st.pcs[i].at) return;
+    if (!st.pcs[i].at) { pendingFocus.current = null; return; }
     commit(setPiece(i, { ...st.pcs[i], at: null }));
     say('板をトレイに戻しました。');
   };
@@ -242,14 +239,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
 
   const onDown = (ev: PointerEvent) => {
-    if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (solved || dragInfo.current || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const el = (ev.target as Element).closest<HTMLElement>('[data-piece]');
     if (!el) {
       if ((ev.target as Element).closest('.pack-board')) setSel(null);
       return;
     }
     const i = Number(el.dataset.piece);
-    dragInfo.current = { i, sx: ev.clientX, sy: ev.clientY, started: false, touch: ev.pointerType !== 'mouse', origin: st.pcs[i].at ? 'board' : 'tray' };
+    dragInfo.current = { i, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, started: false, touch: ev.pointerType !== 'mouse', origin: st.pcs[i].at ? 'board' : 'tray' };
     window.addEventListener('pointermove', onWinMove);
     window.addEventListener('pointerup', onWinUp);
     window.addEventListener('pointercancel', onWinUp);
@@ -257,7 +254,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   };
   live.current.move = (ev) => {
     const d = dragInfo.current;
-    if (!d) return;
+    if (!d || ev.pointerId !== d.pid) return;
+    // ウィンドウの外でマウスのボタンを離したときは、ドラッグをやめる
+    if (ev.pointerType === 'mouse' && ev.buttons === 0) { live.current.up(ev, true); return; }
     if (!d.started) {
       if (Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < 7) return;
       d.started = true;
@@ -275,12 +274,16 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         gx = d.sx - (rect.left + (PAD + at[1] * U) * scale);
         gy = d.sy - (rect.top + (PAD + at[0] * U) * scale);
       }
+      grab.current = { gx, gy };
       setDrag({ i: d.i, x: ev.clientX, y: ev.clientY, gx, gy });
       return;
     }
     setDrag((cur) => (cur ? { ...cur, x: ev.clientX, y: ev.clientY } : cur));
   };
-  live.current.up = (ev) => {
+  live.current.up = (ev, forced = false) => {
+    const d0 = dragInfo.current;
+    if (d0 && ev.pointerId !== d0.pid) return;
+    const cancelled = forced || ev.type === 'pointercancel';
     window.removeEventListener('pointermove', onWinMove);
     window.removeEventListener('pointerup', onWinUp);
     window.removeEventListener('pointercancel', onWinUp);
@@ -290,7 +293,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (!d.started) {
       // タップ：選ぶ。続けてもう一度タップで回す
       setSel(d.i);
-      if (ev.type === 'pointercancel') return;
+      if (cancelled) return;
       const now = Date.now();
       const lt = lastTap.current;
       if (lt && lt.i === d.i && now - lt.t < 350) {
@@ -299,9 +302,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       } else lastTap.current = { i: d.i, t: now };
       return;
     }
-    const dd = { ...(drag ?? { i: d.i, gx: 0, gy: 0 }), x: ev.clientX, y: ev.clientY };
+    const dd: Drag = { i: d.i, gx: grab.current.gx, gy: grab.current.gy, x: ev.clientX, y: ev.clientY };
     setDrag(null);
-    if (ev.type === 'pointercancel') return;
+    if (cancelled) return;
     const g = ghostFor(dd);
     if (g.valid) {
       const at = st.pcs[d.i].at;
@@ -341,7 +344,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     } else if (k === 'f' || k === 'F') {
       pendingFocus.current = i;
       turn(i, 'flip');
-    } else if (k === 'z' || k === 'Z') undo();
+    } else if (k === 'z' || k === 'Z') undo(i);
     else if (k === 'Enter' || k === ' ') {
       if (s.at) {
         pendingFocus.current = i;
@@ -380,26 +383,43 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       }
       return;
     }
-    const plan = planHint(puz, st.pcs);
-    const count = () => {
-      const next = { ...st, hints: st.hints + 1 };
-      setSt(next);
-      onSave(encode(next));
-    };
-    if (plan.kind === 'blocked') {
-      setHint({ stage: 1, plan, text: '置いた板のどれかが、答えへの道をふさいでいるようです。もう一度押すと、その板を示します。' });
-      count();
-    } else if (plan.kind === 'next') {
-      const k = trayIdx.indexOf(plan.piece) + 1;
-      setHint({
-        stage: 1,
-        plan,
-        text: `いまの空きの中で置き場所がいちばん少ないのは、${puz.pieces[plan.piece].length} マスの板（トレイの ${k} 番目）です。置ける場所は ${plan.fits} か所。この板から決めてみましょう。`,
-      });
-      count();
-    } else {
-      setNotice('いまの置き方では、先に進めるかどうか調べきれませんでした。いくつかの板をトレイに戻して、もう一度試してみてください。');
-    }
+    if (thinkingRef.current) return;
+    thinkingRef.current = true;
+    setThinking(true);
+    setNotice('');
+    const base = st.pcs;
+    const tray = trayIdx;
+    // 調べものは重いことがあるので、「調べています」を表示してから始める
+    requestAnimationFrame(() => setTimeout(() => {
+      if (!aliveRef.current) return;
+      const plan = stRef.current.pcs === base ? planHint(puz, base) : null;
+      thinkingRef.current = false;
+      setThinking(false);
+      if (!plan) return;
+      const count = () => {
+        const cur = stRef.current;
+        const next = { ...cur, hints: cur.hints + 1 };
+        setSt(next);
+        onSave(encode(next));
+      };
+      if (plan.kind === 'blocked') {
+        setHint({ stage: 1, plan, text: '置いた板のどれかが、答えへの道をふさいでいるようです。もう一度押すと、その板を示します。' });
+        count();
+      } else if (plan.kind === 'next') {
+        const k = tray.indexOf(plan.piece) + 1;
+        setHint({
+          stage: 1,
+          plan,
+          text: `いまの空きの中で置き場所がいちばん少ないのは、${puz.pieces[plan.piece].length} マスの板（トレイの ${k} 番目）です。置ける場所は ${plan.fits} か所。この板から決めてみましょう。`,
+        });
+        count();
+      } else if (plan.kind === 'stuck') {
+        setNotice('いまの置き方のままでは、残りの板を詰めきれません。置いた板をいくつかトレイに戻してみてください。');
+        count();
+      } else {
+        setNotice('いまの置き方では、先に進めるかどうか調べきれませんでした。いくつかの板をトレイに戻して、もう一度試してみてください。');
+      }
+    }, 0));
   };
 
   // ---------- 描画 ----------
@@ -462,7 +482,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <div class="tools pack-tools">
             <button onClick={() => sel !== null && turn(sel, 'rot')} disabled={sel === null}>回す</button>
             <button onClick={() => sel !== null && turn(sel, 'flip')} disabled={sel === null}>裏返す</button>
-            <button onClick={undo} disabled={!past.length}><StepIcon /> 戻す</button>
+            <button onClick={() => undo()} disabled={!past.length}><StepIcon /> 戻す</button>
             <button onClick={redo} disabled={!future.length}>進む <StepIcon flip /></button>
           </div>
           <div class="pack-tray" role="group" aria-label={`トレイ（残り ${trayIdx.length} 枚）`}>
@@ -490,7 +510,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           </div>
           <p class="pack-guide">板をドラッグして盤へ。タップで選び、「回す」「裏返す」で向きを変えます。</p>
           <div class="row" style={{ justifyContent: 'center' }}>
-            <button class="btn ghost" onClick={askHint}>
+            <button class="btn ghost" onClick={askHint} disabled={thinking}>
               {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.plan.kind === 'blocked' ? 'トレイに戻す' : '置く') : 'ヒント'}
             </button>
             <StartOver
@@ -508,6 +528,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
                   : '光っているマスに、選んだ板が入ります。'}
             </p>
           )}
+          {thinking && <p class="hint" role="status">調べています…</p>}
           {notice && <p class="notice" role="status">{notice}</p>}
           <details class="rules">
             <summary>ルール</summary>

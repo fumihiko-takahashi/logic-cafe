@@ -1,7 +1,8 @@
+import { mulberry32 } from '../src/lib/random';
 import { describe, it, expect } from 'vitest';
 import type { Roast } from '../src/puzzles/types';
 import {
-  canon, cellsAt, countSolutions, fitsAt, generate, initialStates, isSolved, occupancy, orients, planHint, shapeOf, validStates, xf,
+  canon, cellsAt, countSolutions, decodeState, fitsAt, generate, initialStates, isSolved, occupancy, orients, planHint, shapeOf, validStates, xf,
   type Pack, type PieceState,
 } from '../src/puzzles/pack/engine';
 
@@ -128,5 +129,42 @@ describe('pack hints', () => {
     expect(plan).toEqual({ kind: 'blocked', piece: 0 });
     const lifted = found!.map((s, i) => (i === 0 ? { ...s, at: null } : s));
     expect(planHint(p, lifted).kind).toBe('next');
+  });
+});
+
+describe('pack hint budget', () => {
+  it('stays fast on dark puzzles with wrong placements', () => {
+    let worst = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const p = generate('dark', seed);
+      const rng = mulberry32(seed * 7 + 1);
+      const st = initialStates(p);
+      const want = 1 + Math.floor(rng() * 6);
+      for (let n = 0, tries = 0; n < want && tries < 400; tries++) {
+        const i = Math.floor(rng() * p.pieces.length);
+        if (st[i].at) continue;
+        const s: PieceState = { rot: Math.floor(rng() * 4), flip: Math.floor(rng() * 2), at: null };
+        const r = Math.floor(rng() * p.rows), c = Math.floor(rng() * p.cols);
+        if (fitsAt(p, occupancy(p, st, i), shapeOf(p, i, s), r, c)) { st[i] = { ...s, at: [r, c] }; n++; }
+      }
+      const t = performance.now();
+      const h = planHint(p, st);
+      worst = Math.max(worst, performance.now() - t);
+      if (h.kind === 'blocked') expect(st[h.piece].at).not.toBeNull();
+    }
+    expect(worst).toBeLessThan(400);
+  });
+});
+
+describe('pack decode', () => {
+  const p = generate('light', 1);
+  const base = { p: p.pieces.map(() => [0, 0, -1, -1]), hints: 0 };
+  it('accepts a valid save', () => {
+    expect(decodeState(p, base)).not.toBeNull();
+    expect(decodeState(p, { ...base, hints: 3 })?.hints).toBe(3);
+  });
+  it('rejects negative or fractional hints', () => {
+    expect(decodeState(p, { ...base, hints: -1 })).toBeNull();
+    expect(decodeState(p, { ...base, hints: 1.5 })).toBeNull();
   });
 });
