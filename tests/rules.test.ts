@@ -19,6 +19,17 @@ describe('スタンプ', () => {
     expect(c.filled[1][0].puzzleId).toBe('p10');
   });
 
+  it('ヒントを使って解いたときはスタンプなし。あとでヒントなしで解くと、その日に押される', () => {
+    const hinted = { ...rec('a', false, '2026-12-10'), hintsUsed: 2, hintRule: true };
+    expect(stamps([hinted])).toEqual([]);
+    const all = stamps([hinted, rec('b'), { ...rec('a', false, '2026-12-13'), hintRule: true }]);
+    expect(all.map((s) => [s.puzzleId, s.date])).toEqual([['b', '2026-12-12'], ['a', '2026-12-13']]);
+  });
+
+  it('決まりができる前にヒントを使って解いた記録は、スタンプをそのまま残す', () => {
+    expect(stamps([{ ...rec('a'), hintsUsed: 3 }]).map((s) => s.puzzleId)).toEqual(['a']);
+  });
+
   it('本日のブレンドの印を残す', () => {
     expect(stamps([rec('x', true)])[0].daily).toBe(true);
   });
