@@ -1,0 +1,28 @@
+<!-- アムステルダム：運河沿いに並ぶ切妻の家とアーチの橋、手前の運河べりのカフェの席 -->
+<rect class="f c-sky" width="200" height="92"/>
+<path class="o c-brick" d="M0 92V36H10L14 28H24V92Z"/>
+<path class="o c-wall" d="M24 92V30L32 22L40 30V92Z"/>
+<path class="o c-wall2" d="M40 92V38H46V32H52V26H58V32H64V38H68V92Z"/>
+<path class="o c-brick" d="M68 92V30Q80 18 92 30V92Z"/>
+<path class="o c-stone" d="M92 92V40H98V34H112V40H116V92Z"/>
+<path class="o c-green2" d="M116 92V28L128 18L140 28V92Z"/>
+<path class="o c-wall" d="M140 92V36H146V30H160V36H166V92Z"/>
+<path class="o c-brick" d="M166 92V32L178 22L190 32V92Z"/>
+<path class="o c-wall2" d="M190 92V40H200V92Z"/>
+<path class="det" d="M4 44h6M14 44h6M4 58h6M14 58h6M4 72h6M14 72h6M28 40h8M28 54h8M28 68h8M46 44h6M56 44h6M46 58h6M56 58h6M74 40h12M74 54h12M74 68h12M96 48h6M106 48h6M96 62h6M106 62h6M122 38h12M122 52h12M122 66h12M146 44h14M146 58h14M172 40h12M172 54h12M172 68h12"/>
+<path class="pen" d="M32 28V24M128 24V20M178 28V24"/>
+<path class="hatch" d="M20 34V88M62 40V88M112 44V88M162 40V88"/>
+<rect class="f c-water" y="92" width="200" height="30"/>
+<path class="pen" d="M0 92H200"/>
+<path class="o c-brick" d="M56 92V104H64Q64 92 84 92Q104 92 104 104H112V92Z"/>
+<path class="pen" d="M56 88H112M60 88V92M108 88V92M70 88V92M98 88V92"/>
+<path class="hatch" d="M10 104h16M120 102h22M150 110h20M30 114h14"/>
+<path class="o c-wood" d="M0 140V122H200V140Z"/>
+<path class="det" d="M20 128h18M60 132h22M100 128h14"/>
+<ellipse class="o c-white" cx="160" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M160 128V139M152 139H168"/>
+<path class="o c-cream" d="M156 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M163 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="o c-green" d="M180 110h10v14h-10z"/>
+<path class="pen" d="M180 124V139M190 124V139M180 130H192"/>
+<path class="steam" d="M158 114c-2-2 2-4 0-7M162 113c-2-2 2-4 0-6"/>

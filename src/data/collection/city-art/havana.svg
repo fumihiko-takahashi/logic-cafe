@@ -1,0 +1,32 @@
+<!-- ハバナ：ドームの議事堂と色とりどりの古い家並み、海沿いの防波堤、手前に小さなカップ -->
+<rect class="f c-sky" width="200" height="104"/>
+<rect class="o c-stone" x="78" y="48" width="44" height="16"/>
+<path class="o c-stone" d="M84 48Q86 22 100 20Q114 22 116 48Z"/>
+<path class="pen" d="M100 20V12"/>
+<path class="det" d="M90 48Q91 32 100 25M110 48Q109 32 100 25"/>
+<path class="hatch" d="M110 30L114 46"/>
+<path class="o c-pink" d="M0 104V54H30V104Z"/>
+<path class="o c-yellow" d="M30 104V60H62V104Z"/>
+<path class="o c-blue" d="M62 104V64H96V104Z"/>
+<path class="o c-leaf" d="M96 104V62H130V104Z"/>
+<path class="o c-orange" d="M130 104V56H164V104Z"/>
+<path class="o c-wall" d="M164 104V60H200V104Z"/>
+<path class="pen" d="M0 54H30M30 60H62M62 64H96M96 62H130M130 56H164M164 60H200"/>
+<path class="det" d="M6 64v10M14 64v10M22 64v10M36 70v10M46 70v10M56 70v10M68 74v10M78 74v10M88 74v10M102 72v10M112 72v10M122 72v10M136 66v10M146 66v10M156 66v10M170 70v10M182 70v10M192 70v10"/>
+<path class="pen" d="M4 78H26M34 84H58M66 88H92M100 86H126M134 80H160M168 84H196"/>
+<path class="pen" d="M8 104V94Q15 88 22 94V104M40 104V94Q46 88 52 94V104M72 104V94Q79 88 86 94V104M106 104V94Q113 88 120 94V104M140 104V94Q147 88 154 94V104M174 104V94Q181 88 188 94V104"/>
+<rect class="f c-stone2" y="104" width="200" height="10"/>
+<path class="pen" d="M0 104H200M0 114H200"/>
+<rect class="f c-sea" y="114" width="200" height="26"/>
+<path class="hatch" d="M10 122h18M50 128h20M90 120h16M30 134h14"/>
+<path class="o c-white" d="M130 112L126 104H120L118 100H104L102 106L96 108V112Z"/>
+<path class="o c-red" d="M98 112h34v-6c-4 0-6-3-10-3H112c-4 0-6 3-10 3h-4z"/>
+<circle class="o c-dark" cx="104" cy="112" r="3"/>
+<circle class="o c-dark" cx="126" cy="112" r="3"/>
+<path class="o c-white" d="M144 128H196V133H144Z"/>
+<path class="pen" d="M150 133V140M190 133V140"/>
+<ellipse class="o c-cream" cx="166" cy="127" rx="8" ry="1.8"/>
+<path class="o c-cream" d="M161 119h10v4c0 2-2 3.5-5 3.5s-5-1.5-5-3.5z"/>
+<path class="o c-foam" d="M161 119h10Q166 116.5 161 119Z"/>
+<path class="det" d="M171 120c2.4 0 2.4 3-.4 3"/>
+<path class="steam" d="M164 114c-2-2 2-4 0-7M168 113c-2-2 2-4 0-6"/>
