@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import './pack.css';
 import {
   dims, fitsAt, generate, initialStates, isSolved, occupancy, planHint, shapeOf, SIZE, validStates,
@@ -113,7 +113,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const onWinMove = useRef((ev: PointerEvent) => live.current.move(ev)).current;
   const onWinUp = useRef((ev: PointerEvent) => live.current.up(ev)).current;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (pendingFocus.current !== null) {
       const el = rootRef.current?.querySelector<HTMLElement>(`[data-piece="${pendingFocus.current}"]`);
       el?.focus({ preventScroll: true });
