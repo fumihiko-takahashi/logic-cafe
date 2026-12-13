@@ -6,9 +6,9 @@ export const LENGTH: Record<Roast, number> = { light: 3, medium: 4, dark: 5 };
 
 /**
  * 「いま合う候補から 1 つ選んで打つ」だけの戦略で、全ての答えを順に試して数えた平均の手数。
- * 乱数で選ぶ戦略を、桁ごとに 600 回(3 桁は全 720 通り)試して算出した値（scripts なしでテストが検算する）。
+ * 乱数で選ぶ戦略を試して算出した値（3 桁は全 720 通り、4・5 桁は 1500 通りの無作為抽出。実測 5.25 / 5.48 / 5.99、最大 9 手）。
  */
-export const TYPICAL: Record<Roast, number> = { light: 5.5, medium: 6.7, dark: 8.0 };
+export const TYPICAL: Record<Roast, number> = { light: 5.3, medium: 5.5, dark: 6.0 };
 
 export interface Feedback { hit: number; blow: number }
 export interface Row { guess: number[]; hit: number; blow: number }
