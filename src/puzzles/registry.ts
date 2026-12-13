@@ -7,8 +7,25 @@ import { insightGenre } from './insight';
 import { loopGenre } from './loop';
 import { nonogramGenre } from './nonogram';
 import { bridgesGenre } from './bridges';
+import { lampGenre } from './lamp';
+import { guessGenre } from './guess';
+import { cageGenre } from './cage';
+import { sumGenre } from './sum';
+import { magicGenre } from './magic';
+import { packGenre } from './pack';
+import { slideGenre } from './slide';
+import { flipGenre } from './flip';
 
-export const GENRES: Genre[] = [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, deductionGenre, maskedGenre, insightGenre];
+export const GENRES: Genre[] = [
+  // 数字を入れる
+  nanpureGenre, cageGenre, sumGenre, magicGenre,
+  // 線を引く・塗る・置く
+  loopGenre, nonogramGenre, bridgesGenre, lampGenre,
+  // 動かす・試す
+  packGenre, slideGenre, flipGenre, guessGenre,
+  // 読んで考える
+  deductionGenre, maskedGenre, insightGenre,
+];
 
 export function getGenre(id: string): Genre | undefined {
   return GENRES.find((g) => g.id === id);

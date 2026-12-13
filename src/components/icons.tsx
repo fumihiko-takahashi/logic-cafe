@@ -97,6 +97,61 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <circle cx="18.5" cy="30" r="3.2" />
       <path d="M21.7 17.4h5.1M21.7 19.6h5.1M18.5 21.7v5.1" stroke-width="1.4" />
     </g>
+  ) : genre === 'lamp' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none" />
+      <path d="M24 16.5v2.6M24 28.9v2.6M16.5 24h2.6M28.9 24h2.6M18.7 18.7l1.8 1.8M27.5 27.5l1.8 1.8M29.3 18.7l-1.8 1.8M20.5 27.5l-1.8 1.8" />
+    </g>
+  ) : genre === 'guess' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <rect x="15.5" y="18.5" width="5" height="7" rx="1" />
+      <rect x="21.5" y="18.5" width="5" height="7" rx="1" />
+      <rect x="27.5" y="18.5" width="5" height="7" rx="1" />
+      <circle cx="18" cy="29.5" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="24" cy="29.5" r="1.3" />
+    </g>
+  ) : genre === 'cage' ? (
+    <g fill="none" stroke="currentColor">
+      <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" stroke-width="0.9" />
+      <path d="M17 17h9.3v4.7h-4.6v4.6H17z" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M18.6 19.3h2.2M19.7 18.2v2.2" stroke-width="1" />
+    </g>
+  ) : genre === 'sum' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M17 17h14v14H17zM24 17v14M17 24h14" />
+      <path d="M17 17l7 7" stroke-width="1.2" />
+      <path d="M24 17h7v7h-7zM17 24h7v7h-7z" fill="currentColor" stroke="none" opacity="0.18" />
+    </g>
+  ) : genre === 'magic' ? (
+    <g fill="none" stroke="currentColor">
+      <path d="M17 17h14v14H17zM21.7 17v14M26.3 17v14M17 21.7h14M17 26.3h14" stroke-width="1.2" />
+      <path d="M17 17l14 14M31 17L17 31" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+  ) : genre === 'pack' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M17 17h14v14H17z" stroke-width="1" />
+      <path d="M17 17h9.3v4.7h-4.6v9.3H17z" fill="currentColor" fill-opacity="0.25" />
+      <path d="M26.3 17H31v9.3h-4.7z" />
+      <path d="M21.7 26.3H31V31h-9.3z" />
+    </g>
+  ) : genre === 'slide' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M16.5 15.5h15v17h-5M21.5 32.5h-5v-17" />
+      <rect x="19" y="18" width="10" height="9" rx="1.2" fill="currentColor" fill-opacity="0.25" />
+      <path d="M24 28.5v4M22.4 31.2l1.6 1.6 1.6-1.6" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+  ) : genre === 'flip' ? (
+    <g stroke="currentColor" stroke-width="1.2">
+      <rect x="17" y="17" width="4.2" height="4.2" fill="currentColor" />
+      <rect x="21.9" y="17" width="4.2" height="4.2" fill="none" />
+      <rect x="26.8" y="17" width="4.2" height="4.2" fill="currentColor" />
+      <rect x="17" y="21.9" width="4.2" height="4.2" fill="none" />
+      <rect x="21.9" y="21.9" width="4.2" height="4.2" fill="currentColor" />
+      <rect x="26.8" y="21.9" width="4.2" height="4.2" fill="none" />
+      <rect x="17" y="26.8" width="4.2" height="4.2" fill="currentColor" />
+      <rect x="21.9" y="26.8" width="4.2" height="4.2" fill="none" />
+      <rect x="26.8" y="26.8" width="4.2" height="4.2" fill="currentColor" />
+    </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />
