@@ -376,6 +376,7 @@
     "roast": "dark",
     "estMinutes": 10,
     "question": "縦横 4 個ずつ、合わせて 16 個の点が等間隔に並んでいます。点を結んで作れる正方形は、傾いたものも含めて全部で何個あるでしょう？ 頂点は、必ず点の上にあるものとします。",
+    "figure": { "type": "dots", "n": 4 },
     "answerType": "number",
     "answer": "20",
     "hints": [

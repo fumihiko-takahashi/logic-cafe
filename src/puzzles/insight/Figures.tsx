@@ -2,6 +2,7 @@ import { DIGIT_SEGS, type Seg } from './matchsticks';
 
 export type Figure =
   | { type: 'grid'; n: number }
+  | { type: 'dots'; n: number }
   | { type: 'triangle' }
   | { type: 'match'; expr: string }
   | { type: 'clock'; h: number; m: number };
@@ -17,6 +18,18 @@ function Grid({ n }: { n: number }) {
           <line x1={0} y1={i * s} x2={180} y2={i * s} {...pen} />
           <line x1={i * s} y1={0} x2={i * s} y2={180} {...pen} />
         </g>
+      ))}
+    </svg>
+  );
+}
+
+/** 等間隔に並んだ点（n×n） */
+function Dots({ n }: { n: number }) {
+  const s = 180 / (n - 1);
+  return (
+    <svg viewBox="-14 -14 208 208" class="figure" role="img" aria-label={`縦横 ${n} 個ずつ並んだ点`}>
+      {Array.from({ length: n * n }, (_, i) => (
+        <circle key={i} cx={(i % n) * s} cy={Math.floor(i / n) * s} r="4.5" fill="var(--ink)" />
       ))}
     </svg>
   );
@@ -57,7 +70,7 @@ function Clock({ h, m }: { h: number; m: number }) {
 }
 
 // マッチ棒 1 本の位置（数字 1 文字は幅 40・高さ 70 の枠）
-const SEG_POS: Record<Seg, [number, number, number, number]> = {
+export const SEG_POS: Record<Seg, [number, number, number, number]> = {
   a: [6, 3, 34, 3], b: [37, 6, 37, 32], c: [37, 38, 37, 64], d: [6, 67, 34, 67], e: [3, 38, 3, 64], f: [3, 6, 3, 32], g: [6, 35, 34, 35],
 };
 
@@ -98,6 +111,7 @@ function Match({ expr }: { expr: string }) {
 export function FigureView({ f }: { f: Figure }) {
   switch (f.type) {
     case 'grid': return <Grid n={f.n} />;
+    case 'dots': return <Dots n={f.n} />;
     case 'triangle': return <Triangle />;
     case 'clock': return <Clock h={f.h} m={f.m} />;
     case 'match': return <Match expr={f.expr} />;

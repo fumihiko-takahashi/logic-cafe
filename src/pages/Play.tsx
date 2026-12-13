@@ -3,10 +3,12 @@ import { getData, isSolved, markSeen, recordSolve, saveProgress, useData } from 
 import { link, navigate } from '../app/router';
 import { genreOfPuzzle, nextPuzzleId } from '../puzzles/registry';
 import { Back, RoastBadge, StampSlot } from '../components/parts';
-import { GenreIcon } from '../components/icons';
+import { GenreIcon, MemoIcon } from '../components/icons';
 import { STAMPS_PER_CARD } from '../progress/rules';
 import type { Genre, PuzzleMeta, SolvedResult } from '../puzzles/types';
 import { NotFound } from './NotFound';
+import { MemoPad } from '../components/MemoPad';
+import { saveMemo } from '../store/memo';
 import { useProgress } from '../progress/useProgress';
 import { SERIES_NAME, cardName, seriesOf } from '../collection/data';
 import { playCup, playPage } from '../lib/sound';
@@ -25,12 +27,14 @@ export function Play({ id, daily = false }: { id: string; daily?: boolean }) {
 function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; genre: Genre; meta: PuzzleMeta }) {
   const d = useData();
   const [done, setDone] = useState<Done | null>(null);
+  const [memo, setMemo] = useState(false);
   const solvedBefore = isSolved(d, id);
 
   const onSolved = (r: SolvedResult) => {
     const stamped = !isSolved(getData(), id);
     recordSolve({ puzzleId: id, genre: genre.id, roast: meta.roast, hintsUsed: r.hintsUsed, daily });
     setDone({ ...r, stamped });
+    saveMemo(id, []); // 解き終えたら、その問題のメモ帳は消す（容量を使わないように）
     playCup();
   };
 
@@ -66,6 +70,9 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
         <div class="row">
           <RoastBadge roast={meta.roast} />
           {solvedBefore && !done && <span class="status solved">解いたことがある問題です（スタンプは初回のみ）</span>}
+          <button class="memo-toggle" aria-expanded={memo} onClick={() => setMemo((m) => !m)}>
+            <MemoIcon /> メモ帳
+          </button>
         </div>
       </header>
 
@@ -82,6 +89,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
         <section class="card solved" aria-live="polite">
           <h2>お見事です</h2>
           {done.explanation && <p class="explain">{done.explanation}</p>}
+          {done.explanationFigure && <div class="explain-figure">{done.explanationFigure}</div>}
           {done.stamped && latest ? (
             <div class="stamp-line">
               <StampSlot stamp={latest} fresh />
@@ -118,6 +126,7 @@ function PlayPuzzle({ id, daily, genre, meta }: { id: string; daily: boolean; ge
           </div>
         </section>
       )}
+      <MemoPad id={id} open={memo} solved={done !== null} onClose={() => setMemo(false)} />
     </div>
   );
 }

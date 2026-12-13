@@ -1,3 +1,4 @@
+import type { VNode } from 'preact';
 import type { ComponentType } from 'preact';
 
 export type Roast = 'light' | 'medium' | 'dark';
@@ -25,6 +26,8 @@ export interface PuzzleMeta {
 export interface SolvedResult {
   hintsUsed: number;
   explanation?: string;
+  /** 解説に添える図（あれば、解説の文の下に出す） */
+  explanationFigure?: VNode;
 }
 
 /** 各ジャンルのプレイ画面が受け取るもの */

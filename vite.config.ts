@@ -13,7 +13,9 @@ export default defineConfig(({ mode }) => {
       // ホーム画面に追加でき、一度開けば電波のない所でも遊べるようにする（動作確認版では使わない）
       !artifact &&
         VitePWA({
-          registerType: 'autoUpdate',
+          // 新しい版への切り替えは src/app/sw.ts で、遊んでいる最中を避けて行う
+          registerType: 'prompt',
+          injectRegister: false,
           includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
           manifest: {
             name: 'Logic Cafe Travel',

@@ -48,6 +48,16 @@ export function StepIcon({ flip = false }: { flip?: boolean }) {
   );
 }
 
+/** メモ帳（鉛筆） */
+export function MemoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ verticalAlign: '-3px' }}>
+      <path d="M4 20l1-4L16 5l3 3L8 19z" {...line} />
+      <path d="M14 7l3 3" {...line} />
+    </svg>
+  );
+}
+
 /** 難しさを表すコーヒー豆の数 */
 export function Bean({ filled }: { filled: boolean }) {
   return (
