@@ -572,7 +572,7 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
   .steam-cup .wisp { animation: none; opacity: 0.5; stroke-dashoffset: 0; }
 }
 
-/* 埋まったスタンプカードの束（右にスライドして過去のカードを見る） */
+/* 埋まったスタンプカードの束（左にスライドして過去のカードを見る） */
 .stampdeck { max-width: 460px; }
 .stampdeck .deck {
   display: grid; position: relative;
