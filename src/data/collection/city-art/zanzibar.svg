@@ -1,4 +1,4 @@
-<!-- ザンジバル：ストーン・タウンの彫刻をほどこした木の扉と、海に浮かぶ帆船、手前に真ちゅうのコーヒーポット -->
+<!-- ザンジバル：ストーン・タウンの彫刻をほどこした木の扉と、海に浮かぶ帆船、手前に炭火で温めたコーヒーポット -->
 <rect class="f c-sky" width="200" height="120"/>
 <rect class="f c-sea" x="90" y="94" width="110" height="26"/>
 <path class="pen" d="M90 94H200"/>
@@ -17,8 +17,8 @@
 <rect class="f c-stone2" y="120" width="200" height="20"/>
 <path class="pen" d="M0 120H200"/>
 <path class="hatch" d="M10 128h14M80 134h16"/>
-<path class="o c-gold" d="M150 134Q144 124 152 120L154 112H160L162 120Q170 124 164 134Z"/>
-<path class="o c-gold" d="M153 112Q157 104 161 112Z"/>
+<path class="o c-metal" d="M150 134Q144 124 152 120L154 112H160L162 120Q170 124 164 134Z"/>
+<path class="o c-metal" d="M153 112Q157 104 161 112Z"/>
 <path class="pen" d="M151 122Q142 118 140 110"/>
 <path class="o c-cream" d="M172 134L171 128H179L178 134Z"/>
 <path class="o c-cream" d="M182 134L181 128H189L188 134Z"/>
