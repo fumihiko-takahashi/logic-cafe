@@ -106,5 +106,14 @@
   {"id":"belize-toledo","name":"ベリーズ トレド","origin":"ベリーズ","genre":"flip","roast":"medium","tier":20,"label":"TOLEDO","accent":"blue","note":"ヘーゼルナッツのような香りと、穏やかな甘さが感じられます。中央アメリカ南東部のトレド地区で、森林に囲まれた小さな農園が育てています。"},
   {"id":"uganda-bugisu","name":"ウガンダ ブギス","origin":"ウガンダ","genre":"flip","roast":"dark","tier":3,"label":"BUGISU","accent":"choco","note":"カカオのような香りと、しっかりしたコクが感じられます。マウント・エルゴンの斜面、ブギス地方の高地で、小規模な農家が丁寧に育てています。"},
   {"id":"venezuela-merida","name":"ベネズエラ メリダ","origin":"ベネズエラ","genre":"flip","roast":"dark","tier":10,"label":"MERIDA","accent":"copper","note":"ナッツやチョコレートのような香りと、どっしりとした甘さがあります。アンデス山脈北部のメリダ州の高地で、山の斜面の農園が育てています。"},
-  {"id":"india-araku","name":"インド アラク","origin":"インド","genre":"flip","roast":"dark","tier":20,"label":"ARAKU","accent":"blue","note":"ダークチョコレートのような甘さと、どっしりとした苦みがあります。東部アンドラ・プラデシュ州のアラク渓谷で、森の中の農園が育てています。"}
+  {"id":"india-araku","name":"インド アラク","origin":"インド","genre":"flip","roast":"dark","tier":20,"label":"ARAKU","accent":"blue","note":"ダークチョコレートのような甘さと、どっしりとした苦みがあります。東部アンドラ・プラデシュ州のアラク渓谷で、森の中の農園が育てています。"},
+  {"id":"ethiopia-gedeb","name":"エチオピア ゲデブ","origin":"エチオピア","genre":"jug","roast":"light","tier":3,"label":"GEDEB","accent":"yellow","note":"ジャスミンのような花の香りと、レモンのような明るい酸味があります。イルガチェフェの南にあるゲデブ地区の高地で、小さな農家が育てた実を集めて精製しています。"},
+  {"id":"rwanda-huye","name":"ルワンダ フイエ","origin":"ルワンダ","genre":"jug","roast":"light","tier":10,"label":"HUYE","accent":"berry","note":"赤いベリーのような甘酸っぱさと、紅茶のような軽やかさがあります。南部フイエ山の斜面で、小規模な農家が手摘みで収穫しています。"},
+  {"id":"burundi-kayanza","name":"ブルンジ カヤンザ","origin":"ブルンジ","genre":"jug","roast":"light","tier":20,"label":"KAYANZA","accent":"orange","note":"オレンジのような果実味と、黒糖のような甘さが感じられます。北部のカヤンザ県の高地で、丘ごとに小さな農家が栽培しています。"},
+  {"id":"guatemala-coban","name":"グアテマラ コバン","origin":"グアテマラ","genre":"jug","roast":"medium","tier":3,"label":"COBAN","accent":"green","note":"ナッツのような香ばしさと、なめらかな甘さがあります。雨と霧の多いコバン地方の山あいで、森の木陰を生かして育てられています。"},
+  {"id":"el-salvador-santa-ana","name":"エルサルバドル サンタアナ","origin":"エルサルバドル","genre":"jug","roast":"medium","tier":10,"label":"SANTA ANA","accent":"gold","note":"キャラメルのような甘さと、やわらかな酸味が調和しています。西部のサンタアナ火山の斜面で、火山性の土壌を生かして栽培されています。"},
+  {"id":"honduras-copan","name":"ホンジュラス コパン","origin":"ホンジュラス","genre":"jug","roast":"medium","tier":20,"label":"COPAN","accent":"choco","note":"ミルクチョコレートのような甘さと、まろやかなコクがあります。西部のコパン県の山間部で、マヤ遺跡に近い農園が丁寧に育てています。"},
+  {"id":"mexico-veracruz","name":"メキシコ ベラクルス","origin":"メキシコ","genre":"jug","roast":"dark","tier":3,"label":"VERACRUZ","accent":"copper","note":"ローストナッツのような香りと、しっかりとした苦みがあります。メキシコ湾に面したベラクルス州の山あいで、古くからコーヒーが栽培されています。"},
+  {"id":"dominican-barahona","name":"ドミニカ共和国 バラオナ","origin":"ドミニカ共和国","genre":"jug","roast":"dark","tier":10,"label":"BARAHONA","accent":"dark","note":"ダークチョコレートのような甘さと、重みのあるコクが特徴です。南西部のバラオナ州の山地で、海からの風を受ける斜面の農園が育てています。"},
+  {"id":"vietnam-son-la","name":"ベトナム ソンラ","origin":"ベトナム","genre":"jug","roast":"dark","tier":20,"label":"SON LA","accent":"red","note":"黒糖やカカオのような香りと、どっしりとした苦みがあります。北西部のソンラ省の高原で、少数民族の農家がアラビカ種を育てています。"}
 ]
