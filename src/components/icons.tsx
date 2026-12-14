@@ -183,6 +183,39 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <rect x="25.5" y="17" width="8" height="11" rx="1.2" transform="rotate(8 29.5 22.5)" fill="currentColor" fill-opacity="0.25" />
       <path d="M24 30v4M22 32h4" stroke-linecap="round" />
     </g>
+  ) : genre === 'rect' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M15 15h18v18H15zM21 15v18M27 15v18M15 21h18M15 27h18" />
+      <rect x="21" y="15" width="12" height="12" fill="currentColor" fill-opacity="0.25" stroke-width="2" />
+    </g>
+  ) : genre === 'eqguess' ? (
+    <g stroke="currentColor" stroke-width="1.2">
+      <rect x="13.5" y="19.5" width="6" height="9" rx="1" fill="currentColor" />
+      <rect x="21" y="19.5" width="6" height="9" rx="1" fill="currentColor" fill-opacity="0.35" />
+      <rect x="28.5" y="19.5" width="6" height="9" rx="1" fill="none" />
+      <path d="M30 23h3M30 25h3" stroke-linecap="round" />
+    </g>
+  ) : genre === 'link' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 18v8h14v-8" />
+      <circle cx="17" cy="17" r="2.6" fill="currentColor" stroke="none" />
+      <circle cx="31" cy="17" r="2.6" fill="currentColor" stroke="none" />
+      <path d="M17 31h14" stroke-width="1.2" stroke-dasharray="1.5 2" />
+    </g>
+  ) : genre === 'gomoku' ? (
+    <g stroke="currentColor" stroke-width="0.9">
+      <path d="M15 18h18M15 24h18M15 30h18M18 15v18M24 15v18M30 15v18" fill="none" />
+      <circle cx="18" cy="30" r="2.6" fill="currentColor" />
+      <circle cx="24" cy="24" r="2.6" fill="currentColor" />
+      <circle cx="30" cy="18" r="2.6" fill="currentColor" />
+      <circle cx="30" cy="30" r="2.6" fill="var(--surface, #fff)" />
+    </g>
+  ) : genre === 'rule' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M20.5 20a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v1" />
+      <circle cx="24" cy="30.5" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M14.5 17.5v13M33.5 17.5v13" stroke-width="1.2" />
+    </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />

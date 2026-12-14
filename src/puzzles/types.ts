@@ -6,11 +6,13 @@ export type Roast = 'light' | 'medium' | 'dark';
 export type GenreId =
   | 'nanpure' | 'deduction' | 'masked' | 'insight' | 'loop' | 'nonogram' | 'bridges'
   | 'lamp' | 'guess' | 'pack' | 'slide' | 'flip' | 'jug' | 'balance' | 'skyline'
-  | 'trio' | 'hexsum' | 'cards';
+  | 'trio' | 'hexsum' | 'cards'
+  | 'rect' | 'eqguess' | 'link' | 'gomoku' | 'rule';
 export const GENRE_IDS: readonly GenreId[] = [
   'nanpure', 'deduction', 'masked', 'insight', 'loop', 'nonogram', 'bridges',
   'lamp', 'guess', 'pack', 'slide', 'flip', 'jug', 'balance', 'skyline',
   'trio', 'hexsum', 'cards',
+  'rect', 'eqguess', 'link', 'gomoku', 'rule',
 ];
 
 /** ヒントを使える最大回数 */
