@@ -3,7 +3,7 @@ import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import {
   ballCount, bestPlan, candsAfter, decided, generate, kindsOf, planToBalls, respond, validPlacement,
-  type BalancePuzzle, type Cand, type Kinds, type Plan, type Result, type Weighing,
+  initialCands, type BalancePuzzle, type Cand, type Kinds, type Plan, type Result, type Weighing,
 } from './engine';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
@@ -12,9 +12,9 @@ import './balance.css';
 const EST: Record<Roast, number> = { light: 3, medium: 8, dark: 15 };
 
 const NOTE: Record<Roast, string> = {
-  light: '玉 7〜9 個、天秤 2 回。重い玉が 1 つ混じっています。',
-  medium: '玉 10〜13 個、天秤 3 回。重いか軽いかは分かりません。違う玉を当てます。',
-  dark: '玉 10〜13 個、天秤 3 回。違う玉と、それが重いか軽いかを当てます。',
+  light: '玉 3〜18 個、天秤 1〜2 回。重い玉と分かっている問題や、1 回目の結果がもう分かっている問題など、いろいろな形で出ます。',
+  medium: '天秤 2〜3 回。重いか軽いか分からない玉を探します。1 回目の結果から考え始める問題も出ます。',
+  dark: '天秤 3 回。違う玉と、それが重いか軽いかまで当てます。玉が 20 個近くになる問題も出ます。',
 };
 
 const ids = seededId('balance');
@@ -23,7 +23,7 @@ function meta(id: string): PuzzleMeta | undefined {
   const p = ids.parse(id);
   if (!p) return undefined;
   const pz = generate(p.roast, p.seed);
-  return { id, genre: 'balance', title: `玉 ${pz.n} 個・${pz.k} 回 ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] };
+  return { id, genre: 'balance', title: `玉 ${pz.n} 個・${pz.pre.length ? 'あと ' : ''}${pz.k} 回 ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] };
 }
 
 /** 玉の置き場所：0 = 外、1 = 左の皿、2 = 右の皿 */
@@ -90,16 +90,19 @@ function planText(plan: Plan): string {
 }
 
 function explain(p: BalancePuzzle, used: number): string {
-  const head = `${used} 回量って、答えにたどり着きました。`;
-  if (p.mode === 'heavy')
-    return head + `天秤は 1 回で「左が重い・つり合う・右が重い」の 3 通りに分かれます。${p.k} 回なら 3 × 3 = 9 通りまで見分けられるので、玉を 3 つの組に分けて、2 組を量るのが近道です。`;
-  const total = p.n * 2;
-  return (
-    head +
-    `重いか軽いか分からないので、はじめの候補は「どの玉か × 重いか軽いか」の ${total} 通りです。天秤 3 回で見分けられるのは 3 × 3 × 3 = 27 通りまで。` +
-    'つり合った玉は本物と分かるので、次の量りで「重さの基準」として使えます。傾いたときは、皿の上の玉が「重いかも」「軽いかも」に分かれ、候補が一気に減ります。' +
-    (p.mode === 'both' && p.ref ? '13 個では、本物の玉が 1 つないと最初の量り方がうまく分けられません。' : '')
-  );
+  const start = initialCands(p).length;
+  const cap = 3 ** p.k;
+  const head = `${used} 回量って、答えにたどり着きました。天秤は 1 回で「左が重い・つり合う・右が重い」の 3 通りに分かれるので、${p.k} 回なら ${cap} 通りまで見分けられます。`;
+  const from = p.pre.length
+    ? `最初に分かっていた結果から、候補は ${start} 通りに絞れていました。`
+    : p.mode === 'heavy'
+      ? `はじめの候補は ${start} 通り（どの玉が重いか）です。`
+      : `重いか軽いか分からないので、はじめの候補は「どの玉か × 重いか軽いか」の ${start} 通りです。`;
+  const tip =
+    p.mode === 'heavy'
+      ? '候補の玉を 3 つの組に分け、2 組を量ると、どの結果でも候補が 3 分の 1 に減ります。'
+      : 'つり合った玉は本物と分かり、次の量りで「重さの基準」に使えます。「重いかも」の玉と「軽いかも」の玉を同じ皿に混ぜると、どちらに傾いても候補を分けられます。';
+  return head + from + tip;
 }
 
 interface Hint {
@@ -308,6 +311,16 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         {p.mode === 'heavy' ? '重い玉が 1 つ混じっています' : '重さの違う玉が 1 つ混じっています（重いか軽いかは分かりません）'}
         <span class="bal-left">天秤はあと <b>{left}</b> 回</span>
       </p>
+      {p.pre.length > 0 && (
+        <div class="bal-pre">
+          <p class="bal-pre-head">はじめに一度、量ってあります</p>
+          {p.pre.map((w, i) => (
+            <p key={i} class="bal-pre-row">
+              左 {list(w.l, p)} ／ 右 {list(w.r, p)} → <b>{RES_TEXT[w.res]}</b>
+            </p>
+          ))}
+        </div>
+      )}
       <Scale p={p} l={L} r={R} tilt={tilt} />
       {tilt !== null && <p class="bal-result" role="status">{RES_TEXT[tilt]}</p>}
 
@@ -410,6 +423,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         <details class="rules">
           <summary>ルール</summary>
           <ul class="plain">
+            {p.pre.length > 0 && <li>この問題は、はじめに一度量った結果が分かっています。その結果から考え始めます（量れる回数には数えません）。</li>}
             <li>見た目が同じ玉の中に、重さの違う玉が 1 つだけあります。{p.mode === 'heavy' ? 'その玉はほかより重いと分かっています。' : 'ほかより重いか軽いかは分かりません。'}</li>
             <li>玉を左右の皿に同じ数ずつのせて「量る」を押すと、どちらが重いか（またはつり合うか）が分かります。量れるのは {p.k} 回までです。</li>
             {p.ref && <li>「本物」の玉は、重さが正しいと分かっている玉です。基準として皿にのせられます。</li>}

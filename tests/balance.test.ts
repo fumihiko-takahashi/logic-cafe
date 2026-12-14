@@ -29,7 +29,7 @@ function playOut(p: BalancePuzzle, answer: (ws: Weighing[], l: number[], r: numb
 
 describe('balance puzzles', () => {
   it.each(roasts)('%s: every variant is solvable in k weighings but not in k-1', (roast) => {
-    for (let s = 0; s < 8; s++) {
+    for (let s = 0; s < 60; s++) {
       const p = generate(roast, s);
       expect(solvable(p, initialCands(p), p.k)).toBe(true);
       expect(solvable(p, initialCands(p), p.k - 1)).toBe(false);
@@ -45,7 +45,7 @@ describe('balance puzzles', () => {
     expect(bestPlan('heavy', { u: 0, h: 10, l: 0, g: 0 }, 2)).toBeNull();
   });
   it.each(roasts)('%s: following the hints finds every possible answer', (roast) => {
-    for (let s = 0; s < 4; s++) {
+    for (let s = 0; s < 20; s++) {
       const p = generate(roast, s);
       for (const truth of initialCands(p)) {
         const ws = playOut(p, (_ws, l, r) => resultFor(truth, l, r));
@@ -63,8 +63,7 @@ describe('balance puzzles', () => {
     }
   });
   it('the adversary punishes a poor first weighing', () => {
-    const p = generate('dark', 2); // 12 個、重いか軽いかも当てる
-    expect(p.n).toBe(12);
+    const p: BalancePuzzle = { n: 12, ref: false, k: 3, mode: 'both', pre: [] };
     const ws: Weighing[] = [{ l: [0], r: [1], res: respond(p, 5, [], [0], [1]) }];
     expect(ws[0].res).toBe(0);
     expect(solvable(p, candsAfter(p, ws), 2)).toBe(false);
@@ -81,8 +80,7 @@ describe('balance puzzles', () => {
     }
   });
   it('reference ball is only for dark and is never a candidate', () => {
-    const p = generate('dark', 3);
-    expect(p.ref).toBe(true);
+    const p: BalancePuzzle = { n: 13, ref: true, k: 3, mode: 'both', pre: [] };
     expect(ballCount(p)).toBe(14);
     expect(initialCands(p).every((c) => c.ball < p.n)).toBe(true);
     expect(validPlacement(p, [13, 0], [1, 2])).toBe(true);
@@ -90,9 +88,40 @@ describe('balance puzzles', () => {
     expect(validPlacement(p, [0], [0])).toBe(false);
   });
   it('decided: ball mode needs only the ball', () => {
-    const p = generate('medium', 0);
+    const p: BalancePuzzle = { n: 12, ref: false, k: 3, mode: 'ball', pre: [] };
     expect(decided(p, [{ ball: 3, dir: 1 }, { ball: 3, dir: -1 }])?.ball).toBe(3);
-    const q = generate('dark', 0);
+    const q: BalancePuzzle = { ...p, mode: 'both' };
     expect(decided(q, [{ ball: 3, dir: 1 }, { ball: 3, dir: -1 }])).toBeNull();
+  });
+
+  it.each(roasts)('%s: seeds give many different starting positions', (roast) => {
+    const seen = new Set<string>();
+    for (let s = 0; s < 200; s++) {
+      const p = generate(roast, s);
+      const k = kinds(p, initialCands(p));
+      seen.add(`${p.mode} ${p.n} ${p.ref} ${p.k} ${p.pre.length} ${k.u} ${k.h} ${k.l} ${k.g}`);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(30);
+  });
+  it('a given first result narrows the candidates and is consistent', () => {
+    let withPre = 0;
+    for (let s = 0; s < 100; s++) {
+      const p = generate('light', s);
+      if (!p.pre.length) continue;
+      withPre++;
+      const full = initialCands({ ...p, pre: [] }).length;
+      expect(initialCands(p).length).toBeGreaterThan(0);
+      expect(initialCands(p).length).toBeLessThan(full);
+      expect(validPlacement(p, p.pre[0].l, p.pre[0].r)).toBe(true);
+      expect(decided(p, initialCands(p))).toBeNull();
+    }
+    expect(withPre).toBeGreaterThan(10);
+  });
+  it('generates quickly', () => {
+    for (const roast of roasts) {
+      const t = performance.now();
+      for (let s = 0; s < 100; s++) generate(roast, s);
+      expect((performance.now() - t) / 100).toBeLessThan(50);
+    }
   });
 });
