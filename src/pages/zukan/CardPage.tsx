@@ -33,7 +33,7 @@ export function CardPage({ id }: { id: string }) {
   return (
     <div class="page">
       <Back to={backTo}>{backLabel}</Back>
-      <article class={`card zdetail ${series}`}>
+      <article class={`card zdetail zdetail-${series}`}>
         <Art markup={artOf(id)} wide={series === 'city'} label={title} />
         <p class="kicker">{SERIES_NAME[series]}</p>
         <h1>{title}</h1>
