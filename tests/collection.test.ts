@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BEANS, BEAN_TIERS, CITIES, HOME, MENUS, REGIONS, SERIES_ROUTE, beanTotal, cardDetail, menuById } from '../src/collection/data';
-import { collectionState, genreProgress, pickMenu, tripCandidates } from '../src/progress/collection';
+import { arrivalMenus, collectionState, genreProgress, pickMenu, tripCandidates } from '../src/progress/collection';
 import { stamps } from '../src/progress/rules';
 import { GENRES, RETIRED } from '../src/puzzles/registry';
 import type { SolveRecord } from '../src/store/storage';
@@ -70,6 +70,16 @@ describe('図鑑のデータ', () => {
 });
 
 describe('世界の街', () => {
+  it('行き先を選んだときに、待っていたメニューを受け取る', () => {
+    // 15 個：1 枚目の 5 個目（日本）と、2 枚目の 5 個目（行き先を選ぶまで待つ）
+    expect(state(15).menusWaiting).toBe(1);
+    const got = arrivalMenus(stamps(solves(15)), [], 'vienna');
+    expect(got).toHaveLength(1);
+    expect(menuById.get(got[0])!.region).toBe('austria');
+    // 待っている分がなければ、何も受け取らない
+    expect(arrivalMenus(stamps(solves(10)), [], 'vienna')).toEqual([]);
+  });
+
   it('スタンプカードが埋まるまでは旅に出られない', () => {
     expect(state(9).tickets).toBe(0);
     expect(state(10).tickets).toBe(1);

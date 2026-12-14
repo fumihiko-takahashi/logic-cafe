@@ -132,6 +132,12 @@ export function collectionState(all: Stamp[], journey: string[]): CollectionStat
   };
 }
 
+/** 行き先に cityId を選んだときに受け取るメニュー（行き先を選ぶまで待っていた分） */
+export function arrivalMenus(all: Stamp[], journey: string[], cityId: string): string[] {
+  const before = new Set(collectionState(all, journey).menus.map((m) => m.id));
+  return collectionState(all, [...journey, cityId]).menus.map((m) => m.id).filter((id) => !before.has(id));
+}
+
 /** その地域で次に手に入るメニュー。集め終えていたら近い地域から */
 export function pickMenu(region: string, have: Set<string>): string | null {
   const origin = regionById.get(region);

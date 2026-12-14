@@ -367,9 +367,10 @@ textarea {
 }
 
 /* コーヒー図鑑：答え合わせ画面 */
-.solved .got-card { margin: 0; }
-.solved .got-card a { color: var(--accent); font-weight: 500; text-decoration: none; }
-.solved .got-card a:hover { text-decoration: underline; }
+.solved .got-card, .arrival-got .got-card { margin: 0; }
+.solved .got-card a, .arrival-got .got-card a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.solved .got-card a:hover, .arrival-got .got-card a:hover { text-decoration: underline; }
+.arrival-got { display: grid; gap: 8px; }
 ul.plain, ol.flow { margin: 10px 0; display: grid; gap: 6px; }
 ul.plain { padding-left: 1.2em; }
 ol.flow { padding-left: 1.4em; }

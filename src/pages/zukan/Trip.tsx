@@ -1,18 +1,19 @@
 import { useRef, useState } from 'preact/hooks';
-import { travelTo } from '../../store/store';
+import { getData, travelTo } from '../../store/store';
 import { navigate } from '../../app/router';
 import { Back } from '../../components/parts';
 import { cityById } from '../../collection/data';
-import { tripCandidates, unvisitedCities } from '../../progress/collection';
+import { arrivalMenus, tripCandidates, unvisitedCities } from '../../progress/collection';
 import { STAMPS_PER_CARD } from '../../progress/rules';
 import { useProgress } from '../../progress/useProgress';
 import { distanceKm } from '../../lib/geo';
 import { playPage } from '../../lib/sound';
 import { WorldMap, areaOfCity } from './WorldMap';
+import { setArrival } from './arrival';
 
 /** 次の行き先を選ぶ */
 export function Trip() {
-  const { coll: state, card } = useProgress();
+  const { coll: state, card, all } = useProgress();
   const stampsOnCard = card.current.length;
   const [free, setFree] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -46,6 +47,7 @@ export function Trip() {
   const sel = selected ? cityById.get(selected) : null;
   const go = () => {
     if (!sel) return;
+    setArrival(sel.id, arrivalMenus(all, getData().journey, sel.id));
     travelTo(sel.id);
     playPage();
     navigate(`zukan/card/${sel.id}`);
