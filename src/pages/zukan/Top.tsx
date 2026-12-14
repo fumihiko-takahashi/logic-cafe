@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { link, navigate } from '../../app/router';
 import { Back } from '../../components/parts';
-import { BEANS, BEAN_TIERS, CITIES, MENUS, SERIES_NAME, cityById } from '../../collection/data';
+import { BEAN_TIERS, beanTotal, CITIES, MENUS, SERIES_NAME, cityById } from '../../collection/data';
 import { MENU_STAMP } from '../../progress/collection';
 import { WorldMap, areaOfCity } from './WorldMap';
 import { useCollection, useUnseen } from './hooks';
@@ -46,7 +46,7 @@ export function Top() {
             sub="スタンプカード 1 枚ごとに 1 都市" />
           <SeriesLink to="zukan/menus" name={SERIES_NAME.menu} have={state.menus.length} total={MENUS.length}
             fresh={count(state.menus.map((m) => m.id))} sub={`各カードの ${MENU_STAMP} 個目のスタンプで 1 枚`} />
-          <SeriesLink to="zukan/beans" name={SERIES_NAME.beans} have={state.beans.length} total={BEANS.length}
+          <SeriesLink to="zukan/beans" name={SERIES_NAME.beans} have={state.beans.length} total={beanTotal(state.owned)}
             fresh={count(state.beans.map((b) => b.id))} sub={`パズルと難しさごとに ${BEAN_TIERS.join('・')} 問`} />
         </div>
         {state.menusWaiting > 0 && (

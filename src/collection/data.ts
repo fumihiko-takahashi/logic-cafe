@@ -5,7 +5,7 @@ import citiesJson from '../data/collection/cities.json';
 import menusJson from '../data/collection/menus.json';
 import beansJson from '../data/collection/beans.json';
 import { ROAST_LABEL, type GenreId, type Roast } from '../puzzles/types';
-import { getGenre } from '../puzzles/registry';
+import { genreName, getGenre } from '../puzzles/registry';
 import { formatJaDate } from '../lib/date';
 
 export interface Region {
@@ -63,6 +63,10 @@ export const HOME = { id: 'tokyo', name: '東京', region: japan.id, lat: japan.
 export const cityById = new Map(CITIES.map((c) => [c.id, c]));
 export const menuById = new Map(MENUS.map((m) => [m.id, m]));
 export const beanById = new Map(BEANS.map((b) => [b.id, b]));
+/** 遊べるパズルの豆か（終わりにしたパズルの豆は、手に入れたものだけを見せる） */
+export const isActiveBean = (b: BeanCard) => !!getGenre(b.genre);
+/** 旅のノートに出す豆の数：遊べるパズルの豆と、手に入れた終わりのパズルの豆 */
+export const beanTotal = (owned: Set<string>) => BEANS.filter((b) => isActiveBean(b) || owned.has(b.id)).length;
 
 export type Series = 'city' | 'menu' | 'beans';
 export const SERIES_NAME: Record<Series, string> = { city: '世界の街', menu: '世界のカフェメニュー', beans: '世界の豆' };
@@ -90,8 +94,7 @@ export function cardDetail(id: string, date?: string): { title: string; sub: str
   if (m) return { title: m.name, sub: `${regionById.get(m.region)?.name ?? ''}・${d}`, body: m.note };
   const b = beanById.get(id);
   if (b) {
-    const g = getGenre(b.genre);
-    return { title: b.name, sub: `${b.origin}・${d}`, body: `${b.note}\n\n${g?.name ?? ''}の「${ROAST_LABEL[b.roast]}」を ${b.tier} 問解いて手に入れました。` };
+    return { title: b.name, sub: `${b.origin}・${d}`, body: `${b.note}\n\n${genreName(b.genre)}の「${ROAST_LABEL[b.roast]}」を ${b.tier} 問解いて手に入れました。` };
   }
   return null;
 }

@@ -13,20 +13,32 @@ import { packGenre } from './pack';
 import { slideGenre } from './slide';
 import { flipGenre } from './flip';
 import { jugGenre } from './jug';
-import { balanceGenre } from './balance';
 import { skylineGenre } from './skyline';
 
 /** ホームでの並び。遊び方の近いものをまとめる */
 export const GENRE_GROUPS: { name: string; genres: Genre[] }[] = [
   { name: '盤面に書きこむ', genres: [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, lampGenre, skylineGenre] },
   { name: '動かして試す', genres: [packGenre, slideGenre, flipGenre, jugGenre, guessGenre] },
-  { name: '読んで考える', genres: [deductionGenre, maskedGenre, insightGenre, balanceGenre] },
+  { name: '読んで考える', genres: [deductionGenre, maskedGenre, insightGenre] },
 ];
 
 export const GENRES: Genre[] = GENRE_GROUPS.flatMap((g) => g.genres);
 
 export function getGenre(id: string): Genre | undefined {
   return GENRES.find((g) => g.id === id);
+}
+
+/**
+ * 終わりにしたパズル。もう遊べないが、解いた記録・スタンプ・手に入れた豆は残す（減らない・失わない）。
+ * ID は保存データの確かめに使うので、GENRE_IDS からは消さない
+ */
+export const RETIRED: { id: GenreId; name: string; note: string }[] = [
+  { id: 'balance', name: '天秤', note: '天秤のパズルは、ひらめき問題の中の問題になりました。' },
+];
+
+/** パズルの名前（終わりにしたパズルも含む） */
+export function genreName(id: string): string {
+  return getGenre(id)?.name ?? RETIRED.find((r) => r.id === id)?.name ?? '';
 }
 
 export function genreOfPuzzle(puzzleId: string): Genre | undefined {
