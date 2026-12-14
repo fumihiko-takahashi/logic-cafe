@@ -18,7 +18,7 @@ export function Beans() {
       <h1 class="page-title">{SERIES_NAME.beans}</h1>
       <p class="lead">
         パズルと難しさの組み合わせごとに、初めて解いた問題が {BEAN_TIERS.map((t) => `${t} 問`).join('・')}になると 1 枚ずつ加わります。
-        推理パズルとひらめき問題は今のところ各 10 問なので、20 問の段階は問題を追加しながら開放していきます。
+        推理パズルとひらめき問題は、今のところどの難しさも 20 問に届いていないので、20 問の段階は問題を追加しながら開放していきます。
       </p>
       {GENRES.map((g) => (
         <section key={g.id} class="section">

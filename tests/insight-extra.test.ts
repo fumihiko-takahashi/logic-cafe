@@ -12,8 +12,8 @@ const choose = (n: number, k: number) => {
 };
 
 describe('ひらめき問題 追加分', () => {
-  it('各難易度が 10 問で、ヒントは 3 つ', () => {
-    for (const r of ['light', 'medium', 'dark']) expect(ins.filter((p) => p.roast === r)).toHaveLength(10);
+  it('各難易度が 10 問以上で、ヒントは 3 つ', () => {
+    for (const r of ['light', 'medium', 'dark']) expect(ins.filter((p) => p.roast === r).length).toBeGreaterThanOrEqual(10);
     for (const p of ins) expect(p.hints).toHaveLength(3);
   });
 
