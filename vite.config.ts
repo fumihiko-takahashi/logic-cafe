@@ -52,11 +52,20 @@ export default defineConfig(({ mode }) => {
         transformIndexHtml: (html: string) =>
           html.replace(
             '</head>',
-            '  <meta name="claude:search" content="Logic Cafe Travel の動作確認版。旅とカフェがテーマの 17 ジャンルのパズル集で、盤面に書きこむパズル（ナンプレ、ループ、ノノグラム、橋、照明、見えるビル）、動かして試すパズル（敷き詰め、スライド、裏返し、水差し、数当て）、読んで考えるパズル（推理パズル、覆面算・虫食い算、ひらめき問題）、数で組み立てるパズル（三枚の式、六角の和、カードの式）を遊べる。トップには「今いる街」のイラストと次の街までのスタンプ数が出る。解くたびにスタンプカードにスタンプが押され、カードが埋まると世界地図で次の街へ旅をして、ペン画に淡い色を付けたイラストの「旅のノート」（世界の街・世界のカフェメニュー・世界の豆）が集まる。" />\n' +
+            '  <meta name="claude:search" content="Logic Cafe Travel の動作確認版。旅とカフェがテーマの 22 ジャンルのパズル集で、盤面に書きこむパズル（ナンプレ、ループ、ノノグラム、橋、照明、見えるビル、線つなぎ）、動かして試すパズル（敷き詰め、スライド、裏返し、水差し、数当て、詰め五目）、読んで考えるパズル（推理パズル、覆面算・虫食い算、ひらめき問題、規則当て）、数で組み立てるパズル（三枚の式、六角の和、カードの式、長方形の和、式の色当て）を遊べる。トップには「今いる街」のイラストと次の街までのスタンプ数が出る。解くたびにスタンプカードにスタンプが押され、カードが埋まると世界地図で次の街へ旅をして、ペン画に淡い色を付けたイラストの「旅のノート」（世界の街・世界のカフェメニュー・世界の豆）が集まる。" />\n' +
             '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@700&display=swap" />\n</head>',
           ),
       },
     ],
-    build: artifact ? { outDir: 'dist-artifact', assetsInlineLimit: 100000 } : {},
+    build: artifact
+      ? { outDir: 'dist-artifact', assetsInlineLimit: 100000 }
+      : {
+          // パズルの部分を本体と別のファイルにする（どちらも最初に保存できる大きさに収める）
+          rollupOptions: {
+            output: {
+              manualChunks: (id: string) => (id.includes('/src/puzzles/') ? 'puzzles' : undefined),
+            },
+          },
+        },
   };
 });

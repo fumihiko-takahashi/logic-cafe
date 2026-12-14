@@ -1,0 +1,136 @@
+/**
+ * 式の色当て：隠れた「正しい式」を当てる。予想した式の 1 文字ごとに、
+ * 位置も合う（2）・式にはあるが位置が違う（1）・式にない（0）が返る。
+ *
+ * 式の決まり：「左辺 = 右辺」。左辺は数と記号（+ - × ÷）を交互に並べ、記号を 1 つ以上使う。
+ * 右辺は 0 以上の整数 1 つ。数は 0 から始めない（左辺の数は 1 以上、2 桁まで）。
+ * かけ算・わり算を先に計算し、途中で分数になってもよい。
+ */
+import { mulberry32 } from '../../lib/random';
+import { evaluate, type Op } from '../expr';
+import type { Roast } from '../types';
+
+export const SYMBOLS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '-', '×', '÷', '='] as const;
+export type Sym = (typeof SYMBOLS)[number];
+const OPS: Op[] = ['+', '-', '×', '÷'];
+
+export const LENGTH: Record<Roast, number> = { light: 6, medium: 7, dark: 8 };
+
+const cache = new Map<number, string[]>();
+
+/** 長さ len の正しい式をすべて（数と記号を並べながら、その場で計算する） */
+export function equations(len: number): string[] {
+  const hit = cache.get(len);
+  if (hit) return hit;
+  const out: string[] = [];
+  const nums: number[] = [], ops: Op[] = [];
+  const rec = (text: string, k: number) => {
+    for (let d = 1; d <= 2 && text.length + d <= k; d++) {
+      const lo = d === 1 ? 1 : 10, hi = d === 1 ? 9 : 99;
+      for (let v = lo; v <= hi; v++) {
+        const t = text + v;
+        nums.push(v);
+        if (t.length === k) {
+          if (ops.length) {
+            const f = evaluate(nums, ops);
+            if (f && f.d === 1 && f.n >= 0) {
+              const rhs = String(f.n);
+              if (rhs.length === len - 1 - k) out.push(`${t}=${rhs}`);
+            }
+          }
+        } else if (k - t.length >= 2) {
+          for (const o of OPS) { ops.push(o); rec(t + o, k); ops.pop(); }
+        }
+        nums.pop();
+      }
+    }
+  };
+  for (let k = 3; k <= len - 2; k++) rec('', k);
+  cache.set(len, out);
+  return out;
+}
+
+const setCache = new Map<number, Set<string>>();
+
+export function isEquation(s: string, len: number): boolean {
+  let set = setCache.get(len);
+  if (!set) { set = new Set(equations(len)); setCache.set(len, set); }
+  return set.has(s);
+}
+
+/** 手がかり：2 = 位置も合う、1 = 式にはあるが位置が違う、0 = 式にない（同じ文字は、答えにある数だけ色がつく） */
+export function feedback(secret: string, guess: string): number[] {
+  const res = new Array<number>(guess.length).fill(0);
+  const left = new Map<string, number>();
+  for (let i = 0; i < secret.length; i++) {
+    if (guess[i] === secret[i]) res[i] = 2;
+    else left.set(secret[i], (left.get(secret[i]) ?? 0) + 1);
+  }
+  for (let i = 0; i < guess.length; i++) {
+    if (res[i] === 2) continue;
+    const k = left.get(guess[i]) ?? 0;
+    if (k > 0) { res[i] = 1; left.set(guess[i], k - 1); }
+  }
+  return res;
+}
+
+export interface Row { guess: string; marks: number[] }
+
+export function candidates(len: number, rows: readonly Row[]): string[] {
+  return equations(len).filter((c) => rows.every((r) => feedback(c, r.guess).every((m, i) => m === r.marks[i])));
+}
+
+export function secretFor(roast: Roast, seed: number): string {
+  const list = equations(LENGTH[roast]);
+  const rng = mulberry32((seed ^ 0x65716773) >>> 0);
+  // むずかしいは、かけ算かわり算を含む式から選ぶ
+  for (;;) {
+    const s = list[Math.floor(rng() * list.length)];
+    if (roast !== 'dark' || /[×÷]/.test(s)) return s;
+  }
+}
+
+/** ヒントで伝える、候補すべてに共通すること */
+export type Fact =
+  | { kind: 'at'; pos: number; sym: string }
+  | { kind: 'used'; sym: string }
+  | { kind: 'unused'; sym: string }
+  | { kind: 'count'; total: number };
+
+/**
+ * 候補すべてに共通する、まだ分かっていないことを 1 つ選ぶ。
+ * known = すでに位置まで分かっている場所（緑になった場所）
+ */
+export function pickFact(cands: readonly string[], known: readonly boolean[], tried: ReadonlySet<string>): Fact {
+  if (!cands.length) return { kind: 'count', total: 0 };
+  const len = cands[0].length;
+  for (let i = 0; i < len; i++) {
+    if (known[i]) continue;
+    if (cands.every((c) => c[i] === cands[0][i])) return { kind: 'at', pos: i, sym: cands[0][i] };
+  }
+  for (const s of SYMBOLS) {
+    if (s === '=') continue;
+    if (!tried.has(s) && cands.every((c) => c.includes(s))) return { kind: 'used', sym: s };
+  }
+  for (const s of SYMBOLS) {
+    if (!tried.has(s) && cands.every((c) => !c.includes(s))) return { kind: 'unused', sym: s };
+  }
+  return { kind: 'count', total: cands.length };
+}
+
+/** 候補のうち、次に試すとよく絞れるもの（返る手がかりの種類がいちばん多いもの。候補が多いときは一部で比べる） */
+export function suggest(cands: readonly string[]): string | null {
+  if (!cands.length) return null;
+  if (cands.length <= 2) return cands[0];
+  const pool = cands.length > 120 ? cands.filter((_, i) => i % Math.ceil(cands.length / 120) === 0) : cands;
+  let best = pool[0], bestKinds = -1;
+  for (const g of pool) {
+    const kinds = new Set(cands.map((c) => feedback(c, g).join(''))).size;
+    if (kinds > bestKinds) { best = g; bestKinds = kinds; }
+  }
+  return best;
+}
+
+/** 画面に出す文字（ひき算は全角のマイナス） */
+export const symText = (s: string) => (s === '-' ? '−' : s);
+export const symSpeech = (s: string) => ({ '+': 'たす', '-': 'ひく', '×': 'かける', '÷': 'わる', '=': 'イコール' } as Record<string, string>)[s] ?? s;
