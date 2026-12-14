@@ -7,7 +7,6 @@ import { PostmarkLogo } from '../components/Postmark';
 import { Home } from '../pages/Home';
 import { Menu } from '../pages/Menu';
 import { Play } from '../pages/Play';
-import { Stamps } from '../pages/Stamps';
 import { Settings } from '../pages/Settings';
 import { About } from '../pages/About';
 import { NotFound } from '../pages/NotFound';
@@ -98,7 +97,6 @@ export function App() {
       page = <Play key={`daily:${id}`} id={id} daily />; // 日付が変わったら新しい問題として開き直す
       break;
     }
-    case 'stamps': page = <Stamps />; break;
     case 'settings': page = <Settings />; break;
     case 'about': page = <About />; break;
     case 'zukan': page = <Zukan key={route.view + (route.id ?? '')} view={route.view} id={route.id} />; break;

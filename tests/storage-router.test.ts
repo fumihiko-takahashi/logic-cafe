@@ -34,6 +34,7 @@ describe('parseHash', () => {
   it('ページを読み分ける', () => {
     expect(parseHash('')).toEqual({ name: 'home' });
     expect(parseHash('#/play/deduction-001')).toEqual({ name: 'play', id: 'deduction-001' });
+    expect(parseHash('#/stamps')).toEqual({ name: 'home' }); // スタンプカードのページはトップにまとめた
     expect(parseHash('#/zukan')).toEqual({ name: 'zukan', view: 'top' });
     expect(parseHash('#/zukan/trip')).toEqual({ name: 'zukan', view: 'trip' });
     expect(parseHash('#/zukan/card/paris')).toEqual({ name: 'zukan', view: 'card', id: 'paris' });

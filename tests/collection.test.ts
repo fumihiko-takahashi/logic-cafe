@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BEANS, BEAN_TIERS, CITIES, HOME, MENUS, REGIONS, SERIES_ROUTE, beanTotal, cardDetail, menuById } from '../src/collection/data';
-import { collectionState, pickMenu, tripCandidates } from '../src/progress/collection';
+import { collectionState, genreProgress, pickMenu, tripCandidates } from '../src/progress/collection';
 import { stamps } from '../src/progress/rules';
 import { GENRES, RETIRED } from '../src/puzzles/registry';
 import type { SolveRecord } from '../src/store/storage';
@@ -167,5 +167,21 @@ describe('カード詳細と出発地', () => {
   it('HOME は japan 地域の座標', () => {
     const j = REGIONS.find((r) => r.id === 'japan')!;
     expect([HOME.lat, HOME.lon]).toEqual([j.lat, j.lon]);
+  });
+});
+
+describe('トップの進み具合', () => {
+  const gen = GENRES.find((g) => g.id === 'nanpure')!;
+  const hand = GENRES.find((g) => !g.generator && g.list)!;
+  it('自動生成のジャンルは、難しさごとに 20 問までを数える', () => {
+    expect(genreProgress(gen, {})).toBe(0);
+    expect(genreProgress(gen, { 'nanpure:light': 1 })).toBe(2);
+    expect(genreProgress(gen, { 'nanpure:light': 30, 'nanpure:medium': 20 })).toBe(67);
+    expect(genreProgress(gen, { 'nanpure:light': 20, 'nanpure:medium': 20, 'nanpure:dark': 19 })).toBe(98);
+    expect(genreProgress(gen, { 'nanpure:light': 20, 'nanpure:medium': 20, 'nanpure:dark': 20 })).toBe(100);
+  });
+  it('手作りだけのジャンルは、問題を全部解けば 100%', () => {
+    const all = Object.fromEntries((['light', 'medium', 'dark'] as Roast[]).map((r) => [`${hand.id}:${r}`, hand.list!(r).length]));
+    expect(genreProgress(hand, all)).toBe(100);
   });
 });
