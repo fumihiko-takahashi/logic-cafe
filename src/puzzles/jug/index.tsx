@@ -19,7 +19,7 @@ const ids = seededId('jug');
 
 function meta(id: string): PuzzleMeta | undefined {
   const p = ids.parse(id);
-  return p ? { id, genre: 'jug', title: `容器 ${JUGS[p.roast]} つ ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
+  return p ? { id, genre: 'jug', title: `容器 ${JUGS[p.roast]} つ${p.roast === 'dark' ? '・蛇口なし' : ''} ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
 }
 
 const NAME = ['A', 'B', 'C', 'D'];
@@ -48,13 +48,20 @@ function replay(caps: number[], start: number[], tap: boolean, log: Move[], pos:
   return a;
 }
 
-function readState(v: unknown, caps: number[], start: number[], tap: boolean): State | null {
+function readState(v: unknown, caps: number[], start: number[], tap: boolean, target: number): State | null {
   const s = v as State | null;
   if (!s || typeof s !== 'object' || !Array.isArray(s.log) || !Number.isInteger(s.pos) || !Number.isInteger(s.hints) || s.hints < 0) return null;
   if (s.pos < 0 || s.pos > s.log.length || s.log.length > 10000) return null;
   const okMove = (m: unknown) => Array.isArray(m) && m.length === 2 && m.every((x) => Number.isInteger(x));
   if (!s.log.every(okMove)) return null;
-  return replay(caps, start, tap, s.log, s.log.length) ? s : null;
+  // 途中で一度でもはかれた記録は受け付けない（解けた後の状態が残っていると、操作も結果も出なくなるため）
+  let a = start;
+  for (const m of s.log) {
+    const next = applyMove(caps, a, m, tap);
+    if (!next || isGoal(next, target)) return null;
+    a = next;
+  }
+  return s;
 }
 
 // ---------- 容器の絵の寸法 ----------
@@ -78,7 +85,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const n = caps.length;
   const maxCap = Math.max(...caps);
 
-  const [st, setSt] = useState<State>(() => readState(saved, caps, start, tap) ?? { log: [], pos: 0, hints: 0 });
+  const [st, setSt] = useState<State>(() => readState(saved, caps, start, tap, target) ?? { log: [], pos: 0, hints: 0 });
   const [sel, setSel] = useState<number | null>(null);
   const [cursor, setCursor] = useState(0);
   const [hint, setHint] = useState<Hint | null>(null);
@@ -141,11 +148,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     setHint(null);
     setSel(null);
     onSave(next);
+    setSaid(`1 手戻しました。${describeAll(replay(caps, start, tap, next.log, next.pos)!)}`);
   };
   const redo = () => {
     if (st.pos >= st.log.length) return;
-    save({ ...st, pos: st.pos + 1 });
+    const next = { ...st, pos: st.pos + 1 };
+    save(next);
     setSel(null);
+    setSaid(`${describe(st.log[st.pos])}。${describeAll(replay(caps, start, tap, next.log, next.pos)!)}`);
   };
 
   // ---------- ヒント ----------
@@ -184,6 +194,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     else if (tap && (ev.key === 'e' || ev.key === 'E')) play([cursor, -1]);
     else if (ev.key === 'Escape') setSel(null);
     else if (ev.key === 'z' || ev.key === 'Z') undo();
+    else if (ev.key === 'y' || ev.key === 'Y') redo();
     else return;
     ev.preventDefault();
   };
@@ -203,7 +214,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         role="group"
         aria-label={`水差し。${describeAll(amounts)}`}
         aria-describedby="jug-keys"
-        tabIndex={0}
+        tabindex={0}
         onKeyDown={onKey}
       >
         {caps.map((cap, i) => {
@@ -239,7 +250,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       </svg>
       <p id="jug-keys" class="sr-only">
         左右の矢印キーで容器を移り、スペースキーまたはエンターキーで注ぐ側を選び、もう一度注ぐ先で押します。
-        {tap ? 'F キーで蛇口から満たし、E キーで流しに空けます。' : ''}Z キーで元に戻します。
+        {tap ? 'F キーで蛇口から満たし、E キーで流しに空けます。' : ''}Z キーで戻し、Y キーで進めます。
       </p>
       <p class="sr-only" aria-live="polite">{said}</p>
 
@@ -256,7 +267,13 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             </div>
           )}
           <p class="jug-help">
-            {sel === null ? '注ぐ側の容器をタップしてください' : `${NAME[sel]} から注ぐ先の容器をタップしてください`}
+            {sel === null
+              ? tap
+                ? '容器をタップして選びます。選んだ容器から別の容器へ注いだり、満たしたり空けたりできます'
+                : '注ぐ側の容器をタップしてください'
+              : tap
+                ? `${NAME[sel]} から注ぐ先の容器をタップするか、上のボタンで満たす・空けるを選んでください`
+                : `${NAME[sel]} から注ぐ先の容器をタップしてください`}
           </p>
           <div class="tools jug-tools">
             <button onClick={undo} disabled={st.pos === 0}><StepIcon /> 戻す</button>

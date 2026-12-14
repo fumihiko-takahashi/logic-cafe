@@ -87,3 +87,14 @@ describe('jug difficulty and hints', () => {
     }
   });
 });
+
+describe('jug variety', () => {
+  it.each(roasts)('%s: seeds give many different puzzles', (roast) => {
+    const seen = new Set<string>();
+    for (let s = 1; s <= 300; s++) {
+      const p = generate(roast, s);
+      seen.add(`${p.caps}/${p.target}`);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(50);
+  });
+});

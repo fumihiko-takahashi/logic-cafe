@@ -146,7 +146,7 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 function candidate(roast: Roast, rng: () => number): { caps: number[]; start: number[]; tap: boolean } {
   const pick = (lo: number, hi: number) => lo + Math.floor(rng() * (hi - lo + 1));
   if (roast === 'light') {
-    const caps = shuffle(Array.from({ length: 8 }, (_, i) => i + 3), rng).slice(0, 2).sort((a, b) => b - a);
+    const caps = shuffle(Array.from({ length: 11 }, (_, i) => i + 3), rng).slice(0, 2).sort((a, b) => b - a);
     return { caps, start: [0, 0], tap: true };
   }
   if (roast === 'medium') {

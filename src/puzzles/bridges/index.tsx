@@ -365,7 +365,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         role="group"
         aria-label={`橋の盤面（${rows}×${cols}、島 ${islands.length} 個）`}
         aria-describedby="bridges-keys"
-        tabIndex={0}
+        tabindex={0}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
