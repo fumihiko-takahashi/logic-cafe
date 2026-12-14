@@ -151,6 +151,13 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <path d="M13.6 25.5q2.9 2.4 5.8 0zM28.6 25.5q2.9 2.4 5.8 0z" fill="currentColor" fill-opacity="0.3" />
       <circle cx="24" cy="17" r="1.2" fill="currentColor" stroke="none" />
     </g>
+  ) : genre === 'skyline' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M15.5 31.5h17" stroke-linecap="round" />
+      <path d="M17 31.5v-6h4v6M21.5 31.5v-13h4.5v13M26.5 31.5v-9h4v9" />
+      <path d="M21.5 18.5h4.5v13h-4.5z" fill="currentColor" fill-opacity="0.3" stroke="none" />
+      <path d="M23 21.5h1.5M23 24.5h1.5M23 27.5h1.5" stroke-width="1" stroke-linecap="round" />
+    </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />

@@ -1,0 +1,102 @@
+import { describe, it, expect } from 'vitest';
+import type { Roast } from '../src/puzzles/types';
+import { cluesOf, generate, isSolved, nextStep, SIZE, solve, visible, type Clues } from '../src/puzzles/skyline/engine';
+
+const roasts: Roast[] = ['light', 'medium', 'dark'];
+
+/** 行ごとに並べ方を総当たりして、答えの数を数える（limit で打ち切り） */
+function countSolutions(n: number, c: Clues, givens: number[], limit = 2): number {
+  const perms: number[][] = [];
+  const rec = (cur: number[], used: boolean[]) => {
+    if (cur.length === n) { perms.push(cur.slice()); return; }
+    for (let v = 1; v <= n; v++) if (!used[v]) { used[v] = true; cur.push(v); rec(cur, used); cur.pop(); used[v] = false; }
+  };
+  rec([], []);
+  const rowOpts = Array.from({ length: n }, (_, r) => perms.filter((p) =>
+    (!c.left[r] || visible(p) === c.left[r]) && (!c.right[r] || visible(p.slice().reverse()) === c.right[r]) &&
+    p.every((v, k) => !givens[r * n + k] || givens[r * n + k] === v)));
+  let cnt = 0;
+  const rows: number[][] = [];
+  const go = (r: number) => {
+    if (cnt >= limit) return;
+    if (r === n) {
+      for (let k = 0; k < n; k++) {
+        const col = rows.map((x) => x[k]);
+        if ((c.top[k] && visible(col) !== c.top[k]) || (c.bottom[k] && visible(col.slice().reverse()) !== c.bottom[k])) return;
+      }
+      cnt++;
+      return;
+    }
+    for (const p of rowOpts[r]) {
+      if (rows.some((x) => x.some((v, k) => v === p[k]))) continue;
+      if (p.some((v, k) => c.top[k] && visible([...rows.map((x) => x[k]), v]) > c.top[k])) continue;
+      rows.push(p);
+      go(r + 1);
+      rows.pop();
+    }
+  };
+  go(0);
+  return cnt;
+}
+
+describe('skyline basics', () => {
+  it('counts visible buildings', () => {
+    expect(visible([2, 4, 1, 3])).toBe(2);
+    expect(visible([3, 1, 4, 2].reverse())).toBe(2);
+    expect(visible([1, 2, 3, 4])).toBe(4);
+    expect(visible([4, 3, 2, 1])).toBe(1);
+  });
+  it('checks a solved board against the clues', () => {
+    const g = [1, 2, 3, 2, 3, 1, 3, 1, 2];
+    const c = cluesOf(3, g);
+    expect(isSolved(3, c, g)).toBe(true);
+    expect(isSolved(3, c, [2, 1, 3, 1, 3, 2, 3, 2, 1])).toBe(false);
+  });
+});
+
+describe.each(roasts)('skyline %s', (roast) => {
+  it.each([1, 2, 3, 4, 5, 6])('seed %i: solvable by reasoning, with a single answer', (seed) => {
+    const p = generate(roast, seed);
+    expect(p.n).toBe(SIZE[roast]);
+    expect(isSolved(p.n, cluesOf(p.n, p.solution), p.solution)).toBe(true);
+    expect(isSolved(p.n, p.clues, p.solution)).toBe(true);
+    p.givens.forEach((v, i) => v && expect(v).toBe(p.solution[i]));
+    const r = solve(p.n, p.clues, roast === 'light' ? 'basic' : 'line', p.givens);
+    expect(r?.grid).toEqual(p.solution);
+    expect(countSolutions(p.n, p.clues, p.givens)).toBe(1);
+  });
+  it('is deterministic', () => {
+    expect(generate(roast, 9)).toEqual(generate(roast, 9));
+  });
+  it('generates quickly', () => {
+    const t = performance.now();
+    for (let s = 1; s <= 30; s++) generate(roast, s);
+    expect((performance.now() - t) / 30).toBeLessThan(100);
+  });
+});
+
+describe('skyline difficulty and hints', () => {
+  it('hard puzzles need listing the arrangements of a line', () => {
+    for (let s = 1; s <= 10; s++) {
+      const p = generate('dark', s);
+      expect(solve(p.n, p.clues, 'basic', p.givens)).toBeNull();
+    }
+  });
+  it('easy puzzles keep more clues than hard ones', () => {
+    const k = (r: Roast) => Object.values(generate(r, 3).clues).flat().filter(Boolean).length / (4 * SIZE[r]);
+    expect(k('light')).toBeGreaterThan(k('dark'));
+  });
+  it('hint walkthrough fills the board with the right heights', () => {
+    for (const roast of roasts) {
+      const p = generate(roast, 4);
+      const g = p.givens.slice();
+      for (let guard = 0; guard < p.n * p.n && g.some((v) => !v); guard++) {
+        const st = nextStep(p.n, p.clues, g)!;
+        expect(st).not.toBeNull();
+        expect(st.value).toBe(p.solution[st.cell]);
+        g[st.cell] = st.value;
+      }
+      expect(g).toEqual(p.solution);
+    }
+  });
+});

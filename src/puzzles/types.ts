@@ -4,10 +4,10 @@ import type { ComponentType } from 'preact';
 export type Roast = 'light' | 'medium' | 'dark';
 export type GenreId =
   | 'nanpure' | 'deduction' | 'masked' | 'insight' | 'loop' | 'nonogram' | 'bridges'
-  | 'lamp' | 'guess' | 'pack' | 'slide' | 'flip' | 'jug' | 'balance';
+  | 'lamp' | 'guess' | 'pack' | 'slide' | 'flip' | 'jug' | 'balance' | 'skyline';
 export const GENRE_IDS: readonly GenreId[] = [
   'nanpure', 'deduction', 'masked', 'insight', 'loop', 'nonogram', 'bridges',
-  'lamp', 'guess', 'pack', 'slide', 'flip', 'jug', 'balance',
+  'lamp', 'guess', 'pack', 'slide', 'flip', 'jug', 'balance', 'skyline',
 ];
 
 /** ヒントを使える最大回数 */
