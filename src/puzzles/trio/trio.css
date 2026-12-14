@@ -3,10 +3,9 @@
 .tr-target b { font-size: 2rem; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .tr-count { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 
-.tr-pyramid { display: grid; gap: 6px; justify-content: center; margin: 0 0 12px; }
-.tr-row { display: flex; justify-content: center; gap: 6px; }
+.tr-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 66px)); gap: 6px; justify-content: center; margin: 0 0 12px; }
 .tr-tile {
-  position: relative; width: 66px; height: 66px; border: 1px solid var(--line); border-radius: var(--radius);
+  position: relative; width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: var(--ink); cursor: pointer; padding: 0;
   display: flex; align-items: center; justify-content: center; gap: 2px; font-variant-numeric: tabular-nums;
 }
@@ -36,6 +35,5 @@
 .tr-slot.got { border: 1px solid var(--ok); color: var(--ink); background: var(--soft); }
 
 @media (max-width: 360px) {
-  .tr-tile { width: 58px; height: 58px; }
   .tr-tile .n { font-size: 1.4rem; }
 }

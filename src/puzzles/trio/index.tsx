@@ -5,7 +5,7 @@ import { exprSpeech, fracText, numText, opText } from '../expr';
 import { keyIsForBoard } from '../keys';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
-import { ROW_SIZES, TILE_COUNT, exprOf, generate, setKey, textOf, valueOf, type Answer } from './engine';
+import { TILE_COUNT, exprOf, generate, setKey, textOf, valueOf, type Answer } from './engine';
 import './trio.css';
 
 const EST: Record<Roast, number> = { light: 3, medium: 6, dark: 10 };
@@ -173,7 +173,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const hintTiles = !hint ? [] : hint.stage === 1 ? [hint.answer.order[0]] : hint.answer.order;
   const preview = st.sel.length ? exprOf(tiles, st.sel) : null;
   const value = st.sel.length ? valueOf(tiles, st.sel) : null;
-  let row0 = 0;
 
   return (
     <div class="tr">
@@ -182,29 +181,20 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         <span class="tr-count">{solved ? `${answers.length} 組すべて見つけました` : `${st.found.length} / ${answers.length} 組`}</span>
       </p>
 
-      <div class="tr-pyramid" role="group" aria-label="タイル">
-        {ROW_SIZES.map((k) => {
-          const start = row0;
-          row0 += k;
+      <div class="tr-tiles" role="group" aria-label="タイル">
+        {tiles.map((_, i) => {
+          const t = tiles[i];
+          const pos = st.sel.indexOf(i);
+          const h = hintTiles.indexOf(i);
           return (
-            <div class="tr-row" key={start}>
-              {Array.from({ length: k }, (_, c) => {
-                const i = start + c;
-                const t = tiles[i];
-                const pos = st.sel.indexOf(i);
-                const h = hintTiles.indexOf(i);
-                return (
-                  <button key={i} class={`tr-tile${pos >= 0 ? ' sel' : ''}${h >= 0 ? ' hint-cell' : ''}`} onClick={() => tap(i)} disabled={solved}
-                    aria-pressed={pos >= 0} aria-label={`${i + 1} 番、${opText(t.op)} ${t.n}${pos >= 0 ? `、${pos + 1} 枚目` : ''}`}>
-                    <span class="op" aria-hidden="true">{opText(t.op)}</span>
-                    <span class="n" aria-hidden="true">{t.n}</span>
-                    <span class="no" aria-hidden="true">{i + 1}</span>
-                    {pos >= 0 && <span class="ord" aria-hidden="true">{pos + 1}</span>}
-                    {hint?.stage === 2 && h >= 0 && <span class="ord hint" aria-hidden="true">{h + 1}</span>}
-                  </button>
-                );
-              })}
-            </div>
+            <button key={i} class={`tr-tile${pos >= 0 ? ' sel' : ''}${h >= 0 ? ' hint-cell' : ''}`} onClick={() => tap(i)} disabled={solved}
+              aria-pressed={pos >= 0} aria-label={`${i + 1} 番、${opText(t.op)} ${t.n}${pos >= 0 ? `、${pos + 1} 枚目` : ''}`}>
+              <span class="op" aria-hidden="true">{opText(t.op)}</span>
+              <span class="n" aria-hidden="true">{t.n}</span>
+              <span class="no" aria-hidden="true">{i + 1}</span>
+              {pos >= 0 && <span class="ord" aria-hidden="true">{pos + 1}</span>}
+              {hint?.stage === 2 && h >= 0 && <span class="ord hint" aria-hidden="true">{h + 1}</span>}
+            </button>
           );
         })}
       </div>
@@ -252,7 +242,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       <details class="rules">
         <summary>ルール</summary>
         <ul>
-          <li>ピラミッドに並んだ 10 枚のタイルには、記号と数が書いてあります。</li>
+          <li>並んだ 10 枚のタイルには、記号と数が書いてあります。どの位置のタイルを選んでもかまいません。</li>
           <li>タイルを 3 枚、順に選ぶと式になります。式は「1 枚目の数」「2 枚目の記号と数」「3 枚目の記号と数」を並べたものです。1 枚目の記号は使いません。</li>
           <li>かけ算とわり算を先に計算します。たとえば 2 + 3 × 4 は 14 です。途中で分数になってもかまいません。</li>
           <li>式が目標の数になる 3 枚の組を、すべて見つけると完成です。同じ 3 枚なら、選ぶ順が違っても 1 組と数えます。</li>
@@ -268,7 +258,7 @@ export const trioGenre: Genre = {
   id: 'trio',
   name: '三枚の式',
   short: '三枚で数を作る',
-  description: 'ピラミッドに並んだタイルから 3 枚を選んで式を作ります。目標の数になる組を、すべて見つけましょう。',
+  description: '10 枚のタイルから 3 枚を選んで式を作ります。目標の数になる組を、すべて見つけましょう。',
   meta,
   Play,
   generator: {
