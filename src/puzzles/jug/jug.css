@@ -1,0 +1,30 @@
+.jug-goal { text-align: center; margin: 0 0 10px; color: var(--sub); font-size: 0.95rem; }
+.jug-goal b { color: var(--ink); font-size: 1.35rem; font-weight: 500; font-variant-numeric: tabular-nums; margin: 0 2px; }
+.jug-moves { margin-left: 18px; }
+.jug-board { display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.jug-board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+.jug { cursor: pointer; }
+.jug-board.solved .jug { cursor: default; }
+.jug-hit { fill: transparent; }
+.jug-water { fill: rgb(104 146 172 / 0.55); transition: y 0.3s ease, height 0.3s ease; }
+.jug-glass { fill: none; stroke: var(--sub); stroke-width: 2.2; stroke-linejoin: round; }
+.jug-lip { stroke: var(--sub); stroke-width: 2.2; stroke-linecap: round; }
+.jug-tick { stroke: var(--sub); stroke-width: 1; opacity: 0.45; }
+.jug-amount { fill: var(--ink); font-size: 17px; text-anchor: middle; font-variant-numeric: tabular-nums; transition: y 0.3s ease; }
+.jug-name { fill: var(--ink); font-size: 16px; text-anchor: middle; font-weight: 500; }
+.jug-cap { fill: var(--sub); font-size: 13px; text-anchor: middle; }
+.jug.sel .jug-glass, .jug.sel .jug-lip { stroke: var(--ink); stroke-width: 3.4; }
+.jug.sel .jug-hit { fill: var(--select); opacity: 0.6; }
+.jug.can .jug-glass { stroke: var(--accent); stroke-dasharray: 6 4; }
+.jug.hint .jug-glass, .jug.hint .jug-lip { stroke: var(--ok); stroke-width: 3.6; animation: jug-pulse 1.2s ease-in-out infinite; }
+.jug-amount.in { font-weight: 500; }
+.jug.goal .jug-amount { fill: var(--ok); font-weight: 700; }
+.jug-board:focus-visible .jug.cursor .jug-hit { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.jug-taps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jug-help { text-align: center; margin: 0; color: var(--sub); font-size: 0.85rem; }
+.pad .tools.jug-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@keyframes jug-pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .jug-water, .jug-amount { transition: none; }
+  .jug.hint .jug-glass, .jug.hint .jug-lip { animation: none; }
+}

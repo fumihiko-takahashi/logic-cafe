@@ -135,6 +135,15 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <rect x="21.9" y="26.8" width="4.2" height="4.2" fill="none" />
       <rect x="26.8" y="26.8" width="4.2" height="4.2" fill="currentColor" />
     </g>
+  ) : genre === 'jug' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M16.5 20.5v9.5q0 1.5 1.5 1.5h7q1.5 0 1.5 -1.5v-9.5" />
+      <path d="M16.5 26.5h10" />
+      <path d="M17 27v4h9.5v-4z" fill="currentColor" fill-opacity="0.3" stroke="none" />
+      <path d="M28.5 24v6q0 1.5 1.5 1.5h1.5q1.5 0 1.5 -1.5v-6" />
+      <path d="M24 16.5c2-1.2 4.5-1.2 6 1.5" stroke-linecap="round" />
+      <path d="M29.6 16.4l.5 1.7-1.7.4" stroke-linecap="round" />
+    </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />
