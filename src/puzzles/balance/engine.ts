@@ -4,7 +4,7 @@
  * 答えの玉は最初に決めない。量るたびに、それまでの結果と矛盾しない結果のうち、いちばん決めにくくなるものを返す
  * （運では当たらず、正しい量り方でしか解けない）。答えたときに候補が 2 つ以上残っていれば「まだ決めきれない」。
  */
-import { mulberry32, shuffle } from '../../lib/random';
+import { mulberry32 } from '../../lib/random';
 import type { Roast } from '../types';
 
 /**
@@ -22,8 +22,6 @@ export interface BalancePuzzle {
   /** 量れる回数 */
   k: number;
   mode: Mode;
-  /** 最初から分かっている量りの結果（「1 回目はもう量ってある」問題）。量れる回数 k には数えない */
-  pre: Weighing[];
 }
 
 /** 皿にのせた玉。左が重ければ 1、右が重ければ -1、つり合えば 0 */
@@ -40,88 +38,29 @@ export interface Cand {
   dir: 1 | -1;
 }
 
-/**
- * 問題のひな形。玉の数は ns から選ぶ。pre = 1 なら、量りの結果を 1 つ最初から見せる
- * （どの玉が「重いかも」「軽いかも」「本物」かが問題ごとに変わり、考える量り方も変わる）
- */
-interface Template { mode: Mode; ns: number[]; ref: boolean; k: number; pre: 0 | 1 }
-const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-const TEMPLATES: Record<Roast, Template[]> = {
-  light: [
-    { mode: 'heavy', ns: range(4, 9), ref: false, k: 2, pre: 0 },
-    { mode: 'heavy', ns: range(4, 9), ref: false, k: 1, pre: 1 },
-    { mode: 'heavy', ns: range(10, 18), ref: false, k: 2, pre: 1 },
-    { mode: 'ball', ns: [3, 4], ref: false, k: 2, pre: 0 },
-    { mode: 'both', ns: [3], ref: false, k: 2, pre: 0 },
-    { mode: 'both', ns: [4], ref: true, k: 2, pre: 0 },
-    { mode: 'ball', ns: range(5, 8), ref: false, k: 2, pre: 1 },
-  ],
-  medium: [
-    { mode: 'ball', ns: range(10, 13), ref: false, k: 3, pre: 0 },
-    { mode: 'heavy', ns: range(12, 27), ref: false, k: 2, pre: 1 },
-    { mode: 'ball', ns: range(9, 13), ref: false, k: 2, pre: 1 },
-    { mode: 'both', ns: range(7, 10), ref: false, k: 2, pre: 1 },
-    { mode: 'both', ns: range(7, 10), ref: true, k: 2, pre: 1 },
-  ],
+/** 難しさごとの、玉の数・回数・当てるもの */
+const VARIANTS: Record<Roast, BalancePuzzle[]> = {
+  light: [7, 8, 9].map((n) => ({ n, ref: false, k: 2, mode: 'heavy' as const })),
+  medium: [10, 11, 12, 13].map((n) => ({ n, ref: false, k: 3, mode: 'ball' as const })),
   dark: [
-    { mode: 'both', ns: range(10, 12), ref: false, k: 3, pre: 0 },
-    { mode: 'both', ns: [13], ref: true, k: 3, pre: 0 },
-    { mode: 'both', ns: range(13, 20), ref: false, k: 3, pre: 1 },
-    { mode: 'both', ns: range(13, 20), ref: true, k: 3, pre: 1 },
-    { mode: 'ball', ns: range(14, 22), ref: false, k: 3, pre: 1 },
+    ...[10, 11, 12].map((n) => ({ n, ref: false, k: 3, mode: 'both' as const })),
+    { n: 13, ref: true, k: 3, mode: 'both' as const },
   ],
 };
 
-/** 最初からある量りの結果を作る。残りの回数ちょうどで決められ、1 回少ないと決められないものを選ぶ */
-function makePre(p: BalancePuzzle, rng: () => number): Weighing[] | null {
-  const N = ballCount(p);
-  for (let t = 0; t < 300; t++) {
-    const per = 1 + Math.floor(rng() * Math.floor(N / 2));
-    const order = shuffle(Array.from({ length: N }, (_, i) => i), rng);
-    const l = order.slice(0, per).sort((a, b) => a - b);
-    const r = order.slice(per, 2 * per).sort((a, b) => a - b);
-    const all = initialCands({ ...p, pre: [] });
-    const outs = ([1, 0, -1] as Result[]).filter((res) => all.some((c) => resultFor(c, l, r) === res));
-    const res = outs[Math.floor(rng() * outs.length)];
-    const pre = [{ l, r, res }];
-    const cs = initialCands({ ...p, pre });
-    if (decided(p, cs)) continue;
-    if (solvable(p, cs, p.k) && !solvable(p, cs, p.k - 1)) return pre;
-  }
-  return null;
-}
-
 export function generate(roast: Roast, seed: number): BalancePuzzle {
-  const rng = mulberry32((seed ^ 0x62616c32) >>> 0);
-  const ts = TEMPLATES[roast];
-  for (let t = 0; t < 20; t++) {
-    const tp = ts[Math.floor(rng() * ts.length)];
-    const n = tp.ns[Math.floor(rng() * tp.ns.length)];
-    const p: BalancePuzzle = { n, ref: tp.ref, k: tp.k, mode: tp.mode, pre: [] };
-    if (!tp.pre) {
-      if (solvable(p, initialCands(p), p.k) && !solvable(p, initialCands(p), p.k - 1)) return p;
-      continue;
-    }
-    const pre = makePre(p, rng);
-    if (pre) return { ...p, pre };
-  }
-  // ここには来ないはずだが、念のための逃げ道（よく知られた 12 個・3 回）
-  return roast === 'light'
-    ? { n: 9, ref: false, k: 2, mode: 'heavy', pre: [] }
-    : { n: 12, ref: false, k: 3, mode: roast === 'medium' ? 'ball' : 'both', pre: [] };
+  const vs = VARIANTS[roast];
+  return { ...vs[(seed >>> 0) % vs.length] };
 }
 
 /** 天秤にのせられる玉の数（本物の玉を含む） */
 export const ballCount = (p: BalancePuzzle) => p.n + (p.ref ? 1 : 0);
 
-/** 量り始めるときの候補（最初から分かっている結果に合うもの） */
 export function initialCands(p: BalancePuzzle): Cand[] {
   const out: Cand[] = [];
   for (let b = 0; b < p.n; b++) {
-    for (const dir of p.mode === 'heavy' ? [1 as const] : [1 as const, -1 as const]) {
-      const c = { ball: b, dir };
-      if (p.pre.every((w) => resultFor(c, w.l, w.r) === w.res)) out.push(c);
-    }
+    out.push({ ball: b, dir: 1 });
+    if (p.mode !== 'heavy') out.push({ ball: b, dir: -1 });
   }
   return out;
 }

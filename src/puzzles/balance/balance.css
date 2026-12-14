@@ -37,7 +37,3 @@
   .bal-beam, .bal-pan { transition: none; }
   .bal-chip.hint { animation: none; }
 }
-.bal-pre { max-width: 420px; margin: 2px auto 4px; padding: 6px 12px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--soft); text-align: center; font-size: 0.9rem; color: var(--sub); }
-.bal-pre p { margin: 0; }
-.bal-pre-head { font-size: 0.8rem; }
-.bal-pre b { color: var(--ink); font-weight: 500; }
