@@ -1,7 +1,7 @@
 .jug-goal { text-align: center; margin: 0 0 10px; color: var(--sub); font-size: 0.95rem; }
 .jug-goal b { color: var(--ink); font-size: 1.35rem; font-weight: 500; font-variant-numeric: tabular-nums; margin: 0 2px; }
 .jug-moves { margin-left: 18px; }
-.jug-board { touch-action: pan-y; display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.jug-board { touch-action: pan-y pinch-zoom; display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
 .jug-board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
 .jug { cursor: pointer; }
 .jug-board.solved .jug { cursor: default; }

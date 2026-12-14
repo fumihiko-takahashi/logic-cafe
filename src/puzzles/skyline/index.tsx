@@ -237,7 +237,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const counts = Array.from({ length: n + 1 }, (_, v) => grid.filter((x) => x === v).length);
   const lineOn = (kind: 'row' | 'col', k: number) => hint?.stage === 2 && hint.line?.kind === kind && hint.line.index === k;
   const clue = (v: number, kind: 'row' | 'col', k: number, where: string) => (
-    <span class={`sky-clue${v ? '' : ' none'}${lineOn(kind, k) ? ' on' : ''}`} aria-label={v ? `${where}から見えるビル ${v}` : undefined}>
+    <span class={`sky-clue${v ? '' : ' none'}${lineOn(kind, k) ? ' on' : ''}`} {...(v ? { role: 'img', 'aria-label': `${where}から見えるビル ${v}` } : { 'aria-hidden': 'true' })}>
       {v || ''}
     </span>
   );

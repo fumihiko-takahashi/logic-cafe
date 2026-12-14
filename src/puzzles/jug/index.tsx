@@ -223,8 +223,11 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     press.current = null;
     if (!p.moving) return; // タップは click で扱う
     dragged.current = true;
-    const over = pour?.over ?? null;
     setPour(null);
+    // 落とす先は、指を離した位置で決める
+    const c = colAt(toBoard(ev).x);
+    const over = c === p.from ? null : c;
+    if (!drop) setSaid('注ぐのを取りやめました');
     if (drop && over !== null && applyMove(caps, amounts, [p.from, over], tap)) play([p.from, over]);
     else {
       if (drop && over !== null) setSaid(`${NAME[p.from]} から ${NAME[over]} へは注げません`);

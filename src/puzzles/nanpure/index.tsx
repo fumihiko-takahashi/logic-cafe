@@ -37,6 +37,8 @@ interface State {
   hints: number;
   /** ヒントで確定したマス（変えられない） */
   fixed: number[];
+  /** 候補の書き出し（最初のヒント）を済ませたか。古い保存にはない */
+  noted?: boolean;
 }
 
 const isState = (v: unknown, n: number): boolean => {
@@ -89,7 +91,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const values = keepFixed(s.values, st.fixed, solution);
     const notes = s.notes.slice();
     for (const i of st.fixed) notes[i] = 0;
-    return { ...s, values, notes, fixed: st.fixed, hints: st.hints };
+    return { ...s, values, notes, fixed: st.fixed, hints: st.hints, noted: st.noted };
   };
   const [sel, setSel] = useState<number>(givens.findIndex((v) => v === 0));
   const [memo, setMemo] = useState(false);
@@ -208,9 +210,10 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       return;
     }
     // 最初のヒント：空いているマスに、機械的に集めた候補を書き出す
-    const filled = fillNotes(grid, st.notes, size);
+    // 書き出しは 1 回だけ。そのあとは、ふつうのヒントに進む
+    const filled = st.noted ? null : fillNotes(grid, st.notes, size);
     if (filled) {
-      commit({ ...st, notes: filled, hints: st.hints + 1 });
+      commit({ ...st, notes: filled, hints: st.hints + 1, noted: true });
       setHint({ kind: 'notes', stage: 1, cell: -1, value: 0, text: '空いているマスに、入りうる数字を候補として書き出しました。候補が 1 つだけのマスや、行・列・ブロックで 1 か所にしか入らない数字を探してみましょう。' });
       return;
     }
