@@ -96,14 +96,27 @@ describe('式の色当て', () => {
       if (roast === 'dark') expect(/[×÷]/.test(secret)).toBe(true);
       const guess = E.equations(n)[seed * 37 % E.equations(n).length];
       const rows = [{ guess, marks: E.feedback(secret, guess) }];
-      const cands = E.candidates(n, rows);
+      const cands = E.candidates(roast, rows);
       expect(cands).toContain(secret);
       const f = E.pickFact(cands, new Array(n).fill(false), new Set());
       if (f.kind === 'at') expect(secret[f.pos]).toBe(f.sym);
       if (f.kind === 'used') expect(secret.includes(f.sym)).toBe(true);
       if (f.kind === 'unused') expect(secret.includes(f.sym)).toBe(false);
+      if (f.kind === 'mulDiv') expect(/[×÷]/.test(secret)).toBe(true);
       expect(cands).toContain(E.suggest(cands));
     }
+  });
+  it('dark hints only consider equations with × or ÷', () => {
+    const all = E.candidates('dark', []);
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.every((c) => /[×÷]/.test(c))).toBe(true);
+    expect(all.length).toBeLessThan(E.equations(8).length);
+  });
+  it.each(roasts)('%s: the first suggestion is quick', (roast) => {
+    const cands = E.candidates(roast, []);
+    const t = performance.now();
+    expect(cands).toContain(E.suggest(cands));
+    expect(performance.now() - t).toBeLessThan(400);
   });
 });
 

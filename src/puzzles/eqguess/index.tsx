@@ -4,7 +4,7 @@ import { StartOver } from '../../components/parts';
 import { keyIsForBoard } from '../keys';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
-import { LENGTH, SYMBOLS, candidates, feedback, isEquation, pickFact, secretFor, suggest, symSpeech, symText, type Fact, type Row } from './engine';
+import { LENGTH, SYMBOLS, answers, candidates, feedback, isEquation, pickFact, secretFor, suggest, symSpeech, symText, type Fact, type Row } from './engine';
 import './eqguess.css';
 
 const EST: Record<Roast, number> = { light: 4, medium: 8, dark: 12 };
@@ -44,6 +44,7 @@ function describe(f: Fact): string {
     case 'at': return `左から ${f.pos + 1} 文字目は「${symText(f.sym)}」です。`;
     case 'used': return `「${symText(f.sym)}」は、式のどこかに必ず使われています。`;
     case 'unused': return `「${symText(f.sym)}」は、式に使われていません。`;
+    case 'mulDiv': return '「×」か「÷」の少なくともどちらかが、式に使われています。';
     case 'count': return `まだ決め手はありません。手がかりに合う式は ${f.total} 通りです。`;
   }
 }
@@ -52,14 +53,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const p = ids.parse(id)!;
   const n = LENGTH[p.roast];
   const secret = useMemo(() => secretFor(p.roast, p.seed), [id]);
-  const [st, setSt] = useState<State>(isState(saved, n) ? saved : { guesses: [], input: '', hints: 0 });
+  const [st, setSt] = useState<State>(() => {
+    if (!isState(saved, n)) return { guesses: [], input: '', hints: 0 };
+    // 当たっているのに解けた記録がない（保存の途中で閉じたなど）ときは、当たりの予想を外してもう一度決められるようにする
+    return solved ? saved : { ...saved, guesses: saved.guesses.filter((g) => g !== secret) };
+  });
   const stRef = useRef(st);
   const [hint, setHint] = useState<{ stage: 1 | 2; fact?: Fact } | null>(null);
   const [notice, setNotice] = useState('');
   const [said, setSaid] = useState('');
 
   const rows: Row[] = useMemo(() => st.guesses.map((g) => ({ guess: g, marks: feedback(secret, g) })), [st.guesses, secret]);
-  const cands = useMemo(() => candidates(n, rows), [rows, n]);
+  const cands = useMemo(() => candidates(p.roast, rows), [rows, p.roast]);
   /** 文字ごとの、いちばん良い手がかり（-1 = まだ試していない） */
   const best = useMemo(() => {
     const m = new Map<string, number>();
@@ -101,7 +106,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (g === secret) {
       onSolved({
         hintsUsed: next.hints,
-        explanation: `${next.guesses.length} 回で当たりました。答えは ${chars(secret).map(symText).join('')} です。${n} 文字の正しい式は、全部で ${candidates(n, []).length} 通りありました。`,
+        explanation: `${next.guesses.length} 回で当たりました。答えは ${chars(secret).map(symText).join('')} です。${n} 文字の${p.roast === 'dark' ? '、×か÷を含む' : ''}正しい式は、全部で ${answers(p.roast).length} 通りありました。`,
       });
     }
   };
@@ -222,7 +227,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       <details class="rules">
         <summary>ルール</summary>
         <ul>
-          <li>隠れた「正しい式」を当てます。文字数は、やさしい 6、ふつう 7、むずかしい 8 です。</li>
+          <li>隠れた「正しい式」を当てます。文字数は、やさしい 6、ふつう 7、むずかしい 8 です。むずかしいの答えには、× か ÷ が必ず入ります。</li>
           <li>式は「左辺 = 右辺」の形です。左辺は数と記号（+ − × ÷）を交互に並べ、右辺は 0 以上の整数 1 つです。かけ算・わり算を先に計算します。数は 0 から始めません。左辺の数は 2 桁までです。</li>
           <li>正しい式を予想して「決める」を押すと、1 文字ごとに手がかりが返ります。●（緑）は位置も合う、○（黄）は式にあるが位置が違う、色なしは式にない（または、もう数え終わった）文字です。</li>
           <li>同じ文字を 2 つ入れたとき、答えにその文字が 1 つしかなければ、色が付くのは 1 つだけです。</li>

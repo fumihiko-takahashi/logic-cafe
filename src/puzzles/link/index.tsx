@@ -100,6 +100,11 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   /** マスを押した（なぞり始めた）：点なら線を引き直す、線の途中ならそこまで戻す */
   const begin = (i: number): boolean => {
     const lines = S().lines.map((l) => l.slice());
+    // 伸ばしている線の先の隣（相手の点も含む）なら、まず伸ばす（押して引く遊び方）
+    if (active !== null) {
+      const l = lines[active];
+      if (l.length && !l.includes(i) && adjacent(n, l[l.length - 1], i) && extend(i)) return true;
+    }
     const e = endOf.get(i);
     if (e !== undefined) {
       lines[e] = [i];
@@ -163,7 +168,20 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const onMove = (e: PointerEvent) => {
     if (!drawing) return;
     const i = cellAt(e.clientX, e.clientY);
-    if (i !== null) extend(i);
+    if (i !== null) extendToward(i);
+  };
+  /** 速くなぞってマスを飛ばしたときは、間のマスを 1 つずつたどる */
+  const extendToward = (i: number) => {
+    if (active === null) return;
+    for (let guard = 0; guard < 2 * n; guard++) {
+      const l = S().lines[active];
+      if (!l.length) return;
+      const last = l[l.length - 1];
+      if (last === i || l.includes(i) || adjacent(n, last, i)) { extend(i); return; }
+      const [r, c, ri, ci] = [Math.floor(last / n), last % n, Math.floor(i / n), i % n];
+      const step = Math.abs(ri - r) >= Math.abs(ci - c) ? last + Math.sign(ri - r) * n : last + Math.sign(ci - c);
+      if (!extend(step)) return;
+    }
   };
   const onUp = () => {
     if (!drawing) return;

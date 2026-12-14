@@ -74,20 +74,35 @@ export function feedback(secret: string, guess: string): number[] {
   return res;
 }
 
+/** feedback を 3 進数の 1 つの数にしたもの（比べるときに速い） */
+function feedbackCode(secret: string, guess: string): number {
+  let code = 0;
+  const m = feedback(secret, guess);
+  for (let i = 0; i < m.length; i++) code = code * 3 + m[i];
+  return code;
+}
+
 export interface Row { guess: string; marks: number[] }
 
-export function candidates(len: number, rows: readonly Row[]): string[] {
-  return equations(len).filter((c) => rows.every((r) => feedback(c, r.guess).every((m, i) => m === r.marks[i])));
+/** 答えになりうる式（むずかしいは、かけ算かわり算を含む式だけ） */
+const answerCache = new Map<Roast, string[]>();
+export function answers(roast: Roast): string[] {
+  let list = answerCache.get(roast);
+  if (!list) {
+    list = equations(LENGTH[roast]).filter((s) => roast !== 'dark' || /[×÷]/.test(s));
+    answerCache.set(roast, list);
+  }
+  return list;
+}
+
+export function candidates(roast: Roast, rows: readonly Row[]): string[] {
+  return answers(roast).filter((c) => rows.every((r) => feedback(c, r.guess).every((m, i) => m === r.marks[i])));
 }
 
 export function secretFor(roast: Roast, seed: number): string {
-  const list = equations(LENGTH[roast]);
+  const list = answers(roast);
   const rng = mulberry32((seed ^ 0x65716773) >>> 0);
-  // むずかしいは、かけ算かわり算を含む式から選ぶ
-  for (;;) {
-    const s = list[Math.floor(rng() * list.length)];
-    if (roast !== 'dark' || /[×÷]/.test(s)) return s;
-  }
+  return list[Math.floor(rng() * list.length)];
 }
 
 /** ヒントで伝える、候補すべてに共通すること */
@@ -95,6 +110,7 @@ export type Fact =
   | { kind: 'at'; pos: number; sym: string }
   | { kind: 'used'; sym: string }
   | { kind: 'unused'; sym: string }
+  | { kind: 'mulDiv' }
   | { kind: 'count'; total: number };
 
 /**
@@ -115,6 +131,7 @@ export function pickFact(cands: readonly string[], known: readonly boolean[], tr
   for (const s of SYMBOLS) {
     if (!tried.has(s) && cands.every((c) => !c.includes(s))) return { kind: 'unused', sym: s };
   }
+  if (!tried.has('×') && !tried.has('÷') && cands.every((c) => /[×÷]/.test(c))) return { kind: 'mulDiv' };
   return { kind: 'count', total: cands.length };
 }
 
@@ -122,11 +139,17 @@ export function pickFact(cands: readonly string[], known: readonly boolean[], tr
 export function suggest(cands: readonly string[]): string | null {
   if (!cands.length) return null;
   if (cands.length <= 2) return cands[0];
-  const pool = cands.length > 120 ? cands.filter((_, i) => i % Math.ceil(cands.length / 120) === 0) : cands;
+  // 候補が多いときは、試す式も比べる相手も間引く（画面が止まらないように）
+  const sample = (list: readonly string[], max: number) =>
+    list.length > max ? list.filter((_, i) => i % Math.ceil(list.length / max) === 0) : list;
+  const pool = sample(cands, 40);
+  const against = sample(cands, 600);
   let best = pool[0], bestKinds = -1;
+  const seen = new Set<number>();
   for (const g of pool) {
-    const kinds = new Set(cands.map((c) => feedback(c, g).join(''))).size;
-    if (kinds > bestKinds) { best = g; bestKinds = kinds; }
+    seen.clear();
+    for (const c of against) seen.add(feedbackCode(c, g));
+    if (seen.size > bestKinds) { best = g; bestKinds = seen.size; }
   }
   return best;
 }

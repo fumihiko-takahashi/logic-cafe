@@ -58,6 +58,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       keys.add(k);
       return true;
     });
+    // 全部見つけてあるのに解けた記録がない（保存の途中で閉じたなど）ときは、最後の 1 つを外して見つけ直せるようにする
+    if (!solved && found.length >= answers.length) found.splice(answers.length - 1);
     return { ...saved, found };
   });
   const stRef = useRef(st);

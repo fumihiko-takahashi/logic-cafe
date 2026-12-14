@@ -28,7 +28,7 @@ export const RULES: Rule[] = [
   { id: 'firstMax', text: '最初の数が、いちばん大きい', test: ([a, b, c]) => a > b && a > c, level: 2 },
   { id: 'sumLe30', text: '3 つの合計が 30 以下', test: ([a, b, c]) => a + b + c <= 30, level: 2 },
   { id: 'anyTenPlus', text: '少なくとも 1 つは 10 以上', test: (t) => t.some((x) => x >= 10), level: 2 },
-  { id: 'arith', text: '同じ数ずつ増える（減る）', test: ([a, b, c]) => b - a === c - b, level: 3 },
+  { id: 'arith', text: '同じ数ずつ増える（減る）。差が 0 でもよい', test: ([a, b, c]) => b - a === c - b, level: 3 },
   { id: 'sumAB', text: '最初の 2 つの和が、最後の数', test: ([a, b, c]) => a + b === c, level: 3 },
   { id: 'sum3', text: '3 つの合計が 3 の倍数', test: ([a, b, c]) => (a + b + c) % 3 === 0, level: 3 },
   { id: 'nearStep', text: '隣どうしの差が、どれも 3 以下', test: ([a, b, c]) => Math.abs(a - b) <= 3 && Math.abs(b - c) <= 3, level: 3 },
@@ -108,5 +108,7 @@ export function bestTest(cands: readonly string[], tried: ReadonlySet<string>): 
 /** 選んだ規則と答えの規則で、結果が分かれる並びの一つ（まちがえたときに見せる） */
 export function separating(a: string, b: string): Triple {
   const ra = ruleById(a), rb = ruleById(b);
-  return ALL.find((t) => ra.test(t) !== rb.test(t))!;
+  const splits = (t: Triple) => ra.test(t) !== rb.test(t);
+  // 同じ数を含まない並びがあれば、そちらを見せる（同じ数のときの決まりに迷わないように）
+  return ALL.find((t) => splits(t) && t[0] !== t[1] && t[1] !== t[2] && t[0] !== t[2]) ?? ALL.find(splits)!;
 }

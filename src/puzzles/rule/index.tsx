@@ -37,7 +37,7 @@ function isState(v: unknown): v is State {
   return !!s && typeof s === 'object'
     && Array.isArray(s.tests) && s.tests.length <= 500 && s.tests.every((x) => x && isTriple(x.t))
     && Array.isArray(s.wrong) && s.wrong.every((w) => typeof w === 'string')
-    && Array.isArray(s.input) && s.input.length === 3 && s.input.every((x) => typeof x === 'string' && x.length <= 2)
+    && Array.isArray(s.input) && s.input.length === 3 && s.input.every((x) => typeof x === 'string' && x.length <= 4)
     && Number.isInteger(s.hints) && s.hints >= 0;
 }
 
@@ -64,16 +64,20 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const all: Test[] = useMemo(() => [...puzzle.examples.map((t) => ({ t, ok: true })), ...st.tests], [puzzle, st.tests]);
   const left = useMemo(() => consistent(puzzle, all), [puzzle, all]);
 
+  /** 全角数字・空白をならす */
+  const norm = (x: string) => x.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\s/g, '');
   const setInput = (k: number, v: string) => {
     const input = S().input.slice();
-    input[k] = v.replace(/[^0-9]/g, '').slice(0, 2);
+    // 打ったままを持ち、試すときに全角数字をならす（変換中の文字を書きかえない）
+    input[k] = v.slice(0, 4);
     persist({ ...S(), input });
   };
 
   const tryIt = () => {
     if (solved) return;
-    const nums = S().input.map((x) => Number(x));
-    if (S().input.some((x) => x === '') || nums.some((x) => !Number.isInteger(x) || x < MIN || x > MAX)) {
+    const raw = S().input.map(norm);
+    const nums = raw.map((x) => Number(x));
+    if (raw.some((x) => !/^[0-9]+$/.test(x)) || nums.some((x) => !Number.isInteger(x) || x < MIN || x > MAX)) {
       setNotice(`${MIN} から ${MAX} までの数を 3 つ入れてください。`);
       return;
     }
@@ -92,7 +96,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       setNotice('');
       setSaid('正解です');
       onSolved({
-        hintsUsed: S().hints,
+        // まちがえた選択は、ヒントを見たのと同じに数える（全部押して当てられないように）
+        hintsUsed: S().hints + S().wrong.length,
         explanation: `隠れた規則は「${answer.text}」でした。試した並びは ${S().tests.length} 個${S().wrong.length ? `、まちがえた選択は ${S().wrong.length} 回` : ''}です。`,
       });
       return;
@@ -144,7 +149,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       {!solved && (
         <div class="ru-input" role="group" aria-label="試す並び">
           {[0, 1, 2].map((k) => (
-            <input key={k} type="text" inputMode="numeric" pattern="[0-9]*" maxLength={2} value={st.input[k]}
+            <input key={k} type="text" inputMode="numeric" maxLength={4} value={st.input[k]}
               aria-label={`${k + 1} つ目の数（${MIN}〜${MAX}）`}
               onInput={(e) => setInput(k, (e.target as HTMLInputElement).value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); tryIt(); } }} />
@@ -190,7 +195,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         <ul>
           <li>{MIN} から {MAX} までの数を 3 つ並べて「試す」を押すと、隠れた規則に合うか（○）合わないか（×）が返ります。同じ数を並べてもかまいません。</li>
           <li>はじめの 2 つの例は、規則に合う並びです。どの選択肢にも合うので、例だけでは決められません。</li>
-          <li>規則がわかったら、選択肢から選びます。まちがえると、その規則と答えの結果が分かれる並びを一つ教えます。</li>
+          <li>規則がわかったら、選択肢から選びます。まちがえると、その規則と答えの結果が分かれる並びを一つ教えます。まちがえて選んだときは、ヒントを見たのと同じ扱いになります。</li>
+          <li>同じ数を含む並びでは、「小さい順」「いちばん大きい」などは合いません（同じ数は、大きくも小さくもないため）。</li>
           <li>試す回数に決まりはありません。少ない回数で当てられるでしょうか。「最初から」は、試した結果を消します。</li>
         </ul>
       </details>

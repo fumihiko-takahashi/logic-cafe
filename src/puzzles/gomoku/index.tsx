@@ -52,6 +52,9 @@ function replay(start: Board, n: number, moves: readonly number[]) {
 const COLS = 'ABCDEFGHJ';
 const pointName = (n: number, i: number) => `${COLS[i % n]}${n - Math.floor(i / n)}`;
 
+/** 勝ち筋を探す手数の上限。四を打つたびに空きが 2 つ減るので、実際には盤の空きが尽きるまで探すのと同じ */
+const HORIZON = 40;
+
 function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const p = ids.parse(id)!;
   const puzzle = useMemo(() => generate(p.roast, p.seed), [id]);
@@ -74,7 +77,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const S = () => stRef.current;
   const cur = useMemo(() => replay(puzzle.board, n, st.moves), [puzzle, st.moves]);
   /** この局面から、まだ四を続けて勝てるか（勝てないときだけ知らせる） */
-  const stuck = useMemo(() => !cur.won && st.moves.length > 0 && shortestWin(cur.board, n, 8) < 0, [cur]);
+  const stuck = useMemo(() => !cur.won && st.moves.length > 0 && shortestWin(cur.board, n, HORIZON) < 0, [cur]);
 
   const play = (i: number, hintsUsed = S().hints) => {
     if (solved || cur.won) return;
@@ -135,7 +138,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const askHint = () => {
     if (solved || cur.won) return;
     if (stuck) { setNotice('この局面からは、もう勝てません。「戻す」で手を戻してから、ヒントを押してください。'); return; }
-    const left = shortestWin(cur.board, n, 8);
+    const left = shortestWin(cur.board, n, HORIZON);
     const at = winningMove(cur.board, n, left);
     if (at < 0) return;
     if (hint && hint.at === at) { play(at, S().hints + 1); return; }
