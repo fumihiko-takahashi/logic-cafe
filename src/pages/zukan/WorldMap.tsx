@@ -1,8 +1,8 @@
 // 旅のノートの世界地図。陸地の形は scripts/build-map.ts で作った 1 本のパス。
-// 訪れた街にピン、旅した順に点線、まだ訪れていない街は淡い点（名前は伏せる）。
+// 訪れた街にピン、旅した順に点線（太平洋を越えるほうが近い区間は、地図の端で折り返す）、まだ訪れていない街は淡い点（名前は伏せる）。
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import map from '../../data/collection/world-map.json';
-import { MAP_HEIGHT, MAP_WIDTH, project } from '../../lib/geo';
+import { MAP_HEIGHT, MAP_WIDTH, project, routePath } from '../../lib/geo';
 import { CITIES, HOME, cityById } from '../../collection/data';
 import type { CollectionState } from '../../progress/collection';
 
@@ -145,7 +145,7 @@ export function WorldMap({ state, choose, onOpenCity, area, onArea }: MapProps) 
         <rect class="sea" x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} />
         <path class="land" d={map.land} style={{ strokeWidth: 0.8 * u }} />
         {route.length > 1 && (
-          <polyline class="route" points={route.map((p) => p.join(',')).join(' ')} style={{ strokeWidth: 1.6 * u, strokeDasharray: `${3 * u} ${4 * u}` }} />
+          <path class="route" d={routePath([HOME, ...visited])} style={{ strokeWidth: 1.6 * u, strokeDasharray: `${3 * u} ${4 * u}` }} />
         )}
         {/* 出発地 */}
         <g transform={`translate(${route[0][0]} ${route[0][1]})`}>

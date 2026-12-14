@@ -26,3 +26,28 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
+
+type LonLat = { lon: number; lat: number };
+
+/**
+ * 旅した順に街を結ぶ点線の SVG パス。
+ * 経度の差が 180 度を超える区間は、反対回り（太平洋側など）のほうが近いので、
+ * 地図の端で切って、反対側の端から続ける。
+ */
+export function routePath(points: readonly LonLat[]): string {
+  if (points.length < 2) return '';
+  const xy = (lon: number, lat: number) => project(lon, lat).map((v) => Math.round(v * 100) / 100).join(' ');
+  let d = `M${xy(points[0].lon, points[0].lat)}`;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    const dLon = b.lon - a.lon;
+    if (Math.abs(dLon) <= 180) { d += ` L${xy(b.lon, b.lat)}`; continue; }
+    // 東へ越えるなら +180 度の端、西へ越えるなら −180 度の端で切る
+    const edge = dLon < 0 ? 180 : -180;
+    const bLon = b.lon + (dLon < 0 ? 360 : -360);
+    const t = (edge - a.lon) / (bLon - a.lon);
+    const lat = a.lat + (b.lat - a.lat) * t;
+    d += ` L${xy(edge, lat)} M${xy(-edge, lat)} L${xy(b.lon, b.lat)}`;
+  }
+  return d;
+}
