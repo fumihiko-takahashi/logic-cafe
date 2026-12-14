@@ -35,7 +35,7 @@ describe('expressions', () => {
 
 describe.each(roasts)('三枚の式 %s', (roast) => {
   const spec = T.SPEC[roast];
-  it.each([1, 2, 3, 4, 5, 6, 7, 8])('seed %i: lists every set of three that makes the target', (seed) => {
+  it.each(Array.from({ length: 40 }, (_, i) => i + 1))('seed %i: lists every set of three that makes the target', (seed) => {
     const p = T.generate(roast, seed);
     expect(p.tiles).toHaveLength(T.TILE_COUNT);
     expect(new Set(p.tiles.map((t) => t.op + t.n)).size).toBe(T.TILE_COUNT);
@@ -53,8 +53,15 @@ describe.each(roasts)('三枚の式 %s', (roast) => {
     expect(p.target).toBeGreaterThanOrEqual(spec.target[0]);
     expect(p.target).toBeLessThanOrEqual(spec.target[1]);
     for (const x of p.answers) expect(intValue(T.exprOf(p.tiles, x.order).nums, T.exprOf(p.tiles, x.order).ops)).toBe(p.target);
-    // 違う組が同じ式に見えない
-    expect(new Set(p.answers.map((x) => T.textOf(p.tiles, x.order))).size).toBe(p.answers.length);
+    // 違う組が同じ式に見えない（目標になる並べ方すべてで比べる）
+    const owner = new Map<string, string>();
+    for (const x of p.answers) for (const o of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((q) => q.map((k) => x.set[k]))) {
+      const e = T.exprOf(p.tiles, o);
+      if (intValue(e.nums, e.ops) !== p.target) continue;
+      const text = T.textOf(p.tiles, o), key = T.setKey(x.set);
+      expect(owner.get(text) ?? key, `${text}`).toBe(key);
+      owner.set(text, key);
+    }
     if (roast === 'dark') expect(p.answers.some((x) => x.order.slice(1).some((i) => p.tiles[i].op === '÷'))).toBe(true);
   });
   it('is deterministic', () => {

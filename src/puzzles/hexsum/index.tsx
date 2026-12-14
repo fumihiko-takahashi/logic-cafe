@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import { numText } from '../expr';
+import { keyIsForBoard } from '../keys';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 import { CELLS, CELL_COUNT, SPEC, generate, lineKey, lineOf, linesFor, sumOf } from './engine';
@@ -57,6 +58,11 @@ const hexPath = (i: number) => {
     return `${k ? 'L' : 'M'}${(x + r * Math.cos(a)).toFixed(2)} ${(y + r * Math.sin(a)).toFixed(2)}`;
   }).join('') + 'Z';
 };
+/** 読み上げ用の場所「上から 2 段目、左から 3 番目」 */
+const where = (i: number) => {
+  const { q, r } = CELLS[i];
+  return `上から ${r + 3} 段目、左から ${q - Math.max(-2, -2 - r) + 1} 番目`;
+};
 const W = R * Math.sqrt(3) * 5 + 8, H = R * 1.5 * 4 + R * 2 + 8;
 
 function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
@@ -64,7 +70,20 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const { nums, targets } = useMemo(() => generate(p.roast, p.seed), [id]);
   const rounds = SPEC[p.roast].rounds;
   const all = useMemo(() => targets.map((t) => linesFor(nums, t)), [nums, targets]);
-  const [st, setSt] = useState<State>(isState(saved, rounds) ? saved : emptyState(rounds));
+  // 保存データは、その目標の答えになる並びだけを、重ならないように残す
+  const [st, setSt] = useState<State>(() => {
+    if (!isState(saved, rounds)) return emptyState(rounds);
+    const found = saved.found.map((f, r) => {
+      const keys = new Set<string>();
+      return f.filter((l) => {
+        const k = lineKey(l);
+        if (sumOf(nums, l) !== targets[r] || keys.has(k)) return false;
+        keys.add(k);
+        return true;
+      });
+    });
+    return { ...saved, found };
+  });
   const stRef = useRef(st);
   const [hint, setHint] = useState<{ stage: 1 | 2; line: number[] } | null>(null);
   const [notice, setNotice] = useState('');
@@ -169,7 +188,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (solved || e.metaKey || e.ctrlKey || e.altKey || !keyIsForBoard(e)) return;
       if (e.key === 'Escape' || e.key === 'Backspace') { clearSel(); e.preventDefault(); }
     };
     window.addEventListener('keydown', onKey);
@@ -194,7 +213,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           return (
             <g key={i} class={`hx-cell${s >= 0 ? ' sel' : ''}${hintCells.includes(i) ? ' hint-cell' : ''}${onLine.has(i) ? ' got' : ''}`}
               role="button" tabIndex={solved ? -1 : 0} aria-pressed={s >= 0}
-              aria-label={`${nums[i]}${s >= 0 ? '、選んでいます' : ''}`}
+              aria-label={`${where(i)}、${numText(nums[i])}${onLine.has(i) ? '、見つけた並び' : ''}${hintCells.includes(i) ? '、ヒント' : ''}${s >= 0 ? '、選んでいます' : ''}`}
               onClick={() => tap(i)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } }}>
               <path d={hexPath(i)} />
@@ -223,7 +242,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           {hint && (
             <p class="hint" role="status"><b>ヒント</b>
               {hint.stage === 1
-                ? `光っている ${numText(nums[hint.line[1]])} のマスを真ん中にした並びが、まだ見つかっていません。`
+                ? `光っている ${numText(nums[hint.line[1]])} のマス（${where(hint.line[1])}）を真ん中にした並びが、まだ見つかっていません。`
                 : `光っている 3 マス（${hint.line.map((i) => numText(nums[i])).join(' + ')}）の合計が ${target} です。`}
             </p>
           )}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import { exprSpeech, fracText, numText, opText } from '../expr';
+import { keyIsForBoard } from '../keys';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 import { ROW_SIZES, TILE_COUNT, exprOf, generate, setKey, textOf, valueOf, type Answer } from './engine';
@@ -47,7 +48,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const p = ids.parse(id)!;
   const puzzle = useMemo(() => generate(p.roast, p.seed), [id]);
   const { tiles, target, answers } = puzzle;
-  const [st, setSt] = useState<State>(isState(saved) ? saved : emptyState());
+  // 保存データは、目標になる組だけを、重ならないように残す（壊れたデータで完成できなくならないように）
+  const [st, setSt] = useState<State>(() => {
+    if (!isState(saved)) return emptyState();
+    const keys = new Set<string>();
+    const found = saved.found.filter((o) => {
+      const v = valueOf(tiles, o), k = setKey(o);
+      if (!v || v.d !== 1 || v.n !== target || keys.has(k)) return false;
+      keys.add(k);
+      return true;
+    });
+    return { ...saved, found };
+  });
   const stRef = useRef(st);
   /** ヒント：1 = 1 枚を光らせる、2 = 3 枚と順番を光らせる */
   const [hint, setHint] = useState<{ stage: 1 | 2; answer: Answer } | null>(null);
@@ -151,7 +163,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (solved || e.metaKey || e.ctrlKey || e.altKey || !keyIsForBoard(e)) return;
       if (e.key === 'Escape' || e.key === 'Backspace') { clearSel(); e.preventDefault(); }
     };
     window.addEventListener('keydown', onKey);
@@ -165,7 +177,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   return (
     <div class="tr">
-      <p class="tr-target" aria-live="polite">
+      <p class="tr-target">
         目標 <b>{target}</b>
         <span class="tr-count">{solved ? `${answers.length} 組すべて見つけました` : `${st.found.length} / ${answers.length} 組`}</span>
       </p>

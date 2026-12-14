@@ -71,6 +71,27 @@ export const SPEC: Record<Roast, Spec> = {
   dark: { ops: ['+', '-', '×', '÷'], count: [4, 5], target: [10, 60] },
 };
 
+/** 目標になる並べ方の式（表示）を、組ごとにすべて出す */
+export function textsOf(tiles: readonly Tile[], a: Answer, target: number): string[] {
+  return PERMS.map((p) => p.map((k) => a.set[k])).filter((o) => {
+    const v = valueOf(tiles, o);
+    return v && v.d === 1 && v.n === target;
+  }).map((o) => textOf(tiles, o));
+}
+
+/** どの式を見ても、どの組か一つに決まる（違う組が同じ式に見えない） */
+export function distinguishable(tiles: readonly Tile[], list: readonly Answer[], target: number): boolean {
+  const seen = new Set<string>();
+  for (const a of list) {
+    const mine = new Set(textsOf(tiles, a, target));
+    for (const t of mine) {
+      if (seen.has(t)) return false;
+    }
+    mine.forEach((t) => seen.add(t));
+  }
+  return true;
+}
+
 /** むずかしいでは、わり算を使う組が少なくとも 1 つある目標を選ぶ */
 const usesDivision = (tiles: readonly Tile[], a: Answer) => a.order.slice(1).some((i) => tiles[i].op === '÷');
 
@@ -92,7 +113,7 @@ export function generate(roast: Roast, seed: number): Puzzle {
       if (list.length < spec.count[0] || list.length > spec.count[1]) continue;
       if (roast === 'dark' && !list.some((a) => usesDivision(tiles, a))) continue;
       // 1 枚目の記号は使わないので、違う組が同じ式に見えることがある。見分けられる目標だけにする
-      if (new Set(list.map((a) => textOf(tiles, a.order))).size < list.length) continue;
+      if (!distinguishable(tiles, list, t)) continue;
       pool.push(t);
     }
     if (!pool.length) continue;

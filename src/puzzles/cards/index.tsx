@@ -4,6 +4,7 @@ import { HintButton } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
 import { evaluate, fracText, opSpeech, opText, type Op } from '../expr';
+import { keyIsForBoard } from '../keys';
 import { seededId } from '../seeded';
 import { MAX_HINTS, type Genre, type PlayProps, type PuzzleMeta, type Roast } from '../types';
 import { closestSolution, generate, textOf } from './engine';
@@ -151,7 +152,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (solved || e.metaKey || e.ctrlKey || e.altKey || !keyIsForBoard(e)) return;
       const k = e.key;
       const opKey: Record<string, Op> = { '+': '+', '-': '-', '*': '×', x: '×', '/': '÷' };
       if (/^[0-9]$/.test(k)) {
