@@ -50,7 +50,11 @@ export function navigate(path: string): void {
 export function useRoute(): Route {
   const [route, setRoute] = useState(() => parseHash(location.hash));
   useEffect(() => {
+    // なくしたページのリンクは、アドレスもトップに書きかえる
+    const fixOld = () => { if (/^#\/?stamps\/?$/.test(location.hash)) history.replaceState(null, '', '#/'); };
+    fixOld();
     const on = () => {
+      fixOld();
       setRoute(parseHash(location.hash));
       window.scrollTo(0, 0);
     };

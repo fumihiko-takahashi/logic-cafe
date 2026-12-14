@@ -16,20 +16,23 @@ describe('旅の点線', () => {
     expect(s[0]).toHaveLength(2);
   });
 
-  it('太平洋を越えるほうが近いときは、地図の端で切って反対側から続ける', () => {
+  it('太平洋を越えるほうが近いときは、地図の外まで引いて、反対側の外から続ける', () => {
     for (const [a, b] of [[tokyo, losAngeles], [losAngeles, tokyo]]) {
       const s = strokes(routePath([a, b]));
       expect(s).toHaveLength(2);
       const [first, second] = s;
-      // 東京は右側、ロサンゼルスは左側。線は外側の端へ向かう
-      const right = (p: number[]) => p[0] > MAP_WIDTH / 2;
-      expect(right(first[0])).not.toBe(right(second[1]));
-      expect(right(first[1])).toBe(right(first[0]));
-      expect(right(second[0])).toBe(right(second[1]));
-      // 端で切った高さは、両側で同じ
-      expect(first[1][1]).toBeCloseTo(second[0][1], 5);
-      // 端の点は、地図の外側（中央より遠い）にある
-      expect(Math.abs(first[1][0] - MAP_WIDTH / 2)).toBeGreaterThan(Math.abs(first[0][0] - MAP_WIDTH / 2));
+      // 1 本目は、地図の外（出発地に近い側の端の向こう）まで出る
+      const east = a === tokyo;
+      if (east) { expect(first[1][0]).toBeGreaterThan(MAP_WIDTH); expect(second[0][0]).toBeLessThan(0); }
+      else { expect(first[1][0]).toBeLessThan(0); expect(second[0][0]).toBeGreaterThan(MAP_WIDTH); }
+      // 2 本は、同じ直線を地図の幅だけずらしたもの（左右の端で切れる高さがそろう）
+      const slope = (p: number[][]) => (p[1][1] - p[0][1]) / (p[1][0] - p[0][0]);
+      expect(slope(first)).toBeCloseTo(slope(second), 6);
+      expect(Math.abs(first[1][0] - second[1][0])).toBeCloseTo(MAP_WIDTH, 1);
+      const yAt = (p: number[][], x: number) => p[0][1] + slope(p) * (x - p[0][0]);
+      expect(yAt(first, east ? MAP_WIDTH : 0)).toBeCloseTo(yAt(second, east ? 0 : MAP_WIDTH), 1);
+      expect(first[1][1]).toBeCloseTo(second[1][1], 2);
+      expect(first[0][1]).toBeCloseTo(second[0][1], 2);
     }
   });
 

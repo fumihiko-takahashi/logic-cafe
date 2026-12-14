@@ -32,22 +32,21 @@ type LonLat = { lon: number; lat: number };
 /**
  * 旅した順に街を結ぶ点線の SVG パス。
  * 経度の差が 180 度を超える区間は、反対回り（太平洋側など）のほうが近いので、
- * 地図の端で切って、反対側の端から続ける。
+ * 行き先を地図の幅だけ横にずらした位置まで引き、出発地を反対にずらした位置から行き先へ引き直す。
+ * 2 本は同じ直線をずらしたものなので、地図の左右の端で同じ高さになる。はみ出た部分は SVG の表示範囲で切れる
  */
 export function routePath(points: readonly LonLat[]): string {
   if (points.length < 2) return '';
-  const xy = (lon: number, lat: number) => project(lon, lat).map((v) => Math.round(v * 100) / 100).join(' ');
-  let d = `M${xy(points[0].lon, points[0].lat)}`;
+  const fmt = ([x, y]: [number, number]) => `${Math.round(x * 100) / 100} ${Math.round(y * 100) / 100}`;
+  let d = `M${fmt(project(points[0].lon, points[0].lat))}`;
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1], b = points[i];
+    const pa = project(a.lon, a.lat), pb = project(b.lon, b.lat);
     const dLon = b.lon - a.lon;
-    if (Math.abs(dLon) <= 180) { d += ` L${xy(b.lon, b.lat)}`; continue; }
-    // 東へ越えるなら +180 度の端、西へ越えるなら −180 度の端で切る
-    const edge = dLon < 0 ? 180 : -180;
-    const bLon = b.lon + (dLon < 0 ? 360 : -360);
-    const t = (edge - a.lon) / (bLon - a.lon);
-    const lat = a.lat + (b.lat - a.lat) * t;
-    d += ` L${xy(edge, lat)} M${xy(-edge, lat)} L${xy(b.lon, b.lat)}`;
+    if (Math.abs(dLon) <= 180) { d += ` L${fmt(pb)}`; continue; }
+    // 東へ越える（行き先が地図の左側）なら右へ、西へ越えるなら左へずらす
+    const w = dLon < 0 ? MAP_WIDTH : -MAP_WIDTH;
+    d += ` L${fmt([pb[0] + w, pb[1]])} M${fmt([pa[0] - w, pa[1]])} L${fmt(pb)}`;
   }
   return d;
 }

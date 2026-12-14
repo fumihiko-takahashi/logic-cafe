@@ -580,11 +580,11 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
 .stampdeck .deck {
   display: grid; position: relative;
   padding: 6px 6px 34px; margin: -6px -6px 0;
-  overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab;
+  overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; cursor: grab;
   border-radius: 16px; outline-offset: 2px;
 }
 .stampdeck .deck.dragging { cursor: grabbing; }
-.stampdeck .deck.single { padding-bottom: 6px; cursor: auto; }
+.stampdeck .deck.single { padding-bottom: 6px; cursor: auto; touch-action: auto; user-select: auto; }
 .stampdeck .deck-card {
   grid-area: 1 / 1;
   transform-origin: 50% 100%;
@@ -596,4 +596,5 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
 .stampdeck .deck-nav .btn { min-width: 44px; font-size: 1.3rem; line-height: 1; }
 .stampdeck .deck-caption { margin: 0; text-align: center; color: var(--sub); font-size: 0.85rem; }
 .stampdeck .deck-no { display: block; font-family: var(--font-head); color: var(--ink); font-size: 0.95rem; }
+.stampdeck .deck-hint.off { visibility: hidden; }
 .stampdeck .deck-hint { margin: 6px 0 0; text-align: center; color: var(--sub); font-size: 0.78rem; }

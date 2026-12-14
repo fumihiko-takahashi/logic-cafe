@@ -43,7 +43,7 @@ export function Home() {
                 const pct = genreProgress(g, coll.solvedBy);
                 return (
                 <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}
-                  aria-label={`${g.name}、${g.short}、${pct}% 解きました`}>
+                  aria-label={`${g.name}、${g.short}、進み具合 ${pct}%`}>
                   <span class="genre-side">
                     <span class="genre-badge"><GenreIcon genre={g.id} /></span>
                     <span class={`genre-pct${pct === 100 ? ' full' : ''}`} aria-hidden="true">{pct}%</span>

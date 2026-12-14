@@ -154,7 +154,8 @@ export function StampDeck({ current, filled }: { current: Stamp[]; filled: Stamp
           ›
         </button>
       </div>}
-      {last > 0 && index === 0 && <p class="deck-hint">左にスライドすると、埋まったカードが見られます</p>}
+      {/* めくった後も場所は残す（下の内容が動かないように） */}
+      {last > 0 && <p class={`deck-hint${index === 0 ? '' : ' off'}`} aria-hidden={index !== 0}>左にスライドすると、埋まったカードが見られます</p>}
     </div>
   );
 }
