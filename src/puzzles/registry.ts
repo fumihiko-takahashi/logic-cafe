@@ -14,12 +14,16 @@ import { slideGenre } from './slide';
 import { flipGenre } from './flip';
 import { jugGenre } from './jug';
 import { skylineGenre } from './skyline';
+import { trioGenre } from './trio';
+import { hexsumGenre } from './hexsum';
+import { cardsGenre } from './cards';
 
 /** ホームでの並び。遊び方の近いものをまとめる */
 export const GENRE_GROUPS: { name: string; genres: Genre[] }[] = [
   { name: '盤面に書きこむ', genres: [nanpureGenre, loopGenre, nonogramGenre, bridgesGenre, lampGenre, skylineGenre] },
   { name: '動かして試す', genres: [packGenre, slideGenre, flipGenre, jugGenre, guessGenre] },
   { name: '読んで考える', genres: [deductionGenre, maskedGenre, insightGenre] },
+  { name: '数で組み立てる', genres: [trioGenre, hexsumGenre, cardsGenre] },
 ];
 
 export const GENRES: Genre[] = GENRE_GROUPS.flatMap((g) => g.genres);

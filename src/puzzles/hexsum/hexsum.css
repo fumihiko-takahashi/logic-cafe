@@ -1,0 +1,14 @@
+.hx { max-width: 460px; margin: 0 auto; }
+.hx-target { display: flex; align-items: baseline; justify-content: center; gap: 8px 14px; flex-wrap: wrap; margin: 0 0 8px; color: var(--sub); font-size: 0.95rem; }
+.hx-target b { font-size: 2rem; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.hx-round, .hx-count { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+.hx-board { display: block; width: 100%; max-width: 360px; margin: 0 auto 12px; touch-action: manipulation; }
+.hx-cell { cursor: pointer; outline: none; }
+.hx-cell path { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.hx-num { font-size: 19px; fill: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; user-select: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.hx-cell.sel path { fill: var(--select); stroke: var(--accent); stroke-width: 2.5; }
+.hx-cell.hint-cell path { stroke: var(--ok); stroke-width: 3; }
+.hx-cell:focus-visible path { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 4 3; }
+.hx-cell.got path { fill: var(--soft); }
+.hx-line { stroke: var(--ok); stroke-width: 4; stroke-linecap: round; opacity: 0.5; pointer-events: none; }
