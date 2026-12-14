@@ -158,6 +158,31 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <path d="M21.5 18.5h4.5v13h-4.5z" fill="currentColor" fill-opacity="0.3" stroke="none" />
       <path d="M23 21.5h1.5M23 24.5h1.5M23 27.5h1.5" stroke-width="1" stroke-linecap="round" />
     </g>
+  ) : genre === 'trio' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <rect x="21" y="14.5" width="6" height="6" rx="1" />
+      <rect x="17.5" y="21" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.3" />
+      <rect x="24.5" y="21" width="6" height="6" rx="1" />
+      <rect x="14" y="27.5" width="6" height="6" rx="1" />
+      <rect x="21" y="27.5" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.3" />
+      <rect x="28" y="27.5" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.3" />
+    </g>
+  ) : genre === 'hexsum' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M24 15.2l3.4 2v3.9L24 23.1l-3.4-2v-3.9z" />
+      <path d="M17.2 19.1l3.4 2V25l-3.4 2-3.4-2v-3.9z" />
+      <path d="M30.8 19.1l3.4 2V25l-3.4 2-3.4-2v-3.9z" />
+      <path d="M24 23.1l3.4 2V29L24 31l-3.4-2v-3.9z" />
+      <path d="M17.2 27l3.4 2v3.9" />
+      <path d="M30.8 27l-3.4 2v3.9" />
+      <path d="M17.2 23.1L30.8 23.1" stroke-width="2" stroke-linecap="round" />
+    </g>
+  ) : genre === 'cards' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="14.5" y="17" width="8" height="11" rx="1.2" transform="rotate(-8 18.5 22.5)" />
+      <rect x="25.5" y="17" width="8" height="11" rx="1.2" transform="rotate(8 29.5 22.5)" fill="currentColor" fill-opacity="0.25" />
+      <path d="M24 30v4M22 32h4" stroke-linecap="round" />
+    </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />

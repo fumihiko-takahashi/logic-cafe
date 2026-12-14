@@ -1,0 +1,41 @@
+.tr { max-width: 460px; margin: 0 auto; }
+.tr-target { display: flex; align-items: baseline; justify-content: center; gap: 8px 14px; flex-wrap: wrap; margin: 0 0 12px; color: var(--sub); font-size: 0.95rem; }
+.tr-target b { font-size: 2rem; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tr-count { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+.tr-pyramid { display: grid; gap: 6px; justify-content: center; margin: 0 0 12px; }
+.tr-row { display: flex; justify-content: center; gap: 6px; }
+.tr-tile {
+  position: relative; width: 66px; height: 66px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; gap: 2px; font-variant-numeric: tabular-nums;
+}
+.tr-tile .op { font-size: 1.1rem; color: var(--sub); }
+.tr-tile .n { font-size: 1.6rem; }
+.tr-tile .no { position: absolute; left: 5px; top: 3px; font-size: 0.65rem; color: var(--sub); }
+.tr-tile .ord {
+  position: absolute; right: -6px; top: -6px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font-size: 0.75rem; display: flex; align-items: center; justify-content: center;
+}
+.tr-tile .ord.hint { background: var(--ok); top: auto; bottom: -6px; }
+.tr-tile.sel { border: 2px solid var(--accent); background: var(--select); }
+.tr-tile.hint-cell { box-shadow: inset 0 0 0 2px var(--ok); }
+.tr-tile:disabled { cursor: default; }
+.tr-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tr-expr { min-height: 2.2em; display: flex; justify-content: center; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 1.3rem; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.tr-expr .o { color: var(--sub); margin: 0 6px 0 0; }
+.tr-expr .eq { color: var(--accent); margin-left: 4px; }
+.tr-expr .ph { font-size: 0.9rem; color: var(--sub); }
+
+.tr-found { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; }
+.tr-slot {
+  min-width: 7em; padding: 4px 10px; border: 1px dashed var(--line); border-radius: var(--radius);
+  text-align: center; color: var(--sub); font-size: 0.95rem; font-variant-numeric: tabular-nums;
+}
+.tr-slot.got { border: 1px solid var(--ok); color: var(--ink); background: var(--soft); }
+
+@media (max-width: 360px) {
+  .tr-tile { width: 58px; height: 58px; }
+  .tr-tile .n { font-size: 1.4rem; }
+}

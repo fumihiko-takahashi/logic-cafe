@@ -1,0 +1,26 @@
+.cd { max-width: 480px; margin: 0 auto; }
+.cd-target { text-align: center; margin: 0 0 12px; color: var(--sub); font-size: 0.95rem; }
+.cd-target b { font-size: 2rem; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 6px; }
+
+.cd-line { display: grid; justify-content: center; align-items: center; gap: 4px; margin: 0 0 4px; }
+.cd-slot {
+  height: 54px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--bg);
+  font-size: 1.5rem; color: var(--ink); padding: 0; font-variant-numeric: tabular-nums;
+}
+.cd-slot { width: 100%; }
+.cd-slot.op { height: 44px; font-size: 1.2rem; }
+.cd-slot.on { border-style: solid; border-color: var(--accent); background: var(--surface); cursor: pointer; }
+.cd-slot:disabled { cursor: default; }
+.cd-value { text-align: center; font-size: 1.3rem; min-height: 1.6em; margin: 0 0 10px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.cd-value.ok { color: var(--ok); }
+
+.cd-hand { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.cd-card {
+  width: 50px; height: 62px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  font-size: 1.5rem; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 0 var(--line);
+}
+.cd-card.op { width: 44px; height: 50px; font-size: 1.3rem; color: var(--accent); }
+.cd-card:disabled { opacity: 0.2; cursor: default; box-shadow: none; }
+.cd button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pad .tools.cd-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; }
