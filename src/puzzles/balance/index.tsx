@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import {
@@ -63,7 +63,16 @@ function readState(v: unknown, p: BalancePuzzle): State | null {
     if (!w || !Array.isArray(w.l) || !Array.isArray(w.r) || !validPlacement(p, w.l, w.r) || !isInt(w.res, -1, 1)) return null;
     if (!candsAfter(p, s.ws.slice(0, i + 1)).length) return null;
   }
-  if (s.wrong !== null && (typeof s.wrong !== 'object' || !isInt(s.wrong.ball, 0, p.n - 1))) return null;
+  if (s.wrong !== null) {
+    const w = s.wrong;
+    const okCand = (c: unknown) => {
+      const x = c as Cand | null;
+      return !!x && typeof x === 'object' && isInt(x.ball, 0, p.n - 1) && (x.dir === 1 || x.dir === -1);
+    };
+    if (!w || typeof w !== 'object' || !isInt(w.ball, 0, p.n - 1) || !isInt(w.dir, -1, 1) || typeof w.wasDecided !== 'boolean') return null;
+    if (w.other !== null && !okCand(w.other)) return null;
+    if (p.mode === 'both' && w.dir === 0) return null;
+  }
   return s;
 }
 
@@ -164,6 +173,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const [hint, setHint] = useState<Hint | null>(null);
   const [notice, setNotice] = useState('');
   const [said, setSaid] = useState('');
+  const wrongRef = useRef<HTMLDivElement>(null);
 
   const cands = useMemo(() => candsAfter(p, st.ws), [st.ws]);
   const left = p.k - st.ws.length;
@@ -212,6 +222,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const res = respond(p, sp.seed, st.ws, L, R);
     const next = { ...st, ws: [...st.ws, { l: L, r: R, res }] };
     commit(next);
+    setPick(null);
     setSaid(`${next.ws.length} 回目：${RES_TEXT[res]}`);
   };
 
@@ -238,6 +249,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   // ---------- ヒント ----------
   const askHint = () => {
     if (locked) return;
+    // 答えが決まった・もう決めきれないときの一言は、出ているあいだ押しても同じなので、数えない
+    if (hint && !hint.plan) return;
     if (hint && hint.stage === 1 && hint.plan) {
       setHint({ ...hint, stage: 2 });
       return;
@@ -271,6 +284,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     onSave(next);
   };
 
+  // 不正解で玉のボタンが押せなくなったら、キーボードの位置を「最初から」へ移す
+  // （開いた直後に保存された不正解を表示するときは、位置を動かさない）
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (mounted.current && st.wrong) wrongRef.current?.querySelector('button')?.focus();
+    mounted.current = true;
+  }, [st.wrong !== null]);
+
   const hl = useMemo(() => (hint?.stage === 2 && hint.plan ? planToBalls(p, cands, hint.plan) : null), [hint, cands]);
 
   const wrongText = (w: Wrong) => {
@@ -303,7 +324,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           ].filter(Boolean).join(' ');
           const label = `${no(b, p)}、${['外', '左の皿', '右の皿'][pos]}${!isRef && st.marks[b] ? `、印：${MARK_NAME[st.marks[b]]}` : ''}`;
           return (
-            <button key={b} class={cls} onClick={() => tap(b)} disabled={locked || (isRef && tool !== 'place')} aria-label={label}>
+            <button key={b} class={cls} onClick={() => tap(b)} disabled={locked || (isRef && tool !== 'place')} aria-label={label} aria-pressed={tool === 'answer' && !isRef ? pick === b : undefined}>
               <span class="bal-chip-no">{isRef ? '本物' : b + 1}</span>
               {!isRef && st.marks[b] ? <span class={`bal-chip-mark m${st.marks[b]}`}>{MARK_GLYPH[st.marks[b]]}</span> : null}
               {pos ? <span class="bal-chip-pos">{pos === 1 ? '左' : '右'}</span> : null}
@@ -314,7 +335,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       <p class="sr-only" aria-live="polite">{said}</p>
 
       {st.wrong && (
-        <div class="bal-wrong" role="status">
+        <div class="bal-wrong" role="status" ref={wrongRef}>
           <p class="notice">{wrongText(st.wrong)}</p>
           <div class="row" style={{ justifyContent: 'center' }}>
             <StartOver disabled={false} onConfirm={() => { commit(empty(st.hints)); setPick(null); setTool('place'); }} />
@@ -356,7 +377,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           )}
           {notice && <p class="notice" role="status">{notice}</p>}
           <div class="row" style={{ justifyContent: 'center' }}>
-            <HintGate used={st.hints} onClick={askHint}>
+            <HintGate used={st.hints} onClick={askHint} disabled={!!hint && !hint.plan}>
               {hint?.stage === 1 && hint.plan ? '量り方を教えて' : hint?.stage === 2 ? 'その置き方にする' : 'ヒント'}
             </HintGate>
             <StartOver
