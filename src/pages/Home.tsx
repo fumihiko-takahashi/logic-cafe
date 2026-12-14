@@ -1,7 +1,8 @@
 import { useData } from '../store/store';
 import { link } from '../app/router';
 import { GENRE_GROUPS, dailyPuzzleId, genreOfPuzzle } from '../puzzles/registry';
-import { RoastBadge, StampCardView } from '../components/parts';
+import { RoastBadge } from '../components/parts';
+import { StampDeck } from '../components/StampDeck';
 import { GenreIcon } from '../components/icons';
 import { todayString } from '../lib/date';
 import { useProgress } from '../progress/useProgress';
@@ -42,10 +43,10 @@ export function Home() {
                 const pct = genreProgress(g, coll.solvedBy);
                 return (
                 <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}
-                  aria-label={pct ? `${g.name}、${g.short}、${pct}% 解きました` : undefined}>
+                  aria-label={`${g.name}、${g.short}、${pct}% 解きました`}>
                   <span class="genre-side">
                     <span class="genre-badge"><GenreIcon genre={g.id} /></span>
-                    {pct > 0 && <span class={`genre-pct${pct === 100 ? ' full' : ''}`} aria-hidden="true">{pct}%</span>}
+                    <span class={`genre-pct${pct === 100 ? ' full' : ''}`} aria-hidden="true">{pct}%</span>
                   </span>
                   <span class="genre-tile-body">
                     <span class="genre-name">{g.name}</span>
@@ -86,11 +87,8 @@ export function Home() {
       <section class="section stamps-section">
         <div class="section-head">
           <h2>スタンプカード</h2>
-          <a class="more" href={link('stamps')}>すべて見る ›</a>
         </div>
-        <a class="stampcard-link" href={link('stamps')}>
-          <StampCardView stamps={card.current} number={card.completed + 1} />
-        </a>
+        <StampDeck current={card.current} filled={card.filled} />
         <p class="lead stamps-total">
           これまでに押したスタンプ {all.length} 個
           {card.completed > 0 && `・埋まったスタンプカード ${card.completed} 枚`}

@@ -159,8 +159,6 @@ button { font: inherit; color: inherit; }
   padding: 0 16px 12px; color: var(--ink); font-size: 0.78rem;
 }
 .stampcard .count { font-family: var(--font-head); font-size: 0.95rem; color: var(--ink); }
-.stampcard-link { display: block; text-decoration: none; color: inherit; border-radius: 14px; transition: transform 0.2s ease-out; }
-.stampcard-link:hover { transform: translateY(-1px); }
 .season-spring { --tint: #E9B9B4; }
 .season-summer { --tint: #A9CACE; }
 .season-autumn { --tint: #D9B48C; }
@@ -478,7 +476,6 @@ ul.plain li, ol.flow li { line-height: 1.8; }
   .home .stamps-section { grid-column: 1; grid-row: 3 / span 2; }
   .home .puzzles-section { grid-column: 2; grid-row: 2 / span 2; }
   .home .daily-section { grid-column: 2; grid-row: 4; }
-  .home .stampcard-link { max-width: 460px; }
   .home .genre-tiles { gap: 12px; } /* 4 つずつのまとまりが 2 段にそろうよう、2 列のまま */
   .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -495,7 +492,7 @@ ul.plain li, ol.flow li { line-height: 1.8; }
     max-width: none; columns: 2;
     column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 32px);
   }
-  .page:not(.home) > *, .page .card, .page .section > h2, .page .section-head, .page .list > *, .page .stampcard-link { break-inside: avoid; }
+  .page:not(.home) > *, .page .card, .page .section > h2, .page .section-head, .page .list > *, .page .stampdeck { break-inside: avoid; }
   .list { grid-template-columns: 1fr; }
   /* 問題を解く画面は左の画面だけに置く（盤面が継ぎ目で割れないように） */
   .route-play .page, .route-daily .page { columns: auto; margin: 0; width: env(viewport-segment-width 0 0); }
@@ -578,7 +575,7 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
   .steam-cup .wisp { animation: none; opacity: 0.5; stroke-dashoffset: 0; }
 }
 
-/* 埋まったスタンプカードの束（左にスライドして過去のカードを見る） */
+/* スタンプカードの束（一番上が今のカード。左にスライドして埋まったカードを見る） */
 .stampdeck { max-width: 460px; }
 .stampdeck .deck {
   display: grid; position: relative;
@@ -587,6 +584,7 @@ html.memo-open .page { padding-bottom: calc(46vh + 24px); }
   border-radius: 16px; outline-offset: 2px;
 }
 .stampdeck .deck.dragging { cursor: grabbing; }
+.stampdeck .deck.single { padding-bottom: 6px; cursor: auto; }
 .stampdeck .deck-card {
   grid-area: 1 / 1;
   transform-origin: 50% 100%;

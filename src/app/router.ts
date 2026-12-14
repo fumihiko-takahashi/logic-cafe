@@ -10,7 +10,6 @@ export type Route =
   | { name: 'menu'; genre: string }
   | { name: 'play'; id: string }
   | { name: 'daily' }
-  | { name: 'stamps' }
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'zukan'; view: ZukanView; id?: string }
@@ -29,7 +28,7 @@ export function parseHash(hash: string): Route {
     case 'menu': return arg ? { name: 'menu', genre: arg } : { name: 'notfound' };
     case 'play': return arg ? { name: 'play', id: arg } : { name: 'notfound' };
     case 'daily': return { name: 'daily' };
-    case 'stamps': return { name: 'stamps' };
+    case 'stamps': return { name: 'home' }; // スタンプカードのページはトップにまとめた（古いリンクはトップへ）
     case 'settings': return { name: 'settings' };
     case 'about': return { name: 'about' };
     case 'zukan': {

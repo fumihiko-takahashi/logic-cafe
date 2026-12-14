@@ -4,13 +4,13 @@ import { StampCardView } from './parts';
 import { formatJaDate } from '../lib/date';
 
 /**
- * 埋まったスタンプカードを重ねて置く束。
- * 左にスライドすると、上（新しい方）のカードから順に左へずれていき、下の古いカードが見える。
+ * スタンプカードの束。一番上が今のカードで、その下に埋まったカードが新しい順に重なる。
+ * 左にスライドすると、上のカードから順に左へずれていき、下の古いカードが見える。
  * 右にスライドすると戻る。勢いよく払うと、慣性で何枚もめくれる。
  */
-export function StampDeck({ cards }: { cards: Stamp[][] }) {
-  // 新しい順。0 番が一番上
-  const deck = [...cards].reverse();
+export function StampDeck({ current, filled }: { current: Stamp[]; filled: Stamp[][] }) {
+  // 新しい順。0 番が一番上（今のカード）
+  const deck = [current, ...[...filled].reverse()];
   const last = deck.length - 1;
   // pos はめくった枚数（小数）。指で動かしている間と、慣性で流れている間は毎フレーム書き換える
   const [pos, setPos] = useState(0);
@@ -108,11 +108,11 @@ export function StampDeck({ cards }: { cards: Stamp[][] }) {
     <div class="stampdeck">
       <div
         ref={ref}
-        class={`deck${moving ? ' dragging' : ''}`}
-        tabIndex={0}
+        class={`deck${moving ? ' dragging' : ''}${last === 0 ? ' single' : ''}`}
+        tabIndex={last > 0 ? 0 : undefined}
         role="group"
         aria-roledescription="カードの束"
-        aria-label={`埋まったスタンプカード ${deck.length} 枚。左右の矢印キーでめくれます`}
+        aria-label={last > 0 ? `スタンプカード ${deck.length} 枚。左右の矢印キーで、埋まったカードをめくれます` : 'スタンプカード'}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -142,19 +142,19 @@ export function StampDeck({ cards }: { cards: Stamp[][] }) {
           );
         })}
       </div>
-      <div class="deck-nav">
+      {last > 0 && <div class="deck-nav">
         <button class="btn ghost" onClick={() => go(index - 1)} disabled={index === 0} aria-label="新しいカードへ">
           ‹
         </button>
         <p class="deck-caption" aria-live="polite">
-          <span class="deck-no">{number(index)} 枚目</span>
-          {formatJaDate(active[0].date)} 〜 {formatJaDate(active[active.length - 1].date)}
+          <span class="deck-no">{number(index)} 枚目{index === 0 ? '（今のカード）' : ''}</span>
+          {active.length ? `${formatJaDate(active[0].date)} 〜 ${index === 0 ? '' : formatJaDate(active[active.length - 1].date)}` : 'まだスタンプはありません'}
         </p>
         <button class="btn ghost" onClick={() => go(index + 1)} disabled={index === last} aria-label="古いカードへ">
           ›
         </button>
-      </div>
-      {last > 0 && <p class="deck-hint">左にスライドすると、前のカードが見られます</p>}
+      </div>}
+      {last > 0 && index === 0 && <p class="deck-hint">左にスライドすると、埋まったカードが見られます</p>}
     </div>
   );
 }
