@@ -15,24 +15,27 @@ function countSolutions(n: number, c: Clues, givens: number[], limit = 2): numbe
   const rowOpts = Array.from({ length: n }, (_, r) => perms.filter((p) =>
     (!c.left[r] || visible(p) === c.left[r]) && (!c.right[r] || visible(p.slice().reverse()) === c.right[r]) &&
     p.every((v, k) => !givens[r * n + k] || givens[r * n + k] === v)));
+  // 列ごとに、外の数字と最初から入っている高さに合う並べ方の「頭の部分」を集めておく
+  const colPrefixes = Array.from({ length: n }, (_, k) => {
+    const set = new Set<string>();
+    for (const p of perms) {
+      if (c.top[k] && visible(p) !== c.top[k]) continue;
+      if (c.bottom[k] && visible(p.slice().reverse()) !== c.bottom[k]) continue;
+      if (!p.every((v, r) => !givens[r * n + k] || givens[r * n + k] === v)) continue;
+      for (let r = 1; r <= n; r++) set.add(p.slice(0, r).join(''));
+    }
+    return set;
+  });
   let cnt = 0;
-  const rows: number[][] = [];
+  const cols = Array.from({ length: n }, () => '');
   const go = (r: number) => {
     if (cnt >= limit) return;
-    if (r === n) {
-      for (let k = 0; k < n; k++) {
-        const col = rows.map((x) => x[k]);
-        if ((c.top[k] && visible(col) !== c.top[k]) || (c.bottom[k] && visible(col.slice().reverse()) !== c.bottom[k])) return;
-      }
-      cnt++;
-      return;
-    }
+    if (r === n) { cnt++; return; }
     for (const p of rowOpts[r]) {
-      if (rows.some((x) => x.some((v, k) => v === p[k]))) continue;
-      if (p.some((v, k) => c.top[k] && visible([...rows.map((x) => x[k]), v]) > c.top[k])) continue;
-      rows.push(p);
+      if (p.some((v, k) => !colPrefixes[k].has(cols[k] + v))) continue;
+      p.forEach((v, k) => { cols[k] += v; });
       go(r + 1);
-      rows.pop();
+      p.forEach((_, k) => { cols[k] = cols[k].slice(0, -1); });
     }
   };
   go(0);
