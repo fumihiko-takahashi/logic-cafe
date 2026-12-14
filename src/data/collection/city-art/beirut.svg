@@ -1,0 +1,26 @@
+<!-- ベイルート：海に突き出た鳩の岩と崖の上の街、海沿いの遊歩道に柄の長いコーヒー鍋 -->
+<rect class="f c-sky" width="200" height="88"/>
+<rect class="f c-sea" x="0" y="88" width="200" height="26"/>
+<rect class="o c-wall" x="4" y="38" width="14" height="26"/>
+<rect class="o c-white" x="20" y="28" width="16" height="36"/>
+<rect class="o c-wall2" x="38" y="44" width="14" height="20"/>
+<path class="det" d="M8 44h6M8 52h6M24 34h8M24 42h8M24 50h8M42 50h6"/>
+<path class="o c-stone2" d="M0 114V60Q24 56 44 62Q56 70 62 114Z"/>
+<path class="hatch" d="M30 72L36 104M38 70L44 106M46 72L52 108"/>
+<path class="pen" d="M58 88H200"/>
+<path class="o c-stone" d="M96 114V74Q100 52 120 48Q142 46 152 62L158 114H142V98Q132 84 120 98V114Z"/>
+<path class="det" d="M108 64Q116 58 126 60M140 60L146 76"/>
+<path class="hatch" d="M146 70L152 110M150 72L155 110M114 100V112"/>
+<path class="hl" d="M100 70Q104 56 116 52"/>
+<path class="o c-stone2" d="M168 114V88Q174 78 182 86L186 114Z"/>
+<path class="hatch" d="M74 100h14M164 98h10M80 108h12"/>
+<rect class="f c-stone" y="114" width="200" height="26"/>
+<path class="pen" d="M0 114H200"/>
+<path class="det" d="M4 114V108H76M10 108V114M22 108V114M34 108V114M46 108V114M58 108V114M70 108V114"/>
+<path class="hatch" d="M20 126h14M60 132h16M100 124h12"/>
+<ellipse class="o c-white" cx="160" cy="124" rx="18" ry="4"/>
+<path class="pen" d="M160 128V140"/>
+<path class="o c-metal" d="M148 124L146 112H156L154 124Z"/>
+<path class="pen" d="M156 114L172 108"/>
+<path class="o c-white" d="M164 124V119H170V124Z"/>
+<path class="steam" d="M150 108c-2-2 2-4 0-6M167 115c-2-2 2-4 0-6"/>

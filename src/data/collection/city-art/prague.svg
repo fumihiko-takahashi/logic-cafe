@@ -1,0 +1,25 @@
+<!-- プラハ：丘の上のプラハ城と大聖堂の尖塔、ヴルタヴァ川にかかるカレル橋と橋塔、川辺のカフェ -->
+<rect class="f c-sky" width="200" height="96"/>
+<path class="o c-green2" d="M0 70Q50 46 110 52Q160 56 200 50V96H0Z"/>
+<path class="o c-stone" d="M54 54V38H96V52Z"/>
+<path class="o c-copper" d="M58 38L65 10L72 38Z"/>
+<path class="o c-copper" d="M78 38L83 22L88 38Z"/>
+<path class="o c-wall" d="M14 64V54H120V58Q70 56 14 64Z"/>
+<path class="det" d="M20 58h4M32 57h4M44 56h4M100 56h4M110 56h4M62 42V50M70 42V50M78 42V50M86 42V50"/>
+<rect class="f c-water" y="96" width="200" height="22"/>
+<path class="o c-stone" d="M0 84H200V112H188Q174 96 160 112H136Q122 96 108 112H84Q70 96 56 112H32Q18 96 4 112H0Z"/>
+<path class="det" d="M0 84V80H140M12 80V74M36 80V74M60 80V74M84 80V74M108 80V74M132 80V74"/>
+<rect class="o c-stone" x="146" y="40" width="28" height="48"/>
+<path class="o c-metal" d="M144 40L160 14L176 40Z"/>
+<path class="pen" d="M160 14V8M152 88V70Q160 60 168 70V88"/>
+<path class="det" d="M150 48h20M154 54v8M166 54v8"/>
+<path class="hatch" d="M170 44V86M172 44V86M30 100v8M80 102v8"/>
+<path class="hl" d="M149 44V82"/>
+<rect class="f c-stone2" y="118" width="200" height="22"/>
+<path class="pen" d="M0 118H200"/>
+<path class="hatch" d="M10 126h14M90 132h16M120 126h12"/>
+<ellipse class="o c-white" cx="40" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M40 128V138M32 138.5H48"/>
+<path class="o c-cream" d="M36 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M43 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M38 114c-2-2 2-4 0-7M42 113c-2-2 2-4 0-6"/>

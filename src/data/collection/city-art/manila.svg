@@ -1,0 +1,26 @@
+<!-- マニラ：イントラムロスの石造りの教会と城壁、椰子の木、手前にカフェの席 -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-stone2" d="M0 116V90H66V116Z"/>
+<path class="det" d="M0 90V86H6V90M12 90V86H18V90M24 90V86H30V90M36 90V86H42V90M48 90V86H54V90M60 90V86H66V90"/>
+<path class="hatch" d="M8 98L14 110M20 98L26 110M32 98L38 110M44 98L50 110"/>
+<rect class="o c-stone" x="84" y="64" width="56" height="52"/>
+<path class="o c-stone" d="M80 64L112 42L144 64Z"/>
+<circle class="det" cx="112" cy="56" r="4"/>
+<rect class="o c-stone2" x="140" y="42" width="22" height="74"/>
+<path class="o c-roof" d="M138 42L151 28L164 42Z"/>
+<path class="pen" d="M151 28V22"/>
+<path class="pen" d="M102 116V96Q112 84 122 96V116"/>
+<path class="det" d="M90 72V84M134 72V84M88 72H96M128 72H136M146 52V64M156 52V64M146 52Q151 46 156 52M146 76h10M146 92h10M112 84V116"/>
+<path class="hatch" d="M136 66V112M138 66V112M160 46V112"/>
+<path class="hl" d="M87 68V112"/>
+<path class="ln c-wood2" d="M182 116Q182 90 176 66"/>
+<path class="lnin" d="M182 116Q182 90 176 66"/>
+<path class="o c-green" d="M176 66Q164 56 150 62Q164 58 174 68Q164 72 158 86Q170 72 176 68Q184 74 186 88Q188 72 178 66Q192 58 200 64Q190 52 176 66Z"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h14M70 130h16M140 126h14"/>
+<ellipse class="o c-white" cx="40" cy="122" rx="16" ry="4"/>
+<path class="pen" d="M40 126V138M32 138.5H48"/>
+<path class="o c-cream" d="M36 116h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M43 117.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M38 112c-2-2 2-4 0-7M42 111c-2-2 2-4 0-6"/>

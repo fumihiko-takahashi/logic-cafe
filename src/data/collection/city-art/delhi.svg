@@ -1,0 +1,28 @@
+<!-- デリー：赤い城の門と城壁、上に白い小さな東屋、手前にチャイの屋台と素焼きの器 -->
+<rect class="f c-sky" width="200" height="110"/>
+<path class="o c-brick" d="M0 110V74H200V110Z"/>
+<path class="det" d="M0 74V70H8V74M16 74V70H24V74M32 74V70H40V74M48 74V70H56V74M144 74V70H152V74M160 74V70H168V74M176 74V70H184V74M192 74V70H200V74"/>
+<path class="hatch" d="M10 82L16 104M24 82L30 104M170 82L176 104M184 82L190 104"/>
+<rect class="o c-brick" x="62" y="52" width="16" height="58"/>
+<rect class="o c-brick" x="122" y="52" width="16" height="58"/>
+<path class="o c-white" d="M60 52Q70 36 80 52Z"/>
+<path class="o c-white" d="M120 52Q130 36 140 52Z"/>
+<path class="pen" d="M70 40V34M130 40V34"/>
+<rect class="o c-brick" x="78" y="46" width="44" height="64"/>
+<path class="o c-white" d="M82 46Q87 36 92 46ZM95 46Q100 34 105 46ZM108 46Q113 36 118 46Z"/>
+<path class="pen" d="M88 110V78Q100 62 112 78V110"/>
+<path class="det" d="M82 56H118M66 62V70M74 62V70M126 62V70M134 62V70M66 84V94M134 84V94"/>
+<path class="hatch" d="M116 80V108M118 80V108M136 56V108"/>
+<path class="hl" d="M80 60V106"/>
+<rect class="f c-sand" y="110" width="200" height="30"/>
+<path class="pen" d="M0 110H200"/>
+<path class="hatch" d="M10 120h14M40 130h18M90 124h14"/>
+<path class="o c-wood" d="M132 118H192V126H132Z"/>
+<path class="pen" d="M136 126V138M188 126V138"/>
+<circle class="o c-wood2" cx="140" cy="134" r="4"/>
+<circle class="o c-wood2" cx="184" cy="134" r="4"/>
+<path class="o c-metal" d="M140 118Q138 106 148 104Q158 106 156 118Z"/>
+<path class="pen" d="M156 110L162 104"/>
+<path class="o c-roof" d="M168 118L166 109H174L172 118Z"/>
+<path class="o c-roof" d="M178 118L176 109H184L182 118Z"/>
+<path class="steam" d="M170 105c-2-2 2-4 0-7M180 105c-2-2 2-4 0-7"/>

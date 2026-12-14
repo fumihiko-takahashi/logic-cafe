@@ -1,0 +1,26 @@
+<!-- モントリオール：旧市街のノートルダム大聖堂の二つの塔、手前にカフェ・オ・レのボウルとベーグル -->
+<rect class="f c-sky" width="200" height="116"/>
+<rect class="o c-wall" x="0" y="74" width="40" height="42"/>
+<rect class="o c-wall2" x="160" y="70" width="40" height="46"/>
+<path class="det" d="M8 82v10M20 82v10M32 82v10M168 78v10M180 78v10M192 78v10M8 100v8M32 100v8M168 98v8M192 98v8"/>
+<rect class="o c-stone" x="66" y="56" width="68" height="60"/>
+<rect class="o c-stone" x="50" y="22" width="22" height="94"/>
+<rect class="o c-stone" x="128" y="22" width="22" height="94"/>
+<path class="o c-stone" d="M48 22V16H74V22Z"/>
+<path class="o c-stone" d="M126 22V16H152V22Z"/>
+<path class="pen" d="M50 16V10M72 16V10M128 16V10M150 16V10"/>
+<path class="o c-copper" d="M66 56L100 44L134 56Z"/>
+<path class="pen" d="M80 116V96Q86 88 92 96V116M94 116V92Q100 82 106 92V116M108 116V96Q114 88 120 96V116"/>
+<path class="det" d="M70 60H130M56 30V44Q61 36 66 44V30M134 30V44Q139 36 144 44V30M56 56V68M66 56V68M134 56V68M144 56V68M80 66V80Q86 72 92 80V66M108 66V80Q114 72 120 80V66"/>
+<path class="hatch" d="M146 26V112M148 26V112M70 28V112"/>
+<path class="hl" d="M53 28V110"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 126h14M90 132h16"/>
+<ellipse class="o c-white" cx="160" cy="126" rx="26" ry="4.5"/>
+<path class="pen" d="M160 130.5V138M152 138.5H168"/>
+<path class="o c-cream" d="M140 116H160Q160 126 150 126Q140 126 140 116Z"/>
+<ellipse class="o c-milk" cx="150" cy="116" rx="10" ry="2"/>
+<ellipse class="o c-gold" cx="174" cy="123" rx="9" ry="3.6"/>
+<ellipse class="det" cx="174" cy="122.6" rx="3" ry="1.1"/>
+<path class="steam" d="M146 112c-2-2 2-4 0-7M152 111c-2-2 2-4 0-6"/>

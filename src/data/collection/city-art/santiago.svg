@@ -1,0 +1,23 @@
+<!-- サンティアゴ：雪をかぶったアンデス山脈と高層ビルの街並み、手前にモテ・コン・ウエシージョのグラス -->
+<rect class="f c-sky" width="200" height="104"/>
+<path class="o c-mount" d="M0 78L30 50L50 62L80 28L110 56L140 24L170 50L200 38V104H0Z"/>
+<path class="o c-white" d="M72 36L80 28L88 36L84 34L80 38L76 34ZM132 32L140 24L148 32L144 30L140 34L136 30ZM194 42L200 38V46ZM24 56L30 50L36 56L33 54L30 57L27 54Z"/>
+<path class="hatch" d="M88 40L96 54M94 38L102 52M148 34L156 46M154 32L162 44"/>
+<rect class="o c-stone2" x="10" y="74" width="20" height="30"/>
+<rect class="o c-wall" x="34" y="66" width="18" height="38"/>
+<rect class="o c-metal" x="58" y="78" width="22" height="26"/>
+<rect class="o c-wall2" x="146" y="70" width="20" height="34"/>
+<rect class="o c-stone2" x="170" y="80" width="24" height="24"/>
+<path class="o c-blue" d="M110 104V30L120 22L130 30V104Z"/>
+<path class="det" d="M114 34V100M120 28V100M126 34V100M14 80h12M14 90h12M38 72h10M38 82h10M38 92h10M62 84h14M62 94h14M150 76h12M150 86h12M150 96h12M174 86h16M174 96h16"/>
+<path class="hatch" d="M48 70V102M76 82V102"/>
+<path class="hl" d="M113 36V98"/>
+<rect class="f c-stone2" y="104" width="200" height="36"/>
+<path class="pen" d="M0 104H200"/>
+<path class="hatch" d="M10 116h14M40 128h16M90 120h12"/>
+<ellipse class="o c-white" cx="158" cy="124" rx="18" ry="4"/>
+<path class="pen" d="M158 128V138M150 138.5H166"/>
+<path class="o c-gold" d="M150 124L148 102H162L160 124Z"/>
+<circle class="o c-orange" cx="155" cy="118" r="3.5"/>
+<path class="det" d="M149 108H161M151 112h1M156 113h1M152 121h1"/>
+<path class="pen" d="M158 102L162 94"/>

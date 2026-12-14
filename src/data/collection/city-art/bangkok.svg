@@ -1,0 +1,30 @@
+<!-- バンコク：チャオプラヤー川のほとりの寺院の仏塔と長い尾の舟、手前に屋台のアイスコーヒー -->
+<rect class="f c-sky" width="200" height="104"/>
+<path class="o c-wall" d="M38 104Q40 80 50 58Q60 80 62 104Z"/>
+<path class="pen" d="M50 58V48"/>
+<path class="o c-wall" d="M138 104Q140 80 150 58Q160 80 162 104Z"/>
+<path class="pen" d="M150 58V48"/>
+<path class="det" d="M42 90H58M45 78H55M142 90H158M145 78H155"/>
+<path class="o c-stone" d="M70 104V96H130V104Z"/>
+<path class="o c-stone" d="M78 96V88H122V96Z"/>
+<path class="o c-wall" d="M86 88Q88 52 100 14Q112 52 114 88Z"/>
+<path class="det" d="M88 78H112M90 66H110M93 54H107M96 42H104M98 30H102M100 66V88"/>
+<path class="pen" d="M100 14V3"/>
+<path class="hatch" d="M108 50L112 84M106 44L110 84M126 98V102M128 98V102"/>
+<path class="hl" d="M91 84Q92 60 97 36"/>
+<rect class="f c-water" y="104" width="200" height="14"/>
+<path class="pen" d="M0 104H200"/>
+<path class="hatch" d="M80 110h18M120 113h14M170 109h16"/>
+<path class="o c-wood2" d="M14 112H58L68 104L60 116H20Z"/>
+<path class="o c-red" d="M26 112V106H44V112Z"/>
+<path class="pen" d="M14 112L6 118"/>
+<rect class="f c-sand" y="118" width="200" height="22"/>
+<path class="pen" d="M0 118H200"/>
+<path class="hatch" d="M10 128h14M60 132h16M100 126h12"/>
+<path class="o c-wood" d="M136 126H186V130H136Z"/>
+<path class="pen" d="M140 130V140M182 130V140"/>
+<path class="o c-orange" d="M154 126L152 108H164L162 126Z"/>
+<path class="det" d="M153 112H163"/>
+<path class="pen" d="M160 108L166 98"/>
+<path class="o c-dark" d="M170 126L169 114H177L176 126Z"/>
+<path class="det" d="M169 117H177"/>

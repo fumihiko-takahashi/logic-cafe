@@ -1,0 +1,28 @@
+<!-- ウェリントン：入り江を囲む丘の木造の家と赤いケーブルカー、港のヨット、手前にフラットホワイト -->
+<rect class="f c-sky" width="200" height="100"/>
+<path class="o c-green" d="M0 58Q50 28 110 44Q160 56 200 38V100H0Z"/>
+<path class="hatch" d="M150 56L154 70M160 52L164 66M170 48L174 62"/>
+<path class="o c-white" d="M18 62H30V70H18Z"/><path class="o c-roof" d="M16 62L24 56L32 62Z"/>
+<path class="o c-wall2" d="M40 54H52V62H40Z"/><path class="o c-roof" d="M38 54L46 48L54 54Z"/>
+<path class="o c-yellow" d="M128 62H140V70H128Z"/><path class="o c-roof" d="M126 62L134 56L142 62Z"/>
+<path class="o c-white" d="M162 54H174V62H162Z"/><path class="o c-roof" d="M160 54L168 48L176 54Z"/>
+<path class="o c-blue" d="M30 84H44V92H30Z"/><path class="o c-roof" d="M28 84L37 78L46 84Z"/>
+<path class="o c-white" d="M150 80H164V88H150Z"/><path class="o c-roof" d="M148 80L157 74L166 80Z"/>
+<path class="pen" d="M58 100L116 46"/>
+<path class="det" d="M62 100L120 46"/>
+<path class="o c-red" d="M76 80L92 66L96 74L80 88Z"/>
+<path class="det" d="M80 78L84 75M86 73L90 70"/>
+<rect class="f c-sea" y="100" width="200" height="18"/>
+<path class="pen" d="M0 100H200"/>
+<path class="hatch" d="M10 108h16M90 112h14M160 106h16"/>
+<path class="o c-white" d="M126 110H154L150 114H130Z"/>
+<path class="pen" d="M140 110V86"/>
+<path class="o c-white" d="M140 88L152 108H140Z"/>
+<rect class="f c-stone2" y="118" width="200" height="22"/>
+<path class="pen" d="M0 118H200"/>
+<path class="hatch" d="M10 128h14M90 134h16"/>
+<ellipse class="o c-white" cx="52" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M52 128V138M44 138.5H60"/>
+<path class="o c-cream" d="M48 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M55 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M50 114c-2-2 2-4 0-7M54 113c-2-2 2-4 0-6"/>

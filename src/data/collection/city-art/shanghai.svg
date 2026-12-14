@@ -1,0 +1,31 @@
+<!-- 上海：黄浦江の向こうの浦東のテレビ塔と高層ビル、外灘の遊歩道のカフェの席 -->
+<rect class="f c-sky" width="200" height="92"/>
+<path class="o c-stone2" d="M14 92V62H34V92Z"/>
+<path class="o c-blue" d="M120 92V26L128 12L136 26V92Z"/>
+<path class="det" d="M124 30V88M128 22V88M132 30V88"/>
+<path class="o c-metal" d="M146 92V36H162V92Z"/>
+<path class="o c-stone2" d="M164 92V54H184V92Z"/>
+<path class="o c-wall" d="M100 92V58H114V92Z"/>
+<path class="det" d="M18 68h4M26 68h4M18 78h4M26 78h4M150 44h8M150 56h8M150 68h8M150 80h8M168 62h12M168 72h12M168 82h12M104 64h6M104 74h6"/>
+<path class="o c-metal" d="M77 92V16H83V92Z"/>
+<path class="pen" d="M64 92L76 74M96 92L84 74"/>
+<circle class="o c-pink" cx="80" cy="74" r="11"/>
+<circle class="o c-pink" cx="80" cy="40" r="8"/>
+<circle class="o c-pink" cx="80" cy="18" r="3.5"/>
+<path class="pen" d="M80 14V2"/>
+<path class="hatch" d="M86 68L86 82M88 70L88 80M84 36L84 46"/>
+<path class="hl" d="M74 70Q74 66 77 64"/>
+<rect class="f c-water" y="92" width="200" height="20"/>
+<path class="pen" d="M0 92H200"/>
+<path class="hatch" d="M10 100h16M60 104h14M120 99h18M170 106h14"/>
+<path class="o c-red" d="M30 104H62L58 110H34Z"/>
+<path class="o c-white" d="M38 104V98H54V104Z"/>
+<rect class="f c-stone" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200M0 118H120"/>
+<path class="det" d="M10 112V118M30 112V118M50 112V118M70 112V118M90 112V118M110 112V118"/>
+<path class="hatch" d="M20 128h14M70 134h16M100 126h12"/>
+<ellipse class="o c-white" cx="160" cy="120" rx="16" ry="4"/>
+<path class="pen" d="M160 124V138M152 139H168"/>
+<path class="o c-cream" d="M156 114h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M163 115.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M158 110c-2-2 2-4 0-7M162 109c-2-2 2-4 0-6"/>

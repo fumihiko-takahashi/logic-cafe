@@ -1,0 +1,25 @@
+<!-- ロンドン：ビッグ・ベンの時計塔と国会議事堂、テムズ川、手前に紅茶とスコーン -->
+<rect class="f c-sky" width="200" height="106"/>
+<path class="o c-gold" d="M64 106V78H200V106Z"/>
+<path class="det" d="M64 78V72M78 78V70M92 78V72M106 78V70M120 78V72M134 78V70M148 78V72M162 78V70M176 78V72M190 78V70M72 84v14M86 84v14M100 84v14M114 84v14M128 84v14M142 84v14M156 84v14M170 84v14M184 84v14"/>
+<rect class="o c-gold" x="38" y="50" width="22" height="56"/>
+<rect class="o c-gold" x="36" y="28" width="26" height="22"/>
+<circle class="o c-white" cx="49" cy="39" r="8"/>
+<path class="det" d="M49 39V34M49 39L53 41M42 56v12M48 56v12M54 56v12M42 76v12M48 76v12M54 76v12"/>
+<path class="o c-gold" d="M38 28V20H60V28Z"/>
+<path class="o c-metal" d="M36 20L49 2L62 20Z"/>
+<path class="hatch" d="M56 54V104M58 54V104M196 82V104"/>
+<path class="hl" d="M41 54V102"/>
+<rect class="f c-water" y="106" width="200" height="14"/>
+<path class="pen" d="M0 106H200"/>
+<path class="hatch" d="M10 112h16M100 115h14M150 111h18"/>
+<rect class="f c-stone2" y="120" width="200" height="20"/>
+<path class="pen" d="M0 120H200"/>
+<ellipse class="o c-white" cx="156" cy="128" rx="22" ry="4"/>
+<path class="pen" d="M156 132V140"/>
+<ellipse class="o c-white" cx="146" cy="126" rx="8" ry="2"/>
+<path class="o c-white" d="M140 125Q140 116 140 116H152Q152 125 146 126Q140 126 140 125Z"/>
+<path class="det" d="M152 118c3 0 3 5-1 5"/>
+<path class="o c-sand" d="M160 127Q160 118 167 118Q174 118 174 127Z"/>
+<path class="det" d="M161 123H173"/>
+<path class="steam" d="M144 112c-2-2 2-4 0-6M148 112c-2-2 2-4 0-6"/>

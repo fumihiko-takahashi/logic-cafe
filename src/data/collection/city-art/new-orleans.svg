@@ -1,0 +1,29 @@
+<!-- ニューオーリンズ：フレンチ・クォーターの鉄細工のバルコニーとガス灯、手前にベニエとカフェ・オ・レ -->
+<rect class="f c-sky" width="200" height="116"/>
+<rect class="o c-pink" x="0" y="26" width="128" height="90"/>
+<rect class="o c-yellow" x="128" y="42" width="72" height="74"/>
+<path class="o c-wall2" d="M10 36H24V56H10ZM40 36H54V56H40ZM70 36H84V56H70ZM100 36H114V56H100ZM138 50H152V64H138ZM168 50H182V64H168Z"/>
+<path class="o c-wall2" d="M10 74H24V94H10ZM40 74H54V94H40ZM70 74H84V94H70ZM100 74H114V94H100ZM138 80H152V96H138ZM168 80H182V96H168Z"/>
+<path class="o c-wood2" d="M10 116V100H24V116ZM70 116V100H84V116Z"/>
+<path class="o c-metal" d="M0 60H128V63H0Z"/>
+<path class="det" d="M0 66H128M4 63V66M12 63V66M20 63V66M28 63V66M36 63V66M44 63V66M52 63V66M60 63V66M68 63V66M76 63V66M84 63V66M92 63V66M100 63V66M108 63V66M116 63V66M124 63V66"/>
+<path class="o c-metal" d="M0 96H128V99H0Z"/>
+<path class="det" d="M0 102H128M4 99V102M12 99V102M20 99V102M28 99V102M36 99V102M44 99V102M52 99V102M60 99V102M68 99V102M76 99V102M84 99V102M92 99V102M100 99V102M108 99V102M116 99V102M124 99V102"/>
+<path class="pen" d="M2 66V96M64 66V96M126 66V96M2 102V116M64 102V116M126 102V116"/>
+<path class="o c-green" d="M30 66Q34 74 38 66ZM90 66Q94 76 98 66Z"/>
+<path class="hatch" d="M124 30V58M122 30V58M196 46V112"/>
+<path class="pen" d="M190 116V84"/>
+<path class="o c-metal" d="M185 84L186 76H194L195 84Z"/>
+<path class="o c-yellow" d="M187 82V78H193V82Z"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 126h14M40 132h16"/>
+<ellipse class="o c-white" cx="148" cy="126" rx="28" ry="4.5"/>
+<path class="pen" d="M148 130.5V138M140 138.5H156"/>
+<ellipse class="o c-white" cx="140" cy="124" rx="12" ry="2.5"/>
+<path class="o c-cream" d="M130 123Q128 115 136 115Q142 113 144 120Q142 125 136 124Z"/>
+<path class="o c-cream" d="M140 123Q140 116 146 117Q152 117 151 123Z"/>
+<path class="det" d="M134 118h1M138 117h1M145 119h1M148 120h1"/>
+<path class="o c-milk" d="M160 125L159 114H169L168 125Z"/>
+<path class="det" d="M169 117c3 0 3 5-1 5"/>
+<path class="steam" d="M162 110c-2-2 2-4 0-7M166 109c-2-2 2-4 0-6"/>

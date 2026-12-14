@@ -1,0 +1,23 @@
+<!-- ベルリン：ブランデンブルク門とその奥のテレビ塔、手前にコーヒーとケーキ -->
+<rect class="f c-sky" width="200" height="112"/>
+<rect class="o c-metal" x="154" y="22" width="6" height="90"/>
+<circle class="o c-metal" cx="157" cy="36" r="10"/>
+<path class="pen" d="M157 26V4"/>
+<path class="det" d="M148 36H166"/>
+<path class="hatch" d="M162 30V42M164 32V40"/>
+<rect class="o c-stone" x="60" y="42" width="56" height="10"/>
+<path class="o c-copper" d="M76 42L78 34H86L90 28L92 34H96L100 42Z"/>
+<rect class="o c-stone" x="38" y="52" width="100" height="10"/>
+<path class="det" d="M42 57H134"/>
+<path class="o c-stone" d="M42 108V62H50V108ZM58 108V62H66V108ZM74 108V62H82V108ZM94 108V62H102V108ZM110 108V62H118V108ZM126 108V62H134V108Z"/>
+<rect class="o c-stone" x="36" y="106" width="104" height="6"/>
+<path class="hatch" d="M48 64V104M64 64V104M80 64V104M100 64V104M116 64V104M132 64V104"/>
+<path class="hl" d="M44 64V104"/>
+<rect class="f c-stone2" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200"/>
+<path class="hatch" d="M10 122h14M60 132h16M100 124h12"/>
+<ellipse class="o c-white" cx="170" cy="122" rx="16" ry="4"/>
+<path class="pen" d="M170 126V138M162 138.5H178"/>
+<path class="o c-cream" d="M166 116h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M173 117.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M168 112c-2-2 2-4 0-7M172 111c-2-2 2-4 0-6"/>
