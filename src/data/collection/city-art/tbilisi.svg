@@ -1,0 +1,32 @@
+<!-- トビリシ：丘の上の要塞と円すい屋根の教会、木のバルコニーの家並み、手前にハチャプリとコーヒー -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-green2" d="M0 72Q60 28 120 40Q160 46 200 64V116H0Z"/>
+<path class="o c-stone2" d="M60 46V28H70V34H82V24H92V34H102V30H112V43Q86 40 60 46Z"/>
+<path class="det" d="M65 34v4M87 30v4M107 34v4"/>
+<path class="hatch" d="M130 52L134 64M140 54L144 66M150 56L154 68"/>
+<rect class="o c-wall" x="8" y="70" width="40" height="46"/>
+<path class="o c-roof" d="M6 70L28 58L50 70Z"/>
+<path class="o c-wood" d="M6 84H50V94H6Z"/>
+<path class="det" d="M12 84V94M18 84V94M24 84V94M30 84V94M36 84V94M42 84V94M14 100v8M26 100v8M38 100v8M16 74h6M34 74h6"/>
+<rect class="o c-wall2" x="54" y="78" width="36" height="38"/>
+<path class="o c-roof" d="M52 78L72 66L92 78Z"/>
+<path class="o c-wood2" d="M52 90H92V98H52Z"/>
+<path class="det" d="M58 90V98M66 90V98M74 90V98M82 90V98M62 104v8M80 104v8"/>
+<rect class="o c-stone" x="132" y="70" width="34" height="46"/>
+<rect class="o c-stone" x="142" y="54" width="14" height="16"/>
+<path class="o c-roof" d="M140 54L149 38L158 54Z"/>
+<path class="pen" d="M149 38V32M146 35H152M144 116V102Q149 96 154 102V116"/>
+<path class="det" d="M146 58V66M152 58V66M138 78v8M160 78v8"/>
+<path class="hatch" d="M162 74V112M164 74V112M46 74V112"/>
+<rect class="f c-stone2" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 126h14M100 132h16M120 124h12"/>
+<ellipse class="o c-white" cx="56" cy="124" rx="22" ry="4"/>
+<path class="pen" d="M56 128V140"/>
+<path class="o c-gold" d="M38 122Q48 112 56 116Q64 112 74 122Q56 128 38 122Z"/>
+<ellipse class="o c-yellow" cx="56" cy="119" rx="6" ry="2.5"/>
+<ellipse class="o c-white" cx="176" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M176 128V138M168 138.5H184"/>
+<path class="o c-cream" d="M172 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M179 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M174 114c-2-2 2-4 0-7M178 113c-2-2 2-4 0-6"/>

@@ -1,0 +1,28 @@
+<!-- マラケシュ：アトラス山脈を背にしたクトゥビアのミナレットと赤い城壁、椰子、手前にミントティー -->
+<rect class="f c-sky" width="200" height="112"/>
+<path class="o c-mount" d="M70 94L104 64L124 78L156 54L200 84V94Z"/>
+<path class="det" d="M98 70L104 64L110 70M150 60L156 54L162 60"/>
+<rect class="o c-wall2" x="36" y="26" width="26" height="86"/>
+<rect class="o c-wall2" x="43" y="12" width="12" height="14"/>
+<path class="o c-copper" d="M43 12Q49 4 55 12Z"/>
+<path class="pen" d="M49 6V0"/>
+<path class="det" d="M36 30h26M38 26V22H42V26M46 26V22H50V26M54 26V22H58V26M44 40V50Q49 44 54 50V40M44 64V74Q49 68 54 74V64M42 88v10M56 88v10"/>
+<path class="hatch" d="M58 30V92M60 30V92"/>
+<path class="hl" d="M39 32V90"/>
+<path class="o c-brick" d="M0 112V92H200V112Z"/>
+<path class="det" d="M0 92V88H6V92M12 92V88H18V92M24 92V88H30V92M66 92V88H72V92M78 92V88H84V92M90 92V88H96V92M102 92V88H108V92M114 92V88H120V92M126 92V88H132V92"/>
+<path class="pen" d="M86 112V102Q92 96 98 102V112"/>
+<path class="ln c-wood2" d="M164 112Q164 86 170 64"/>
+<path class="lnin" d="M164 112Q164 86 170 64"/>
+<path class="o c-green" d="M170 64Q158 54 146 60Q158 56 168 66Q158 70 152 84Q164 70 170 66Q178 72 180 86Q182 70 172 64Q186 56 196 62Q184 50 170 64Z"/>
+<rect class="f c-sand" y="112" width="200" height="28"/>
+<path class="pen" d="M0 112H200"/>
+<path class="hatch" d="M10 122h14M40 132h16M90 124h12"/>
+<ellipse class="o c-metal" cx="160" cy="130" rx="26" ry="5"/>
+<path class="o c-metal" d="M140 128Q136 116 146 114Q156 116 152 128Z"/>
+<path class="o c-metal" d="M142 114L144 108H148L150 114Z"/>
+<path class="pen" d="M139 120Q132 116 130 110"/>
+<path class="o c-gold" d="M164 129L163 119H171L170 129Z"/>
+<path class="o c-gold" d="M176 129L175 119H183L182 129Z"/>
+<path class="det" d="M163 122H171M175 122H183"/>
+<path class="steam" d="M167 115c-2-2 2-4 0-6M179 115c-2-2 2-4 0-6"/>

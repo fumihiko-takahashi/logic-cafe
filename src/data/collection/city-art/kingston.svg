@@ -1,0 +1,31 @@
+<!-- キングストン：ブルーマウンテン山脈と緑の丘、カリブ海の港、手前にコーヒーの木の実とカップ -->
+<rect class="f c-sky" width="200" height="100"/>
+<path class="o c-blue" d="M0 68Q30 36 60 50Q92 20 124 42Q154 28 200 52V100H0Z"/>
+<path class="hatch" d="M70 40L76 54M80 36L86 50M134 38L140 50M144 36L150 48"/>
+<path class="o c-green2" d="M0 86Q50 64 100 76Q150 62 200 82V100H0Z"/>
+<path class="det" d="M20 84Q50 72 80 80M110 78Q150 68 190 84M30 92Q60 82 90 88"/>
+<rect class="f c-sea" y="100" width="200" height="16"/>
+<path class="pen" d="M0 100H200"/>
+<path class="hatch" d="M80 106h18M130 110h14M170 105h16"/>
+<path class="o c-white" d="M120 108H146L142 112H124Z"/>
+<path class="pen" d="M133 108V92"/>
+<path class="o c-yellow" d="M133 94L143 106H133Z"/>
+<rect class="f c-sand" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M80 126h14M100 134h16"/>
+<path class="ln c-wood2" d="M8 140Q14 110 30 92"/>
+<path class="lnin" d="M8 140Q14 110 30 92"/>
+<path class="o c-green" d="M16 112Q2 104 -4 112Q6 118 16 112Z"/>
+<path class="o c-green" d="M20 104Q34 92 46 98Q36 108 20 104Z"/>
+<path class="o c-green" d="M28 94Q22 80 30 72Q36 84 28 94Z"/>
+<path class="o c-green" d="M14 124Q30 118 40 124Q28 132 14 124Z"/>
+<path class="det" d="M18 104L40 99M16 124L36 124M29 92L30 78"/>
+<circle class="o c-red" cx="18" cy="116" r="3"/>
+<circle class="o c-red" cx="23" cy="114" r="3"/>
+<circle class="o c-red" cx="24" cy="108" r="2.8"/>
+<circle class="o c-red" cx="30" cy="102" r="2.6"/>
+<ellipse class="o c-white" cx="160" cy="124" rx="16" ry="4"/>
+<path class="pen" d="M160 128V138M152 138.5H168"/>
+<path class="o c-cream" d="M156 118h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M163 119.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M158 114c-2-2 2-4 0-7M162 113c-2-2 2-4 0-6"/>

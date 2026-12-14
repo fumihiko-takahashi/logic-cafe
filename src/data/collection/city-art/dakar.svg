@@ -1,0 +1,25 @@
+<!-- ダカール：丘の上の灯台と大西洋、浜に並ぶ色とりどりの漁船、手前にカフェ・トゥバ -->
+<rect class="f c-sky" width="200" height="82"/>
+<path class="o c-green2" d="M104 82Q136 46 166 50Q188 54 200 64V82Z"/>
+<rect class="o c-white" x="148" y="34" width="10" height="18"/>
+<path class="o c-red" d="M146 34H160V28H146Z"/>
+<path class="o c-red" d="M148 28Q153 20 158 28Z"/>
+<path class="det" d="M150 40h6M150 46h6"/>
+<rect class="f c-sea" y="82" width="200" height="20"/>
+<path class="pen" d="M0 82H200"/>
+<path class="hatch" d="M10 90h16M60 94h14M110 90h18M160 96h14"/>
+<rect class="f c-sand" y="102" width="200" height="38"/>
+<path class="pen" d="M0 102H200"/>
+<path class="o c-blue" d="M8 104Q44 114 86 104L94 96Q50 108 2 98Z"/>
+<path class="det" d="M10 102Q46 110 88 100"/>
+<path class="o c-yellow" d="M30 124Q66 134 108 124L116 116Q72 128 24 118Z"/>
+<path class="det" d="M32 122Q68 130 110 120"/>
+<path class="o c-red" d="M96 110Q120 118 150 110L156 104Q126 114 90 106Z"/>
+<path class="det" d="M98 109Q122 115 152 108"/>
+<path class="hatch" d="M20 132h14M120 134h16"/>
+<path class="o c-wood" d="M156 126H190V130H156Z"/>
+<path class="pen" d="M160 130V140M186 130V140"/>
+<path class="o c-metal" d="M160 126Q158 114 166 112Q174 114 172 126Z"/>
+<path class="pen" d="M160 118L154 112"/>
+<path class="o c-cream" d="M178 126L177 118H185L184 126Z"/>
+<path class="steam" d="M181 114c-2-2 2-4 0-6"/>

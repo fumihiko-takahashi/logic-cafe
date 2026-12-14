@@ -16,9 +16,10 @@ interface Area {
 const AREAS: Area[] = [
   { id: 'world', name: '世界' },
   { id: 'europe', name: 'ヨーロッパ', box: [-12, 35, 32, 63] },
-  { id: 'asia', name: 'アジア・オセアニア', box: [100, -40, 154, 46] },
+  { id: 'asia', name: 'アジア', box: [68, -10, 146, 46] },
+  { id: 'oceania', name: 'オセアニア', box: [110, -47, 180, -10] },
   { id: 'americas', name: 'アメリカ大陸', box: [-128, -40, -38, 50] },
-  { id: 'africa', name: 'アフリカ・中東', box: [10, -5, 55, 45] },
+  { id: 'africa', name: 'アフリカ・中東', box: [-20, -36, 68, 45] },
 ];
 
 /** 範囲を地図と同じ縦横比に広げた viewBox */

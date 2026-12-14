@@ -1,0 +1,27 @@
+<!-- アンティグア：火山を背にした黄色いアーチと時計塔、石畳の通り、手前にカフェの席 -->
+<rect class="f c-sky" width="200" height="116"/>
+<path class="o c-mount" d="M14 96L86 26H114L186 96Z"/>
+<path class="o c-green2" d="M14 96L46 66Q100 58 154 66L186 96Z"/>
+<path class="hatch" d="M118 46L130 60M124 44L136 58M150 66L160 80M160 70L170 84"/>
+<path class="det" d="M90 30Q100 34 110 30"/>
+<rect class="o c-wall" x="0" y="80" width="42" height="36"/>
+<rect class="o c-pink" x="158" y="82" width="42" height="34"/>
+<path class="o c-roof" d="M-2 80L4 74H38L44 80Z"/>
+<path class="o c-roof" d="M156 82L162 76H196L202 82Z"/>
+<path class="det" d="M8 88v10M30 88v10M166 90v10M188 90v10"/>
+<path class="o c-yellow" d="M44 116V60H156V116H124V92Q100 66 76 92V116Z"/>
+<path class="det" d="M44 66H156M54 74v10M66 74v10M134 74v10M146 74v10M54 96v10M146 96v10"/>
+<rect class="o c-yellow" x="88" y="40" width="24" height="20"/>
+<path class="o c-roof" d="M86 40L100 30L114 40Z"/>
+<circle class="o c-white" cx="100" cy="50" r="5.5"/>
+<path class="det" d="M100 50V47M100 50L102 51"/>
+<path class="hatch" d="M118 92L122 114M120 90L124 114M150 70V112"/>
+<path class="hl" d="M47 70V112"/>
+<rect class="f c-stone" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 124h8M24 128h8M40 124h8M70 132h8M90 126h8M110 130h8"/>
+<ellipse class="o c-white" cx="162" cy="122" rx="16" ry="4"/>
+<path class="pen" d="M162 126V138M154 138.5H170"/>
+<path class="o c-cream" d="M158 116h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M165 117.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M160 112c-2-2 2-4 0-7M164 111c-2-2 2-4 0-6"/>

@@ -1,0 +1,27 @@
+<!-- クラクフ：中央市場広場の聖マリア教会の二つの塔と織物会館、広場のパラソルの席 -->
+<rect class="f c-sky" width="200" height="116"/>
+<rect class="o c-brick" x="30" y="62" width="52" height="54"/>
+<path class="o c-roof" d="M30 62L56 50L82 62Z"/>
+<rect class="o c-brick" x="22" y="24" width="18" height="92"/>
+<path class="o c-copper" d="M20 24L31 2L42 24Z"/>
+<path class="det" d="M24 24L26 16M38 24L36 16M26 36v10M36 36v10M26 58v10M36 58v10"/>
+<rect class="o c-brick" x="62" y="40" width="16" height="76"/>
+<path class="o c-copper" d="M60 40Q70 24 80 40Z"/>
+<path class="pen" d="M70 30V24M48 116V98Q56 88 64 98V116"/>
+<path class="det" d="M66 50v10M74 50v10M44 72v10M56 72v10"/>
+<path class="hatch" d="M38 28V112M36 30V112M76 44V112"/>
+<path class="hl" d="M25 28V108"/>
+<path class="o c-wall2" d="M92 116V72H200V116Z"/>
+<path class="o c-wall" d="M92 72V62L98 66L104 60L110 66L116 60L122 66L128 60L134 66L140 60L146 66L152 60L158 66L164 60L170 66L176 60L182 66L188 60L194 66L200 62V72Z"/>
+<path class="pen" d="M98 116V100Q104 92 110 100V116M120 116V100Q126 92 132 100V116M142 116V100Q148 92 154 100V116M164 116V100Q170 92 176 100V116M186 116V100Q192 92 198 100V116"/>
+<path class="det" d="M100 80v8M118 80v8M136 80v8M154 80v8M172 80v8M190 80v8"/>
+<rect class="f c-stone" y="116" width="200" height="24"/>
+<path class="pen" d="M0 116H200"/>
+<path class="hatch" d="M10 126h14M60 132h16M90 124h12"/>
+<path class="pen" d="M182 104V138"/>
+<path class="o c-red" d="M162 104Q182 88 202 104Z"/>
+<ellipse class="o c-white" cx="148" cy="122" rx="16" ry="4"/>
+<path class="pen" d="M148 126V138M140 138.5H156"/>
+<path class="o c-cream" d="M144 116h7v3.5c0 2-1.5 3-3.5 3s-3.5-1-3.5-3z"/>
+<path class="det" d="M151 117.5c2 0 2 2.6-.2 2.6"/>
+<path class="steam" d="M146 112c-2-2 2-4 0-7M150 111c-2-2 2-4 0-6"/>
