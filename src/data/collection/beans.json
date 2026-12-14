@@ -115,5 +115,14 @@
   {"id":"honduras-copan","name":"ホンジュラス コパン","origin":"ホンジュラス","genre":"jug","roast":"medium","tier":20,"label":"COPAN","accent":"choco","note":"ミルクチョコレートのような甘さと、まろやかなコクがあります。西部のコパン県の山間部で、マヤ遺跡に近い農園が丁寧に育てています。"},
   {"id":"mexico-veracruz","name":"メキシコ ベラクルス","origin":"メキシコ","genre":"jug","roast":"dark","tier":3,"label":"VERACRUZ","accent":"copper","note":"ローストナッツのような香りと、しっかりとした苦みがあります。メキシコ湾に面したベラクルス州の山あいで、古くからコーヒーが栽培されています。"},
   {"id":"dominican-barahona","name":"ドミニカ共和国 バラオナ","origin":"ドミニカ共和国","genre":"jug","roast":"dark","tier":10,"label":"BARAHONA","accent":"dark","note":"ダークチョコレートのような甘さと、重みのあるコクが特徴です。南西部のバラオナ州の山地で、海からの風を受ける斜面の農園が育てています。"},
-  {"id":"vietnam-son-la","name":"ベトナム ソンラ","origin":"ベトナム","genre":"jug","roast":"dark","tier":20,"label":"SON LA","accent":"red","note":"黒糖やカカオのような香りと、どっしりとした苦みがあります。北西部のソンラ省の高原で、少数民族の農家がアラビカ種を育てています。"}
+  {"id":"vietnam-son-la","name":"ベトナム ソンラ","origin":"ベトナム","genre":"jug","roast":"dark","tier":20,"label":"SON LA","accent":"red","note":"黒糖やカカオのような香りと、どっしりとした苦みがあります。北西部のソンラ省の高原で、少数民族の農家がアラビカ種を育てています。"},
+  {"id":"bolivia-caranavi","name":"ボリビア カラナビ","origin":"ボリビア","genre":"balance","roast":"light","tier":3,"label":"CARANAVI","accent":"yellow","note":"はちみつのような甘さと、すっきりとした酸味があります。アンデス山脈の東斜面、カラナビ地方の谷あいで、小さな農家が育てています。"},
+  {"id":"colombia-cauca","name":"コロンビア カウカ","origin":"コロンビア","genre":"balance","roast":"light","tier":10,"label":"CAUCA","accent":"orange","note":"オレンジのような明るい酸味と、黒糖のような甘さが感じられます。南西部のカウカ県の高地で、山の斜面に点在する小さな農園が育てています。"},
+  {"id":"kenya-muranga","name":"ケニア ムランガ","origin":"ケニア","genre":"balance","roast":"light","tier":20,"label":"MURANGA","accent":"berry","note":"カシスのような甘酸っぱさと、華やかな香りがあります。ケニア山の南西に広がるムランガ郡の高地で、小規模な農家の実を集めて精製しています。"},
+  {"id":"brazil-mogiana","name":"ブラジル モジアナ","origin":"ブラジル","genre":"balance","roast":"medium","tier":3,"label":"MOGIANA","accent":"copper","note":"ナッツとミルクチョコレートのような、やわらかな甘さがあります。サンパウロ州からミナスジェライス州にまたがるモジアナ地域の丘陵地で育てられています。"},
+  {"id":"peru-amazonas","name":"ペルー アマソナス","origin":"ペルー","genre":"balance","roast":"medium","tier":10,"label":"AMAZONAS","accent":"green","note":"キャラメルのような甘さと、穏やかな酸味が調和しています。北部のアマソナス州の山あいで、森に囲まれた小さな農園が育てています。"},
+  {"id":"costa-rica-west-valley","name":"コスタリカ ウエストバレー","origin":"コスタリカ","genre":"balance","roast":"medium","tier":20,"label":"WEST VALLEY","accent":"gold","note":"黄桃のような果実味と、なめらかな甘さがあります。首都サンホセの西に広がるウエストバレーの火山の斜面で、小さなマイクロミルが精製しています。"},
+  {"id":"png-goroka","name":"パプアニューギニア ゴロカ","origin":"パプアニューギニア","genre":"balance","roast":"dark","tier":3,"label":"GOROKA","accent":"choco","note":"カカオのような香りと、しっかりとしたコクがあります。東部高地州のゴロカ周辺の山あいで、家の庭先のような小さな畑で育てられています。"},
+  {"id":"uganda-rwenzori","name":"ウガンダ ルウェンゾリ","origin":"ウガンダ","genre":"balance","roast":"dark","tier":10,"label":"RWENZORI","accent":"dark","note":"ダークチョコレートのような甘さと、重みのある苦みがあります。西部のルウェンゾリ山地の斜面で、雪をいただく山からの水を受けて育てられています。"},
+  {"id":"guatemala-san-marcos","name":"グアテマラ サンマルコス","origin":"グアテマラ","genre":"balance","roast":"dark","tier":20,"label":"SAN MARCOS","accent":"blue","note":"スパイスのような香りと、どっしりとしたコクが特徴です。西部のサンマルコス県の高地で、雨の多い山あいの農園が育てています。"}
 ]
