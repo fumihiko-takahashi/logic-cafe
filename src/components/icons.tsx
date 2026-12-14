@@ -144,6 +144,13 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <path d="M24 16.5c2-1.2 4.5-1.2 6 1.5" stroke-linecap="round" />
       <path d="M29.6 16.4l.5 1.7-1.7.4" stroke-linecap="round" />
     </g>
+  ) : genre === 'balance' ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 17.5V31.5M20 31.5h8M16.5 19.5h15" />
+      <path d="M16.5 19.5l-2.6 6M16.5 19.5l2.6 6M31.5 19.5l-2.6 6M31.5 19.5l2.6 6" stroke-width="1.1" />
+      <path d="M13.6 25.5q2.9 2.4 5.8 0zM28.6 25.5q2.9 2.4 5.8 0z" fill="currentColor" fill-opacity="0.3" />
+      <circle cx="24" cy="17" r="1.2" fill="currentColor" stroke="none" />
+    </g>
   ) : genre === 'masked' ? (
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M19 19v10M14 24h10M27 31h8M27 27h8" />
