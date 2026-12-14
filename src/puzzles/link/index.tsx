@@ -331,7 +331,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 export const linkGenre: Genre = {
   id: 'link',
   name: '線つなぎ',
-  short: '同じ番号を線で結ぶ',
+  short: '同じ数を線で結ぶ',
   description: '同じ番号の点どうしを、交わらない線でつなぎます。すべてのマスを線で埋めると完成です。',
   meta,
   Play,
