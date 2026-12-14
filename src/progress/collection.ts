@@ -6,9 +6,9 @@
 //   地域のメニューを集め終えていたら近い地域から。すべて集め終えていたら「お預かり」になり、追加されたときに受け取れる
 // - 世界の豆：ジャンル × 難しさごとに、初めて解いた問題が 3 / 10 / 20 問になったとき
 import { distanceKm } from '../lib/geo';
-import { BEANS, CITIES, HOME, MENUS, REGIONS, cityById, regionById, type City } from '../collection/data';
+import { BEANS, BEAN_TIERS, CITIES, HOME, MENUS, REGIONS, cityById, regionById, type City } from '../collection/data';
 import { STAMPS_PER_CARD, type Stamp } from './rules';
-import type { GenreId, Roast } from '../puzzles/types';
+import type { Genre, GenreId, Roast } from '../puzzles/types';
 
 export const MENU_STAMP = 5;
 
@@ -37,6 +37,26 @@ export interface CollectionState {
 }
 
 export const comboKey = (genre: GenreId, roast: Roast) => `${genre}:${roast}`;
+
+const ROASTS: Roast[] = ['light', 'medium', 'dark'];
+
+/**
+ * トップに出す、ジャンルごとの進み具合（0〜100 の整数）。
+ * 難しさごとに、豆がそろう 20 問までを数える。手作りの問題だけのジャンルで 20 問に満たないときは、その問題数まで
+ */
+export function genreProgress(genre: Pick<Genre, 'id' | 'list' | 'generator'>, solvedBy: Record<string, number>): number {
+  const top = BEAN_TIERS[BEAN_TIERS.length - 1];
+  let got = 0, need = 0;
+  for (const r of ROASTS) {
+    const goal = genre.generator ? top : Math.min(top, genre.list?.(r).length ?? 0);
+    need += goal;
+    got += Math.min(goal, solvedBy[comboKey(genre.id, r)] ?? 0);
+  }
+  if (!need) return 0;
+  // 少しでも解いていれば 1% 以上、すべてそろうまでは 99% 以下にする
+  const pct = Math.round((got / need) * 100);
+  return got === 0 ? 0 : got === need ? 100 : Math.min(99, Math.max(1, pct));
+}
 
 /** journey に入っている、実在する街だけを順に取り出す（データから消えた街は飛ばす） */
 function validJourney(journey: string[]): City[] {

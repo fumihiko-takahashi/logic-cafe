@@ -109,6 +109,10 @@ button { font: inherit; color: inherit; }
 .genre-tile .genre-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
 .genre-group + .genre-group { margin-top: 18px; }
 .genre-group-name { margin: 0 0 8px; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; color: var(--sub); }
+/* 進み具合は、アイコンの下に小さく（名前の幅を狭めないように） */
+.genre-side { flex: none; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.genre-pct { color: var(--sub); font-size: 0.68rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.genre-pct.full { color: var(--ok); font-weight: 700; }
 .genre-short { color: var(--sub); font-size: 0.78rem; line-height: 1.4; }
 
 /* 問題一覧 */

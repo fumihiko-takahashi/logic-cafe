@@ -5,6 +5,7 @@ import { RoastBadge, StampCardView } from '../components/parts';
 import { GenreIcon } from '../components/icons';
 import { todayString } from '../lib/date';
 import { useProgress } from '../progress/useProgress';
+import { genreProgress } from '../progress/collection';
 import { JourneyCard } from '../components/JourneyCard';
 import { Ticket } from '../components/Ticket';
 
@@ -37,15 +38,22 @@ export function Home() {
           <div key={grp.name} class="genre-group">
             <h3 class="genre-group-name">{grp.name}</h3>
             <div class="genre-tiles">
-              {grp.genres.map((g) => (
-                <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}>
-                  <span class="genre-badge"><GenreIcon genre={g.id} /></span>
+              {grp.genres.map((g) => {
+                const pct = genreProgress(g, coll.solvedBy);
+                return (
+                <a key={g.id} class="card card-link genre-tile" href={link(`menu/${g.id}`)}
+                  aria-label={pct ? `${g.name}、${g.short}、${pct}% 解きました` : undefined}>
+                  <span class="genre-side">
+                    <span class="genre-badge"><GenreIcon genre={g.id} /></span>
+                    {pct > 0 && <span class={`genre-pct${pct === 100 ? ' full' : ''}`} aria-hidden="true">{pct}%</span>}
+                  </span>
                   <span class="genre-tile-body">
                     <span class="genre-name">{g.name}</span>
                     <span class="genre-short">{g.short}</span>
                   </span>
                 </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         ))}
