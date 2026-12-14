@@ -5,7 +5,7 @@ import { GenreIcon } from '../../components/icons';
 import { artOf } from '../../collection/art';
 import { BEANS, BEAN_TIERS, SERIES_NAME } from '../../collection/data';
 import { comboKey } from '../../progress/collection';
-import { GENRES } from '../../puzzles/registry';
+import { GENRES, RETIRED } from '../../puzzles/registry';
 import { ROASTS, ROAST_LABEL } from '../../puzzles/types';
 import { useCollection, useUnseen } from './hooks';
 
@@ -18,7 +18,7 @@ export function Beans() {
       <h1 class="page-title">{SERIES_NAME.beans}</h1>
       <p class="lead">
         パズルと難しさの組み合わせごとに、初めて解いた問題が {BEAN_TIERS.map((t) => `${t} 問`).join('・')}になると 1 枚ずつ加わります。
-        推理パズルとひらめき問題は今のところ各 10 問なので、20 問の段階は問題を追加しながら開放していきます。
+        推理パズルとひらめき問題は、今のところどの難しさも 20 問に届いていないので、20 問の段階は問題を追加しながら開放していきます。
       </p>
       {GENRES.map((g) => (
         <section key={g.id} class="section">
@@ -50,6 +50,24 @@ export function Beans() {
           })}
         </section>
       ))}
+      {RETIRED.map((g) => {
+        const mine = BEANS.filter((b) => b.genre === g.id && state.owned.has(b.id));
+        if (!mine.length) return null;
+        return (
+          <section key={g.id} class="section">
+            <h2 class="with-icon"><GenreIcon genre={g.id} />{g.name}</h2>
+            <p class="lead">{g.note}手に入れた豆は、そのまま残ります。</p>
+            <div class="zukan-grid three">
+              {mine.map((b) => (
+                <a key={b.id} class="zcard" href={link(`zukan/card/${b.id}`)}>
+                  <Art markup={artOf(b.id)} label={b.name} />
+                  <span class="zname">{b.name}{unseen.has(b.id) && <span class="new">新</span>}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -73,10 +73,10 @@ export function Settings() {
       </section>
 
       <section class="section">
-        <h2>ナンプレ</h2>
+        <h2>ナンプレ・見えるビル</h2>
         <div class="field">
-          <span>ナンプレの間違いを知らせる</span>
-          <Seg value={s.nanpureMistakeHighlight} options={[[false, '知らせない'], [true, '知らせる']]} onChange={(v) => set({ nanpureMistakeHighlight: v })} label="ナンプレの間違い" />
+          <span>ナンプレ・見えるビルの間違いを知らせる</span>
+          <Seg value={s.nanpureMistakeHighlight} options={[[false, '知らせない'], [true, '知らせる']]} onChange={(v) => set({ nanpureMistakeHighlight: v })} label="ナンプレ・見えるビルの間違い" />
           <small>「知らせる」にすると、答えと違う数字に波線が付きます。</small>
         </div>
       </section>

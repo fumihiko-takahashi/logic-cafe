@@ -439,3 +439,31 @@ export function validFixed(fixed: unknown, values: readonly number[], solution: 
   }
   return true;
 }
+
+/**
+ * 空いているマスのメモに、行・列・ブロックの数字を除いた候補を機械的に書き出す。
+ * メモが空のマスには全候補を入れ、すでにメモがあるマスはプレイヤーの絞り込みを残したまま、
+ * 入りえない数字だけを取り除く。変わるところがなければ null。
+ */
+export function fillNotes(grid: readonly number[], notes: readonly number[], size: Size): number[] | null {
+  const l = layout(size);
+  const out = notes.slice();
+  let changed = false;
+  for (let c = 0; c < l.n; c++) {
+    if (grid[c]) {
+      if (out[c]) {
+        out[c] = 0;
+        changed = true;
+      }
+      continue;
+    }
+    let cand = l.full;
+    for (const p of l.peers[c]) if (grid[p]) cand &= ~(1 << grid[p]);
+    const next = out[c] & cand || cand;
+    if (next !== out[c]) {
+      out[c] = next;
+      changed = true;
+    }
+  }
+  return changed ? out : null;
+}

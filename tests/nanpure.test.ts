@@ -9,6 +9,7 @@ import {
   nextStep,
   keepFixed,
   validFixed,
+  fillNotes,
 } from '../src/puzzles/nanpure/engine';
 
 const roasts: Roast[] = ['light', 'medium', 'dark'];
@@ -87,5 +88,40 @@ describe('nanpure fixed cells', () => {
     expect(validFixed([n], v, p.solution, p.givens)).toBe(false);
     expect(validFixed([p.givens.findIndex((g) => g > 0)], v, p.solution, p.givens)).toBe(false);
     expect(validFixed(undefined, v, p.solution, p.givens)).toBe(false);
+  });
+});
+
+describe('nanpure fillNotes', () => {
+  const p = generate('medium', 2);
+  const blank = p.givens.map(() => 0);
+  const bit = (v: number) => 1 << v;
+
+  it('fills every empty cell with the values its row, column and box allow', () => {
+    const notes = fillNotes(p.givens, blank, p.size)!;
+    p.givens.forEach((g, i) => {
+      if (g) return expect(notes[i]).toBe(0);
+      // 正解の数字はかならず候補に残り、同じ行の与えられた数字は入らない
+      expect(notes[i] & bit(p.solution[i])).toBeTruthy();
+      const r = Math.floor(i / p.size);
+      for (let k = 0; k < p.size; k++) {
+        const v = p.givens[r * p.size + k];
+        if (v) expect(notes[i] & bit(v)).toBe(0);
+      }
+    });
+  });
+
+  it('keeps a player narrowing and only removes impossible values', () => {
+    const i = p.givens.findIndex((v) => v === 0);
+    const full = fillNotes(p.givens, blank, p.size)!;
+    const notes = blank.slice();
+    const impossible = [1, 2, 3, 4, 5, 6, 7, 8, 9].find((v) => !(full[i] & bit(v)))!;
+    notes[i] = bit(p.solution[i]) | bit(impossible);
+    const out = fillNotes(p.givens, notes, p.size)!;
+    expect(out[i]).toBe(bit(p.solution[i]));
+  });
+
+  it('returns null when nothing changes', () => {
+    const full = fillNotes(p.givens, blank, p.size)!;
+    expect(fillNotes(p.givens, full, p.size)).toBeNull();
   });
 });

@@ -827,6 +827,107 @@ function Seats30() {
   );
 }
 
+/* ---------- 31〜35 天秤 ---------- */
+/** 天秤。left / right は皿の上に書く文字。tilt は傾き（正で右が下がる） */
+function Scale({ cx, y, left, right, tilt = 0, w = 150, pan = 28, tone = 'ink' }: {
+  cx: number; y: number; left: string; right: string; tilt?: number; w?: number; pan?: number; tone?: 'ink' | 'accent';
+}) {
+  const half = w / 2, dy = tilt * 10;
+  const lx = cx - half, rx = cx + half, ly = y - dy, ry = y + dy;
+  const ink = tone === 'accent' ? hi : pen;
+  return (
+    <g>
+      <path d={`M${cx} ${y} V${y + 46} M${cx - 18} ${y + 46} H${cx + 18}`} {...pen} stroke-width={1.8} />
+      <path d={`M${lx} ${ly} L${rx} ${ry}`} {...ink} />
+      <circle cx={cx} cy={y} r={3} fill="var(--ink)" />
+      {([[lx, ly, left], [rx, ry, right]] as const).map(([x, py, label], i) => (
+        <g key={i}>
+          <path d={`M${x} ${py} L${x - pan + 6} ${py + 26} M${x} ${py} L${x + pan - 6} ${py + 26} M${x - pan} ${py + 26} H${x + pan}`} {...thin} />
+          <T x={x} y={py + 21} size={13} tone={tone} bold halo>{label}</T>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function Bags31() {
+  return (
+    <Fig w={300} h={226} label="天秤 2 台。A 2 つと B 3 つ、B 2 つと C 3 つがつり合う。A 4 つは B 6 つ、B 6 つは C 9 つ">
+      <Scale cx={76} y={20} w={92} pan={26} left="AA" right="BBB" />
+      <Scale cx={224} y={20} w={92} pan={26} left="BB" right="CCC" />
+      <T x={150} y={104} size={13} tone="sub">どちらも 2 倍、3 倍にしてつなぐ</T>
+      <T x={150} y={134} size={15}>A 4 つ ＝ B 6 つ</T>
+      <T x={150} y={160} size={13} tone="sub">（AA ＝ BBB を 2 組）</T>
+      <T x={150} y={190} size={15}>B 6 つ ＝ C 9 つ</T>
+      <T x={150} y={216} size={13} tone="sub">（BB ＝ CCC を 3 組）　→ 答えは 9</T>
+    </Fig>
+  );
+}
+
+function Weights32() {
+  const rows = [['1', '1'], ['2', '2'], ['3', '1 + 2'], ['4', '4'], ['5', '1 + 4'], ['6', '2 + 4'], ['7', '1 + 2 + 4']];
+  return (
+    <Fig w={300} h={212} label="1 g、2 g、4 g の組み合わせで、1 g から 7 g までの 7 通りがすべてはかれる">
+      <T x={150} y={18} size={13} tone="sub">のせるおもりの組み合わせ</T>
+      {rows.map(([g, how], i) => {
+        const col = i < 4 ? 0 : 1, row = i < 4 ? i : i - 4;
+        const x = 28 + col * 140, y = 50 + row * 34;
+        return (
+          <g key={g}>
+            <T x={x} y={y} size={15} tone="accent" bold anchor="start">{g} g</T>
+            <T x={x + 40} y={y} size={14} anchor="start">＝ {how}</T>
+          </g>
+        );
+      })}
+      <T x={150} y={200} size={14} tone="accent" bold>1 g から 7 g まで、7 通り</T>
+    </Fig>
+  );
+}
+
+function Bags33() {
+  return (
+    <Fig w={300} h={176} label="1 番から 10 番の袋から 1 粒から 10 粒。全部で 55 粒なら 55 g のはずが、55.7 g。0.7 g 多いので重い粒は 7 粒、7 番の袋">
+      <T x={150} y={16} size={13} tone="sub">袋の番号 ＝ 取り出した粒の数</T>
+      <Strip values={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} q={6} cw={29} x={5} y={26} />
+      <T x={150} y={90} size={14}>55 粒すべてふつうなら 55 g</T>
+      <T x={150} y={116} size={14}>はかると 55.7 g → 0.7 g 多い</T>
+      <T x={150} y={142} size={14}>1 粒 0.1 g 重いので、重い粒は 7 粒</T>
+      <T x={150} y={168} size={15} tone="accent" bold>7 粒取った 7 番の袋</T>
+    </Fig>
+  );
+}
+
+function Cans34() {
+  return (
+    <Fig w={300} h={274} label="12 個を 4 個、4 個、4 個に分けて 4 個と 4 個をはかる。つり合えば残り 4 個が重いか軽いかで 8 通り、傾けばのせた 8 個が 8 通り。どちらも 9 通り以下なので、残り 2 回で決まる">
+      <Box x={30} y={4} w={240} h={34} lines={['12 個 → 4 個・4 個・残り 4 個']} />
+      <path d="M90 40 L74 64 M210 40 L226 64" {...pen} stroke-width={1.6} />
+      <Box x={4} y={66} w={140} h={62} lines={['つり合った', '残り 4 個 × 2', '＝ 8 通り']} />
+      <Box x={156} y={66} w={140} h={62} lines={['傾いた', 'のせた 8 個', '＝ 8 通り']} />
+      <T x={150} y={150} size={13} tone="accent" bold>どちらも 9 通り以下 → 残り 2 回で決まる</T>
+      <T x={150} y={180} size={12} tone="sub">ほかの分け方だと（つり合った / 傾いた）</T>
+      <T x={150} y={204} size={13}>3 個ずつ：12 通り / 6 通り</T>
+      <T x={150} y={226} size={13}>5 個ずつ：4 通り / 10 通り</T>
+      <T x={150} y={248} size={13}>6 個ずつ：0 通り / 12 通り</T>
+      <T x={150} y={268} size={12} tone="sub">9 通りをこえると、2 回では決めきれない</T>
+    </Fig>
+  );
+}
+
+function Weights35() {
+  return (
+    <Fig w={300} h={232} label="5 g をはかる例。豆と 1 g と 3 g を左の皿、9 g を右の皿にのせるとつり合う。おもりは 1、3、9、27 g で、使い方は 3 通りずつ、81 通りの半分 40 通り">
+      <Scale cx={150} y={20} w={186} pan={56} left="豆＋1＋3" right="9" tone="accent" />
+      <T x={150} y={96} size={13} tone="sub">5 g の豆：豆 + 1 + 3 ＝ 9</T>
+      <T x={150} y={128} size={15}>おもり 1・3・9・27 g</T>
+      <T x={150} y={154} size={13} tone="sub">反対の皿／のせない／豆と同じ皿 の 3 通り</T>
+      <T x={150} y={182} size={14}>3 × 3 × 3 × 3 ＝ 81 通り</T>
+      <T x={150} y={206} size={13} tone="sub">0 g をのぞいた半分の 40 通りが 1〜40 g</T>
+      <T x={150} y={228} size={15} tone="accent" bold>いちばん重いのは 27 g</T>
+    </Fig>
+  );
+}
+
 /* ---------- 一覧 ---------- */
 const FIGS: Record<string, () => VNode> = {
   'insight-01': () => <Seq1 />,
@@ -858,6 +959,11 @@ const FIGS: Record<string, () => VNode> = {
   'insight-28': () => <Route28 />,
   'insight-29': () => <Cake29 />,
   'insight-30': () => <Seats30 />,
+  'insight-31': () => <Bags31 />,
+  'insight-32': () => <Weights32 />,
+  'insight-33': () => <Bags33 />,
+  'insight-34': () => <Cans34 />,
+  'insight-35': () => <Weights35 />,
 };
 
 /** 解説の図。図のない問題は undefined */

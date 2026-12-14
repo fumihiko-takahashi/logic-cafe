@@ -1,0 +1,13 @@
+.sky-frame {
+  display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 1.6em; grid-template-rows: 1.6em auto 1.6em;
+  gap: 4px; width: 100%; max-width: 460px; margin: 0 auto;
+  grid-template-areas: '. top .' 'left board right' '. bottom .';
+}
+.sky-top { grid-area: top; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.sky-bottom { grid-area: bottom; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.sky-left { grid-area: left; display: grid; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); }
+.sky-right { grid-area: right; display: grid; grid-template-rows: repeat(var(--n), minmax(0, 1fr)); }
+.sky-board { grid-area: board; max-width: none; }
+.sky-clue { display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: clamp(0.95rem, 4vw, 1.2rem); color: var(--ink); font-variant-numeric: tabular-nums; border-radius: var(--radius); }
+.sky-clue.on { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+.cell.sky-line { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }

@@ -2,12 +2,13 @@ import type { VNode } from 'preact';
 import type { ComponentType } from 'preact';
 
 export type Roast = 'light' | 'medium' | 'dark';
+/** 'balance'（天秤）は終わりにしたパズル。保存データを読むために ID だけ残す（registry.ts の RETIRED） */
 export type GenreId =
   | 'nanpure' | 'deduction' | 'masked' | 'insight' | 'loop' | 'nonogram' | 'bridges'
-  | 'lamp' | 'guess' | 'pack' | 'slide' | 'flip' | 'jug' | 'balance';
+  | 'lamp' | 'guess' | 'pack' | 'slide' | 'flip' | 'jug' | 'balance' | 'skyline';
 export const GENRE_IDS: readonly GenreId[] = [
   'nanpure', 'deduction', 'masked', 'insight', 'loop', 'nonogram', 'bridges',
-  'lamp', 'guess', 'pack', 'slide', 'flip', 'jug', 'balance',
+  'lamp', 'guess', 'pack', 'slide', 'flip', 'jug', 'balance', 'skyline',
 ];
 
 /** ヒントを使える最大回数 */

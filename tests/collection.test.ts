@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BEANS, BEAN_TIERS, CITIES, HOME, MENUS, REGIONS, SERIES_ROUTE, cardDetail, menuById } from '../src/collection/data';
+import { BEANS, BEAN_TIERS, CITIES, HOME, MENUS, REGIONS, SERIES_ROUTE, beanTotal, cardDetail, menuById } from '../src/collection/data';
 import { collectionState, pickMenu, tripCandidates } from '../src/progress/collection';
 import { stamps } from '../src/progress/rules';
-import { GENRES } from '../src/puzzles/registry';
+import { GENRES, RETIRED } from '../src/puzzles/registry';
 import type { SolveRecord } from '../src/store/storage';
 import type { GenreId, Roast } from '../src/puzzles/types';
 
@@ -46,11 +46,21 @@ describe('図鑑のデータ', () => {
   });
 
   it('豆はジャンル × 難しさ × 段階ごとにちょうど 1 枚', () => {
-    expect(BEANS).toHaveLength(GENRES.length * 3 * BEAN_TIERS.length);
+    expect(BEANS).toHaveLength((GENRES.length + RETIRED.length) * 3 * BEAN_TIERS.length);
     expect(new Set(BEANS.map((b) => b.id)).size).toBe(BEANS.length);
-    for (const g of GENRES) for (const r of ['light', 'medium', 'dark']) for (const t of BEAN_TIERS) {
+    for (const g of [...GENRES, ...RETIRED]) for (const r of ['light', 'medium', 'dark']) for (const t of BEAN_TIERS) {
       expect(BEANS.filter((b) => b.genre === g.id && b.roast === r && b.tier === t), `${g.id} ${r} ${t}`).toHaveLength(1);
     }
+  });
+
+  it('終わりにしたパズルの豆は、手に入れたものだけを数に入れ、手に入れた記録は残る', () => {
+    const active = GENRES.length * 3 * BEAN_TIERS.length;
+    expect(beanTotal(new Set())).toBe(active);
+    const s = collectionState(stamps(solves(3, 'balance', 'light')), []);
+    const b = BEANS.find((x) => x.genre === 'balance' && x.roast === 'light' && x.tier === 3)!;
+    expect(s.beans.map((x) => x.id)).toEqual([b.id]);
+    expect(beanTotal(s.owned)).toBe(active + 1);
+    expect(cardDetail(b.id, '2026-12-14')!.body).toContain('天秤の「やさしい」');
   });
 
   it('図鑑の ID はシリーズをまたいでも重複しない', () => {

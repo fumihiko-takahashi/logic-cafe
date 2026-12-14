@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
-import { boxDims, generate, keepFixed, nextStep, sizeForRoast, validFixed, type Nanpure, type Step } from './engine';
+import { boxDims, fillNotes, generate, keepFixed, nextStep, sizeForRoast, validFixed, type Nanpure, type Step } from './engine';
 import { useData } from '../../store/store';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -37,6 +37,8 @@ interface State {
   hints: number;
   /** ヒントで確定したマス（変えられない） */
   fixed: number[];
+  /** 候補の書き出し（最初のヒント）を済ませたか。古い保存にはない */
+  noted?: boolean;
 }
 
 const isState = (v: unknown, n: number): boolean => {
@@ -47,6 +49,8 @@ const isState = (v: unknown, n: number): boolean => {
 const FIXED_NOTICE = 'ヒントで確定したところは変えられません。';
 
 interface Hint {
+  /** notes: 候補を書き出しただけ。次に押すと、ふつうのヒントから始まる */
+  kind?: 'notes';
   stage: 1 | 2;
   cell: number;
   value: number;
@@ -87,7 +91,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const values = keepFixed(s.values, st.fixed, solution);
     const notes = s.notes.slice();
     for (const i of st.fixed) notes[i] = 0;
-    return { ...s, values, notes, fixed: st.fixed, hints: st.hints };
+    return { ...s, values, notes, fixed: st.fixed, hints: st.hints, noted: st.noted };
   };
   const [sel, setSel] = useState<number>(givens.findIndex((v) => v === 0));
   const [memo, setMemo] = useState(false);
@@ -183,7 +187,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const askHint = () => {
     if (solved) return;
-    if (hint && hint.stage === 1) {
+    if (hint && !hint.kind && hint.stage === 1) {
       setHint({ ...hint, stage: 2 });
       setSel(hint.cell);
       return;
@@ -194,6 +198,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
       values[hint.cell] = hint.value;
       const notes = st.notes.slice();
       notes[hint.cell] = 0;
+      if (hint.value) for (let i = 0; i < size * size; i++) if (i !== hint.cell && peers(i, hint.cell)) notes[i] &= ~(1 << hint.value);
       setSel(hint.cell);
       commit({ ...st, values, notes, hints: st.hints + 1, fixed: hint.value && !isFixed(hint.cell) ? [...st.fixed, hint.cell] : st.fixed });
       return;
@@ -202,6 +207,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (wrong >= 0) {
       setHint({ stage: 1, cell: wrong, value: 0, text: '違う数字が入っているマスがあります。もう一度押すと場所を示します。' });
       countHint();
+      return;
+    }
+    // 最初のヒント：空いているマスに、機械的に集めた候補を書き出す
+    // 書き出しは 1 回だけ。そのあとは、ふつうのヒントに進む
+    const filled = st.noted ? null : fillNotes(grid, st.notes, size);
+    if (filled) {
+      commit({ ...st, notes: filled, hints: st.hints + 1, noted: true });
+      setHint({ kind: 'notes', stage: 1, cell: -1, value: 0, text: '空いているマスに、入りうる数字を候補として書き出しました。候補が 1 つだけのマスや、行・列・ブロックで 1 か所にしか入らない数字を探してみましょう。' });
       return;
     }
     const step = nextStep(grid, size);
@@ -288,7 +301,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           </div>
           <div class="row" style={{ justifyContent: 'center' }}>
             <HintGate used={st.hints} onClick={askHint}>
-              {hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '答えを入れる' : 'そのマスを消す') : 'ヒント'}
+              {hint?.kind ? 'つぎのヒント' : hint?.stage === 1 ? '場所を教えて' : hint?.stage === 2 ? (hint.value ? '答えを入れる' : 'そのマスを消す') : 'ヒント'}
             </HintGate>
             <StartOver disabled={!(st.values.some((v, i) => v && !isFixed(i)) || st.notes.some((v) => v))} onConfirm={() => commit({ ...st, values: keepFixed(empty.values, st.fixed, solution), notes: empty.notes })} />
           </div>
@@ -304,6 +317,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <ul class="plain">
               <li>空いているマスに 1 から {size} の数字を入れます。</li>
               <li>同じ行・同じ列・太線で囲まれたブロックに、同じ数字は入りません。</li>
+              <li>最初のヒントでは、空いているマスに入りうる数字を候補として書き出します。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
             </ul>
           </details>

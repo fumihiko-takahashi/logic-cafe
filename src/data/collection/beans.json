@@ -124,5 +124,14 @@
   {"id":"costa-rica-west-valley","name":"コスタリカ ウエストバレー","origin":"コスタリカ","genre":"balance","roast":"medium","tier":20,"label":"WEST VALLEY","accent":"gold","note":"黄桃のような果実味と、なめらかな甘さがあります。首都サンホセの西に広がるウエストバレーの火山の斜面で、小さなマイクロミルが精製しています。"},
   {"id":"png-goroka","name":"パプアニューギニア ゴロカ","origin":"パプアニューギニア","genre":"balance","roast":"dark","tier":3,"label":"GOROKA","accent":"choco","note":"カカオのような香りと、しっかりとしたコクがあります。東部高地州のゴロカ周辺の山あいで、家の庭先のような小さな畑で育てられています。"},
   {"id":"uganda-rwenzori","name":"ウガンダ ルウェンゾリ","origin":"ウガンダ","genre":"balance","roast":"dark","tier":10,"label":"RWENZORI","accent":"dark","note":"ダークチョコレートのような甘さと、重みのある苦みがあります。西部のルウェンゾリ山地の斜面で、雪をいただく山からの水を受けて育てられています。"},
-  {"id":"guatemala-san-marcos","name":"グアテマラ サンマルコス","origin":"グアテマラ","genre":"balance","roast":"dark","tier":20,"label":"SAN MARCOS","accent":"blue","note":"スパイスのような香りと、どっしりとしたコクが特徴です。西部のサンマルコス県の高地で、雨の多い山あいの農園が育てています。"}
+  {"id":"guatemala-san-marcos","name":"グアテマラ サンマルコス","origin":"グアテマラ","genre":"balance","roast":"dark","tier":20,"label":"SAN MARCOS","accent":"blue","note":"スパイスのような香りと、どっしりとしたコクが特徴です。西部のサンマルコス県の高地で、雨の多い山あいの農園が育てています。"},
+  {"id":"ethiopia-hambela","name":"エチオピア ハンベラ","origin":"エチオピア","genre":"skyline","roast":"light","tier":3,"label":"HAMBELA","accent":"yellow","note":"ピーチのような甘い香りと、紅茶のような軽やかさがあります。南部グジ地方のハンベラ地区の高地で、小規模な農家が育てた実を集めて精製しています。"},
+  {"id":"kenya-nyeri-gatomboya","name":"ケニア ガトンボヤ","origin":"ケニア","genre":"skyline","roast":"light","tier":10,"label":"GATOMBOYA","accent":"berry","note":"グレープフルーツのような酸味と、黒すぐりのような甘さが感じられます。ニエリ郡の農協の精製所で、近くの農家の実を集めて丁寧に精製しています。"},
+  {"id":"panama-boquete","name":"パナマ ボケテ","origin":"パナマ","genre":"skyline","roast":"light","tier":20,"label":"BOQUETE","accent":"green","note":"柑橘と花のような香りに、はちみつのような甘さが重なります。西部チリキ県のバル火山のふもと、霧の多いボケテの谷で育てられています。"},
+  {"id":"colombia-antioquia","name":"コロンビア アンティオキア","origin":"コロンビア","genre":"skyline","roast":"medium","tier":3,"label":"ANTIOQUIA","accent":"orange","note":"キャラメルとナッツのような甘さに、穏やかな酸味が調和しています。北西部のアンティオキア県の山あいで、古くからコーヒーが育てられてきました。"},
+  {"id":"honduras-santa-barbara","name":"ホンジュラス サンタバルバラ","origin":"ホンジュラス","genre":"skyline","roast":"medium","tier":10,"label":"SANTA BARBARA","accent":"gold","note":"あんずのような甘酸っぱさと、なめらかなコクがあります。西部のサンタバルバラ県の山の斜面で、家族経営の小さな農園が育てています。"},
+  {"id":"rwanda-nyamasheke","name":"ルワンダ ニャマシェケ","origin":"ルワンダ","genre":"skyline","roast":"medium","tier":20,"label":"NYAMASHEKE","accent":"red","note":"赤いりんごのような果実味と、黒糖のような甘さが感じられます。西部のキブ湖のほとりに広がるニャマシェケ郡の丘で育てられています。"},
+  {"id":"brazil-sul-de-minas","name":"ブラジル スル・デ・ミナス","origin":"ブラジル","genre":"skyline","roast":"dark","tier":3,"label":"SUL DE MINAS","accent":"copper","note":"ミルクチョコレートとナッツのような甘さに、しっかりとしたコクがあります。ミナスジェライス州の南部、なだらかな丘陵に広がる農園で育てられています。"},
+  {"id":"sumatra-aceh","name":"スマトラ アチェ","origin":"インドネシア（スマトラ島）","genre":"skyline","roast":"dark","tier":10,"label":"ACEH","accent":"dark","note":"ハーブやスパイスのような香りと、どっしりとしたコクがあります。スマトラ島の北端、アチェ州の高原で、湖のまわりの小さな農家が育てています。"},
+  {"id":"mexico-chiapas-tapachula","name":"メキシコ タパチュラ","origin":"メキシコ","genre":"skyline","roast":"dark","tier":20,"label":"TAPACHULA","accent":"choco","note":"カカオのような香りと、穏やかな苦みが特徴です。南部チアパス州のタパチュラ近くの山あいで、森の木陰を生かして育てられています。"}
 ]

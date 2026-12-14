@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -90,6 +90,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const [cursor, setCursor] = useState(0);
   const [hint, setHint] = useState<Hint | null>(null);
   const [said, setSaid] = useState('');
+  /** ドラッグで注ぐ。from は持ち上げた容器、over は指の下の容器、x・y は盤面の座標 */
+  const [pour, setPour] = useState<{ from: number; over: number | null; x: number; y: number } | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const press = useRef<{ id: number; from: number; cx: number; cy: number; moving: boolean; prevSel: number | null } | null>(null);
+  /** ドラッグのあとに続いて来る click では、選び直さない */
+  const dragged = useRef(false);
 
   const amounts = useMemo(() => replay(caps, start, tap, st.log, st.pos)!, [st.log, st.pos]);
   const done = solved || isGoal(amounts, target);
@@ -182,6 +188,53 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     onSave(next);
   };
 
+  // ---------- ドラッグで注ぐ ----------
+  const toBoard = (ev: PointerEvent) => {
+    const r = svgRef.current!.getBoundingClientRect();
+    const k = W / r.width;
+    return { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k };
+  };
+  const colAt = (x: number) => (x < 0 || x >= W ? null : Math.floor(x / COL));
+  const onDown = (ev: PointerEvent) => {
+    dragged.current = false;
+    if (done || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    const from = colAt(toBoard(ev).x);
+    if (from === null) return;
+    press.current = { id: ev.pointerId, from, cx: ev.clientX, cy: ev.clientY, moving: false, prevSel: sel };
+  };
+  const onMove = (ev: PointerEvent) => {
+    const p = press.current;
+    if (!p || p.id !== ev.pointerId) return;
+    if (!p.moving) {
+      // 少し動いてから、ドラッグとして扱う（タップのぶれは無視する）
+      if (Math.hypot(ev.clientX - p.cx, ev.clientY - p.cy) < 8) return;
+      p.moving = true;
+      svgRef.current!.setPointerCapture(ev.pointerId);
+      setSel(p.from);
+      setCursor(p.from);
+    }
+    const { x, y } = toBoard(ev);
+    const c = colAt(x);
+    setPour({ from: p.from, over: c === p.from ? null : c, x, y });
+  };
+  const endDrag = (ev: PointerEvent, drop: boolean) => {
+    const p = press.current;
+    if (!p || p.id !== ev.pointerId) return;
+    press.current = null;
+    if (!p.moving) return; // タップは click で扱う
+    dragged.current = true;
+    setPour(null);
+    // 落とす先は、指を離した位置で決める
+    const c = colAt(toBoard(ev).x);
+    const over = c === p.from ? null : c;
+    if (!drop) setSaid('注ぐのを取りやめました');
+    if (drop && over !== null && applyMove(caps, amounts, [p.from, over], tap)) play([p.from, over]);
+    else {
+      if (drop && over !== null) setSaid(`${NAME[p.from]} から ${NAME[over]} へは注げません`);
+      setSel(p.prevSel);
+    }
+  };
+
   // ---------- キーボード ----------
   const onKey = (ev: KeyboardEvent) => {
     if (done || ev.metaKey || ev.ctrlKey || ev.altKey) return;
@@ -209,13 +262,18 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         <span class="jug-moves">手数 <b>{st.pos}</b></span>
       </p>
       <svg
-        class={`jug-board${done ? ' solved' : ''}`}
+        ref={svgRef}
+        class={`jug-board${done ? ' solved' : ''}${pour ? ' pouring' : ''}`}
         viewBox={`0 0 ${W} ${H + 40}`}
         role="group"
         aria-label={`水差し。${describeAll(amounts)}`}
         aria-describedby="jug-keys"
         tabindex={0}
         onKeyDown={onKey}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={(ev) => endDrag(ev, true)}
+        onPointerCancel={(ev) => endDrag(ev, false)}
       >
         {caps.map((cap, i) => {
           const h = (MAXH * cap) / maxCap;
@@ -228,11 +286,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             sel === i ? 'sel' : '',
             i === cursor ? 'cursor' : '',
             sel !== null && sel !== i && applyMove(caps, amounts, [sel, i], tap) ? 'can' : '',
+            pour?.over === i ? (applyMove(caps, amounts, [pour.from, i], tap) ? 'over' : 'over no') : '',
             hl && (hl[0] === i || hl[1] === i) ? 'hint' : '',
             goal ? 'goal' : '',
           ].filter(Boolean).join(' ');
           return (
-            <g key={i} class={cls} onClick={() => pick(i)}>
+            <g key={i} class={cls} onClick={() => (dragged.current ? (dragged.current = false) : pick(i))}>
               <rect class="jug-hit" x={i * COL} y={0} width={COL} height={H + 40} />
               <rect class="jug-water" x={x + 2} y={BASE - wh} width={JW - 4} height={wh} />
               {Array.from({ length: cap - 1 }, (_, k) => {
@@ -247,6 +306,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             </g>
           );
         })}
+        {pour && (
+          <path class="jug-pour" d={`M${pour.from * COL + COL / 2} ${TOP - 4}L${pour.x} ${pour.y}`} />
+        )}
       </svg>
       <p id="jug-keys" class="sr-only">
         左右の矢印キーで容器を移り、スペースキーまたはエンターキーで注ぐ側を選び、もう一度注ぐ先で押します。
@@ -267,10 +329,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             </div>
           )}
           <p class="jug-help">
-            {sel === null
+            {pour
+              ? `${NAME[pour.from]} を、注ぐ先の容器の上で離してください`
+              : sel === null
               ? tap
-                ? '容器をタップして選びます。選んだ容器から別の容器へ注いだり、満たしたり空けたりできます'
-                : '注ぐ側の容器をタップしてください'
+                ? '容器を別の容器へドラッグすると注ぎます。タップで選んで、満たしたり空けたりもできます'
+                : '容器を別の容器へドラッグするか、注ぐ側・注ぐ先の順にタップしてください'
               : tap
                 ? `${NAME[sel]} から注ぐ先の容器をタップするか、上のボタンで満たす・空けるを選んでください`
                 : `${NAME[sel]} から注ぐ先の容器をタップしてください`}
@@ -295,7 +359,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <summary>ルール</summary>
             <ul class="plain">
               <li>どれかの容器に、決められた量の水をちょうど入れると完成です。</li>
-              <li>容器をタップして選び、別の容器をタップすると注ぎます。注ぐ側が空になるか、受ける側がいっぱいになるまで注ぎます。</li>
+              <li>容器を別の容器へドラッグすると注ぎます（注ぐ側、注ぐ先の順にタップしても同じです）。注ぐ側が空になるか、受ける側がいっぱいになるまで注ぎます。選んだ容器は、もう一度タップすると選ぶのをやめます。</li>
               {tap ? (
                 <li>選んだ容器は、蛇口でいっぱいにしたり、流しで空にしたりできます。</li>
               ) : (

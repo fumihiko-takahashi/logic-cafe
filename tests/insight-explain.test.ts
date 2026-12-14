@@ -21,7 +21,7 @@ describe('ひらめき問題の解説図', () => {
     expect(explainIds.length).toBeGreaterThanOrEqual(15);
   });
 
-  it('30 問すべてで呼び出しても例外にならず、図は svg で説明文がある', () => {
+  it('すべての問題で呼び出しても例外にならず、図は svg で説明文がある', () => {
     for (const id of ids) {
       const fig = explainFigure(id);
       if (!explainIds.includes(id)) {
