@@ -84,7 +84,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               class="pick"
               aria-pressed={st.choice === x.id}
               disabled={solved}
-              onClick={() => set({ ...st, choice: x.id })}
+              onClick={() => set({ ...st, choice: st.choice === x.id ? null : x.id })}
             >
               <span class="avatar">{x.name}</span>
               {st.choice === x.id ? 'この人だと思う' : ''}
@@ -102,7 +102,13 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
                     key={m}
                     aria-pressed={st.marks[x.id] === m}
                     disabled={solved}
-                    onClick={() => set({ ...st, marks: { ...st.marks, [x.id]: m } })}
+                    onClick={() => {
+                      // 選んである方をもう一度押すと、未定に戻す
+                      const marks = { ...st.marks };
+                      if (marks[x.id] === m) delete marks[x.id];
+                      else marks[x.id] = m;
+                      set({ ...st, marks });
+                    }}
                   >
                     {m === 'honest' ? '正直者' : '嘘つき'}
                   </button>

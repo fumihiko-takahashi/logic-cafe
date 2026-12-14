@@ -1,7 +1,7 @@
 .jug-goal { text-align: center; margin: 0 0 10px; color: var(--sub); font-size: 0.95rem; }
 .jug-goal b { color: var(--ink); font-size: 1.35rem; font-weight: 500; font-variant-numeric: tabular-nums; margin: 0 2px; }
 .jug-moves { margin-left: 18px; }
-.jug-board { display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.jug-board { touch-action: pan-y; display: block; width: 100%; max-width: 360px; margin: 0 auto; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
 .jug-board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
 .jug { cursor: pointer; }
 .jug-board.solved .jug { cursor: default; }
@@ -23,6 +23,13 @@
 .jug-taps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .jug-help { text-align: center; margin: 0; color: var(--sub); font-size: 0.85rem; }
 .pad .tools.jug-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* ドラッグで注いでいる間 */
+.jug-board.pouring { cursor: grabbing; }
+.jug.over .jug-hit { fill: var(--accent); opacity: 0.14; }
+.jug.over .jug-glass, .jug.over .jug-lip { stroke: var(--accent); stroke-width: 3.4; stroke-dasharray: none; }
+.jug.over.no .jug-hit { fill: var(--sub); opacity: 0.1; }
+.jug.over.no .jug-glass, .jug.over.no .jug-lip { stroke: var(--sub); stroke-width: 2.2; }
+.jug-pour { stroke: rgb(104 146 172 / 0.8); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 8; fill: none; pointer-events: none; }
 @keyframes jug-pulse { 50% { opacity: 0.4; } }
 @media (prefers-reduced-motion: reduce) {
   .jug-water, .jug-amount { transition: none; }

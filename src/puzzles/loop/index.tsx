@@ -77,7 +77,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const [said, setSaid] = useState('');
   const svgRef = useRef<SVGSVGElement>(null);
   // なぞって線を引いている最中の情報
-  const drag = useRef<{ from: State; vertex: number; mode: 1 | -1 | null; moved: boolean; x: number; y: number } | null>(null);
+  /** なぞっている間の状態。marks はなぞった結果（離すまで履歴には積まない） */
+  const drag = useRef<{ from: State; marks: number[]; vertex: number; mode: 1 | 0 | -1 | null; moved: boolean; x: number; y: number } | null>(null);
 
   const finish = (next: State) => {
     onSave(next);
@@ -163,30 +164,32 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (solved || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const { x, y } = toGrid(ev);
     svgRef.current!.setPointerCapture(ev.pointerId);
-    drag.current = { from: st, vertex: vertexAt(x, y), mode: null, moved: false, x, y };
+    drag.current = { from: st, marks: st.marks.slice(), vertex: vertexAt(x, y), mode: null, moved: false, x, y };
+  };
+  /** 隣り合う点 a→b の辺に、なぞりの印を付ける。なぞり始めの辺で、付けるか消すかを決める */
+  const paint = (d: NonNullable<typeof drag.current>, a: number, b: number) => {
+    const e = edgeBetween(a, b);
+    // 確定した辺は飛ばして、ほかの辺をなぞり続ける
+    if (e < 0 || isFixed(e)) return;
+    const on = tool === 'line' ? 1 : 0;
+    d.mode ??= d.marks[e] === on ? -1 : on;
+    d.marks[e] = d.mode;
+    d.moved = true;
   };
   const onMove = (ev: PointerEvent) => {
     const d = drag.current;
-    if (!d || tool !== 'line') return;
+    if (!d) return;
     const { x, y } = toGrid(ev);
     const v = vertexAt(x, y);
     if (v < 0 || v === d.vertex) return;
     if (d.vertex >= 0) {
-      const e = edgeBetween(d.vertex, v);
-      if (e >= 0) {
-        // なぞり始めの辺で、引くか消すかを決める
-        // 確定した辺は飛ばして、ほかの辺をなぞり続ける
-        if (isFixed(e)) {
-          d.vertex = v;
-          return;
-        }
-        d.mode ??= st.marks[e] === 1 ? -1 : 1;
-        if (st.marks[e] !== d.mode) {
-          const marks = st.marks.slice();
-          marks[e] = d.mode;
-          setSt({ ...st, marks });
-        }
-        d.moved = true;
+      // 速くなぞって点を飛ばしたときは、縦か横の一直線に限って、間の辺を順に補う
+      const w = cols + 1;
+      const [r0, c0, r1, c1] = [Math.floor(d.vertex / w), d.vertex % w, Math.floor(v / w), v % w];
+      if (r0 === r1 || c0 === c1) {
+        const step = r0 === r1 ? Math.sign(c1 - c0) : Math.sign(r1 - r0) * w;
+        for (let a = d.vertex; a !== v; a += step) paint(d, a, a + step);
+        setSt((s) => ({ ...s, marks: d.marks.slice() }));
       }
     }
     d.vertex = v;
@@ -195,8 +198,15 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     const d = drag.current;
     drag.current = null;
     if (!d) return;
-    if (d.moved) commit(st, d.from);
-    else toggle(nearestEdge(d.x, d.y));
+    if (d.moved) {
+      if (d.marks.some((m, i) => m !== d.from.marks[i])) commit({ ...d.from, marks: d.marks }, d.from);
+    } else toggle(nearestEdge(d.x, d.y));
+  };
+  /** なぞりが途中で打ち切られたら（電話がかかってきた、など）、なぞる前に戻す */
+  const onCancel = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d) setSt(d.from);
   };
 
   // ---------- ヒント ----------
@@ -299,7 +309,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
         onKeyDown={onKey}
         onFocus={(ev) => setFocused((ev.currentTarget as Element).matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
@@ -371,7 +381,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>線は途中で枝分かれしたり、交差したりしません。</li>
               <li>マスの数字は、そのマスの 4 辺のうち線が通る数です。数字のないマスはいくつでもかまいません。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
-              <li>辺をタップすると線、点から点へなぞると続けて引けます。線が通らないと分かった辺には × をつけておくと便利です。</li>
+              <li>辺をタップすると線、点から点へなぞると続けて引けます。線が通らないと分かった辺には × をつけておくと便利です。× の道具でも、なぞると続けてつけられます。</li>
             </ul>
           </details>
         </div>

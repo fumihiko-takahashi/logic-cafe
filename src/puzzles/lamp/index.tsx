@@ -211,6 +211,12 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     if (next.marks.some((m, i) => m !== d.from.marks[i])) commit(next, d.from);
     else setSt(d.from);
   };
+  /** なぞりが途中で打ち切られたら（電話がかかってきた、など）、なぞる前に戻す */
+  const onCancel = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d) setSt(d.from);
+  };
 
   // ---------- ヒント ----------
   const describe = (s: Step): string => {
@@ -324,7 +330,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
         onKeyDown={onKey}
         onFocus={(ev) => setFocused((ev.currentTarget as Element).matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
