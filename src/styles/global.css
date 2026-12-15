@@ -257,6 +257,9 @@ button { font: inherit; color: inherit; }
 .cell.sel { background: var(--select); box-shadow: inset 0 0 0 2px var(--accent); }
 .cell.hint-cell { box-shadow: inset 0 0 0 2px var(--ok); }
 .cell.wrong { color: var(--warn); text-decoration: underline wavy; text-underline-offset: 4px; }
+/* ルールに合わないマス（同じ行・列・ブロックに同じ数字など） */
+.cell.clash { color: var(--warn); font-weight: 700; background: color-mix(in srgb, var(--warn) 14%, var(--surface)); box-shadow: inset 0 0 0 2px var(--warn); }
+.cell.clash.sel { box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 4px var(--warn); }
 .cell.br { border-right: 2px solid var(--ink); }
 .cell.bb { border-bottom: 2px solid var(--ink); }
 .notes { display: grid; width: 100%; height: 100%; padding: 2px; font-size: clamp(0.5rem, 2.1vw, 0.72rem); color: var(--sub); line-height: 1; }

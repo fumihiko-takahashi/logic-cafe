@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Roast } from '../src/puzzles/types';
-import { cluesOf, generate, isSolved, nextStep, SIZE, solve, visible, type Clues } from '../src/puzzles/skyline/engine';
+import { clashes, clueBroken, cluesOf, generate, isSolved, nextStep, SIZE, solve, visible, type Clues } from '../src/puzzles/skyline/engine';
 
 const roasts: Roast[] = ['light', 'medium', 'dark'];
 
@@ -102,4 +102,41 @@ describe('skyline difficulty and hints', () => {
       expect(g).toEqual(p.solution);
     }
   });
+});
+
+describe('ルールに合わないところ', () => {
+  it('外の数字：はっきり合わないときだけ赤くする', () => {
+    expect(clueBroken(4, 2, [0, 0, 0, 0])).toBe(false);
+    expect(clueBroken(4, 1, [3, 0, 0, 0])).toBe(true); // 1 なら手前は 4
+    expect(clueBroken(4, 4, [0, 4, 0, 0])).toBe(true); // 4 が 2 番目なら多くて 2
+    expect(clueBroken(4, 2, [1, 2, 3, 0])).toBe(true); // もう 3 つ見えている
+    expect(clueBroken(4, 2, [2, 4, 0, 0])).toBe(false);
+    expect(clueBroken(4, 3, [2, 4, 0, 0])).toBe(true); // 4 の後ろは見えない
+    expect(clueBroken(4, 2, [2, 4, 1, 3])).toBe(false);
+    expect(clueBroken(4, 0, [3, 0, 0, 0])).toBe(false);
+  });
+
+  it('同じ行・列の同じ高さと、解いた盤面', () => {
+    const pz = generate('light', 7);
+    const ok = clashes(pz.n, pz.clues, pz.solution);
+    expect(ok.cells).toEqual([]);
+    for (const s of ['top', 'bottom', 'left', 'right'] as const) expect(ok.clues[s].every((b) => !b)).toBe(true);
+    const g = new Array(16).fill(0);
+    g[0] = 2; g[3] = 2; g[12] = 3;
+    expect(clashes(4, pz.clues, g).cells).toEqual([0, 3]);
+  });
+});
+
+it('答えの一部だけ入れた盤面では、赤くならない', () => {
+  for (const roast of roasts) {
+    for (let seed = 1; seed <= 15; seed++) {
+      const pz = generate(roast, seed);
+      for (let t = 0; t < 10; t++) {
+        const g = pz.solution.map((v, i) => ((i * 7 + t * 13 + seed) % 3 ? v : 0));
+        const c = clashes(pz.n, pz.clues, g);
+        expect(c.cells).toEqual([]);
+        for (const s of ['top', 'bottom', 'left', 'right'] as const) expect(c.clues[s].some(Boolean)).toBe(false);
+      }
+    }
+  }
 });

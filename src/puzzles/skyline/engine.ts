@@ -70,6 +70,53 @@ export function isSolved(n: number, clues: Clues, grid: number[]): boolean {
   return (['top', 'bottom', 'left', 'right'] as const).every((s) => clues[s].every((v, k) => !v || v === got[s][k]));
 }
 
+// ---------- ルールに合わないところ ----------
+export interface Clash {
+  /** 同じ行・列に同じ高さが入っているマス */
+  cells: number[];
+  /** 今の盤面では、もう合わせられない外の数字 */
+  clues: Record<keyof Clues, boolean[]>;
+}
+
+/**
+ * 端から見た並び（0 = 空き）が、外の数字 k に合わせられないか。
+ * 書きこんだ高さだけから、はっきり言えることだけで決める（答えは使わない）。
+ *   ・端から続けて埋まっているところで、もう k より多く見えている
+ *   ・端から続けて埋まっているところに n があれば、見える数はそこで決まる
+ *   ・n が手前から d 番目（0 から数える）にあれば、見えるのは多くて d + 1
+ */
+export function clueBroken(n: number, k: number, line: number[]): boolean {
+  if (!k) return false;
+  let max = 0, seen = 0, d = 0;
+  for (; d < line.length && line[d]; d++) if (line[d] > max) { max = line[d]; seen++; }
+  const low = seen + (max === n ? 0 : 1);
+  const at = line.indexOf(n);
+  const high = max === n ? seen : at >= 0 ? at + 1 : n;
+  return k < low || k > high;
+}
+
+export function clashes(n: number, clues: Clues, grid: number[]): Clash {
+  const cells = new Set<number>();
+  for (let k = 0; k < n; k++) {
+    for (const line of [rowCells(n, k), colCells(n, k)]) {
+      for (const i of line) {
+        if (grid[i] && line.some((j) => j !== i && grid[j] === grid[i])) cells.add(i);
+      }
+    }
+  }
+  const of = (cells: number[]) => cells.map((i) => grid[i] || 0);
+  const side = (s: keyof Clues, line: (k: number) => number[]) => clues[s].map((v, k) => clueBroken(n, v, of(line(k))));
+  return {
+    cells: [...cells].sort((a, b) => a - b),
+    clues: {
+      top: side('top', (c) => colCells(n, c)),
+      bottom: side('bottom', (c) => colCells(n, c).reverse()),
+      left: side('left', (r) => rowCells(n, r)),
+      right: side('right', (r) => rowCells(n, r).reverse()),
+    },
+  };
+}
+
 // ---------- 推論 ----------
 const bit = (v: number) => 1 << v;
 const popcount = (m: number) => { let k = 0; while (m) { m &= m - 1; k++; } return k; };

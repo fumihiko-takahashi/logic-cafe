@@ -244,6 +244,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // 同じ行・列・ブロックに同じ数字が入ったマスは、書きこむたびに赤く示す
+  const clash = new Set<number>();
+  if (!solved) grid.forEach((v, i) => { if (v && grid.some((w, j) => j !== i && w === v && peers(i, j))) clash.add(i); });
   const selVal = sel >= 0 ? value(sel) : 0;
   const counts = Array.from({ length: size + 1 }, (_, n) => grid.filter((v) => v === n).length);
   const noteCols = 3;
@@ -261,6 +264,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             (c + 1) % bCols === 0 && c < size - 1 ? 'br' : '',
             (r + 1) % bRows === 0 && r < size - 1 ? 'bb' : '',
             settings.nanpureMistakeHighlight && !givens[i] && v && v !== solution[i] ? 'wrong' : '',
+            clash.has(i) ? 'clash' : '',
             hint && hint.stage === 2 && hint.cell === i ? 'hint-cell' : '',
             isFixed(i) ? 'locked' : '',
           ].filter(Boolean).join(' ');
@@ -268,8 +272,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <button
               key={i}
               class={cls}
-              aria-label={`${r + 1} 行 ${c + 1} 列、${v ? v : '空欄'}${givens[i] ? '（問題の数字）' : ''}${isFixed(i) ? '（ヒントで確定）' : ''}`}
-              style={isFixed(i) ? { color: 'var(--ink)', fontWeight: 700 } : undefined}
+              aria-label={`${r + 1} 行 ${c + 1} 列、${v ? v : '空欄'}${givens[i] ? '（問題の数字）' : ''}${isFixed(i) ? '（ヒントで確定）' : ''}${clash.has(i) ? '（同じ行・列・ブロックに同じ数字があります）' : ''}`}
+              style={isFixed(i) && !clash.has(i) ? { color: 'var(--ink)', fontWeight: 700 } : undefined}
               onClick={() => setSel(i)}
             >
               {v ? (
@@ -318,6 +322,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>空いているマスに 1 から {size} の数字を入れます。</li>
               <li>同じ行・同じ列・太線で囲まれたブロックに、同じ数字は入りません。</li>
               <li>最初のヒントでは、空いているマスに入りうる数字を候補として書き出します。</li>
+              <li>同じ行・列・ブロックに同じ数字が入ると、そのマスを赤く示します。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
             </ul>
           </details>

@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import { HintGate } from '../../components/Hints';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { cluesOf, generate, keepFixed, lineOk, nextStep, SIZE, validFixed, type Step } from './engine';
+import { cluesOf, generate, keepFixed, lineOk, nextStep, SIZE, solveLine, validFixed, type Step } from './engine';
 import { pictures, type Picture } from './pictures';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
@@ -314,6 +314,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const colLine = (c: number) => Array.from({ length: n }, (_, r) => (shown[r * n + c] === 1 ? 1 : 0));
   const rowDone = clues.rows.map((cl, r) => lineOk(cl, rowLine(r)));
   const colDone = clues.cols.map((cl, c) => lineOk(cl, colLine(c)));
+  // 塗ったマスと × が、もうその行・列の数字に合わせられないときは、数字を赤く示す
+  const rowBad = clues.rows.map((cl, r) => !solved && solveLine(cl, st.marks.slice(r * n, r * n + n)) === null);
+  const colBad = clues.cols.map((cl, c) => !solved && solveLine(cl, Array.from({ length: n }, (_, r) => st.marks[r * n + c])) === null);
   const hintCell = hint?.stage === 2 ? hint.cell : -1;
   const px = (c: number) => left + c * U;
   const py = (r: number) => top + r * U;
@@ -369,9 +372,11 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             }
             return null;
           })}
+          {rowBad.map((b, r) => b && <rect key={`br${r}`} class="nono-badline" x={left + 1} y={py(r) + 1} width={n * U - 2} height={U - 2} rx="2" />)}
+          {colBad.map((b, c) => b && <rect key={`bc${c}`} class="nono-badline" x={px(c) + 1} y={top + 1} width={U - 2} height={n * U - 2} rx="2" />)}
           {hintCell >= 0 && <rect class="nono-hint" x={px(hintCell % n) + 1} y={py(Math.floor(hintCell / n)) + 1} width={U - 2} height={U - 2} rx="2" />}
           {clues.rows.map((cl, r) => (
-            <g key={`r${r}`} class={`nono-clue${rowDone[r] ? ' ok' : ''}`} style={{ fontSize: `${dims.font}px` }}>
+            <g key={`r${r}`} class={`nono-clue${rowBad[r] ? ' bad' : rowDone[r] ? ' ok' : ''}`} style={{ fontSize: `${dims.font}px` }}>
               {(() => {
                 let x = left - 5;
                 const out: JSX.Element[] = [];
@@ -386,7 +391,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             </g>
           ))}
           {clues.cols.map((cl, c) => (
-            <g key={`c${c}`} class={`nono-clue${colDone[c] ? ' ok' : ''}`} style={{ fontSize: `${dims.font}px` }}>
+            <g key={`c${c}`} class={`nono-clue${colBad[c] ? ' bad' : colDone[c] ? ' ok' : ''}`} style={{ fontSize: `${dims.font}px` }}>
               {(cl.length ? cl : [0]).map((x, k, a) => (
                 <text key={k} x={px(c) + U / 2} y={top - 6 - (a.length - 1 - k) * dims.slotH - dims.slotH / 2 + 1}>
                   {x}
@@ -427,7 +432,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <ul class="plain">
               <li>行の左と列の上の数字は、その並びで続けて塗るマスの数です。「3 1」なら、3 つ続けて塗り、1 つ以上あけて、1 つ塗ります。</li>
               <li>数字の順に、上から下、左から右へ並びます。数字の間は、かならず 1 マス以上あきます。「0」はその行や列を塗らないことを表します。</li>
-              <li>数字が合うと、その数字が薄くなります。塗らないと分かったマスには × をつけておくと便利です。</li>
+              <li>数字が合うと、その数字が薄くなります。塗ったマスや × が数字に合わせられなくなると、その数字と行・列が赤くなります。塗らないと分かったマスには × をつけておくと便利です。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>マスをタップで塗る、もう一度で消えます。指をすべらせると、まっすぐ続けて塗れます。</li>
             </ul>
