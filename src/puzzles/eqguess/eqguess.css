@@ -19,8 +19,6 @@
 .eg-t.slot { border-width: 2px; background: var(--bg); }
 .eg-t.slot.cur { border-color: var(--accent); background: var(--select); }
 .eg-t.slot.bad { border-color: var(--warn); color: var(--warn); font-weight: 700; background: color-mix(in srgb, var(--warn) 14%, var(--bg)); }
-.eg-input.bad .eg-t.slot { border-color: var(--warn); }
-.eg-bad { margin: -4px 0 10px; text-align: center; color: var(--warn); font-size: 0.85rem; }
 .eg-t.hint-cell, .eg-k.hint-cell { box-shadow: inset 0 0 0 2px var(--ok), 0 0 0 2px var(--ok); }
 .eg-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .eg-k { min-height: 46px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
