@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
-import { useData } from '../../store/store';
 import { clashes, generate, nextStep, SIZE, type Skyline, type Step } from './engine';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
@@ -81,7 +80,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const pz = useMemo(() => generate(p.roast, p.seed), [id]);
   const { n, clues, givens, solution } = pz;
   const N = n * n;
-  const settings = useData().settings;
 
   const empty: State = { values: new Array(N).fill(0), notes: new Array(N).fill(0), hints: 0, fixed: [] };
   const [st, setSt] = useState<State>(() => readState(saved, pz) ?? empty);
@@ -258,7 +256,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               givens[i] ? 'given' : '',
               i === sel ? 'sel' : sel >= 0 && peers(i, sel) ? 'peer' : '',
               v && v === selVal && i !== sel ? 'same' : '',
-              settings.nanpureMistakeHighlight && !givens[i] && v && v !== solution[i] ? 'wrong' : '',
               badCells.has(i) ? 'clash' : '',
               hint && hint.stage === 2 && hint.cell === i ? 'hint-cell' : '',
               (lineOn('row', r) || lineOn('col', c)) && !(hint?.cell === i) ? 'sky-line' : '',

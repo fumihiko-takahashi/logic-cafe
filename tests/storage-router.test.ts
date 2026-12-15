@@ -11,7 +11,7 @@ describe('normalize（保存データの読み込み）', () => {
   });
   it('知らない設定の値は初期値に戻す', () => {
     const d = normalize({ settings: { theme: 'neon', fontScale: 9, sound: true, nanpureMistakeHighlight: 'yes' } });
-    expect(d.settings).toEqual({ theme: 'auto', fontScale: 1, nanpureMistakeHighlight: false, sound: true });
+    expect(d.settings).toEqual({ theme: 'auto', fontScale: 1, sound: true });
     expect(normalize({ settings: 'abc' }).settings.theme).toBe('auto');
   });
   it('旅と既読は文字列の配列だけ受け付ける', () => {

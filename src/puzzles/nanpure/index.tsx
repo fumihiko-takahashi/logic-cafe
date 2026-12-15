@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { boxDims, fillNotes, generate, keepFixed, nextStep, sizeForRoast, validFixed, type Nanpure, type Step } from './engine';
-import { useData } from '../../store/store';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -76,7 +75,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const puzzle: Nanpure = useMemo(() => generate(p.roast, p.seed), [id]);
   const { size, givens, solution } = puzzle;
   const { rows: bRows, cols: bCols } = boxDims(size);
-  const settings = useData().settings;
 
   const empty: State = { values: givens.map(() => 0), notes: givens.map(() => 0), hints: 0, fixed: [] };
   const [st, setSt] = useState<State>(() => {
@@ -263,7 +261,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             v && v === selVal && i !== sel ? 'same' : '',
             (c + 1) % bCols === 0 && c < size - 1 ? 'br' : '',
             (r + 1) % bRows === 0 && r < size - 1 ? 'bb' : '',
-            settings.nanpureMistakeHighlight && !givens[i] && v && v !== solution[i] ? 'wrong' : '',
             clash.has(i) ? 'clash' : '',
             hint && hint.stage === 2 && hint.cell === i ? 'hint-cell' : '',
             isFixed(i) ? 'locked' : '',
