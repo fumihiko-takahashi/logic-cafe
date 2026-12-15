@@ -74,7 +74,7 @@ describe.each(roasts)('三枚の式 %s', (roast) => {
   });
 });
 
-describe('六角の和 board', () => {
+describe('六角形の和 board', () => {
   it('has 19 cells and 27 straight lines of three', () => {
     expect(H.CELL_COUNT).toBe(19);
     expect(H.LINES).toHaveLength(27);
@@ -93,7 +93,7 @@ describe('六角の和 board', () => {
   });
 });
 
-describe.each(roasts)('六角の和 %s', (roast) => {
+describe.each(roasts)('六角形の和 %s', (roast) => {
   const spec = H.SPEC[roast];
   it.each([1, 2, 3, 4, 5, 6, 7, 8])('seed %i: targets have the planned number of lines', (seed) => {
     const p = H.generate(roast, seed);
