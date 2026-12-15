@@ -345,7 +345,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           const label = `${edgeLabel(e)}：${m === 1 ? '線' : '×'}（ヒントで確定）`;
           if (m === 1) {
             return (
-              <line key={e} class={`loop-line${badEdge.has(e) ? ' bad' : ''}`} role={fx ? 'img' : undefined} aria-label={fx ? label : undefined} style={fx ? { stroke: 'var(--ink)', strokeWidth: 6 } : undefined} x1={x1} y1={y1} x2={x2} y2={y2} />
+              <line key={e} class={`loop-line${badEdge.has(e) ? ' bad' : ''}`} role={fx ? 'img' : undefined} aria-label={fx ? label : undefined} style={fx ? { stroke: badEdge.has(e) ? 'var(--warn)' : 'var(--ink)', strokeWidth: 6 } : undefined} x1={x1} y1={y1} x2={x2} y2={y2} />
             );
           }
           const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, s = 4.5;
