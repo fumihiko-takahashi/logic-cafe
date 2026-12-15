@@ -465,3 +465,53 @@ export function validFixed(fixed: unknown, marks: readonly number[], solution: r
   }
   return true;
 }
+
+// ---------- ルールに合わないところ ----------
+export interface LoopClash {
+  /** 数字に合わせられなくなったマス（線が多すぎる、× が多くて足りない） */
+  cells: number[];
+  /** 枝分かれした点、行き止まりになった点 */
+  verts: number[];
+  /** ほかの線と離れて閉じてしまった小さな輪の辺 */
+  edges: number[];
+}
+
+/** marks：辺ごとに -1 = 何もなし、0 = ×、1 = 線。答えは使わない */
+export function loopClashes(rows: number, cols: number, clues: (number | null)[], marks: ArrayLike<number>): LoopClash {
+  const L = layout(rows, cols);
+  const cells: number[] = [];
+  clues.forEach((k, c) => {
+    if (k == null) return;
+    const on = L.cellEdges[c].filter((e) => marks[e] === 1).length;
+    const free = L.cellEdges[c].filter((e) => marks[e] !== 0 && marks[e] !== 1).length;
+    if (on > k || on + free < k) cells.push(c);
+  });
+  const verts: number[] = [];
+  const deg = L.vertEdges.map((es) => es.filter((e) => marks[e] === 1).length);
+  L.vertEdges.forEach((es, v) => {
+    const free = es.filter((e) => marks[e] !== 0 && marks[e] !== 1).length;
+    if (deg[v] > 2 || (deg[v] === 1 && free === 0)) verts.push(v);
+  });
+  // 閉じた輪が、ほかにも線があるのにできていたら、その輪は余計
+  const edges: number[] = [];
+  let total = 0;
+  for (let e = 0; e < L.edges; e++) if (marks[e] === 1) total++;
+  const seen = new Uint8Array(L.edges);
+  for (let e0 = 0; e0 < L.edges; e0++) {
+    if (marks[e0] !== 1 || seen[e0]) continue;
+    const comp: number[] = [];
+    const stack = [e0];
+    seen[e0] = 1;
+    let closed = true;
+    while (stack.length) {
+      const e = stack.pop()!;
+      comp.push(e);
+      for (const v of L.edgeVerts[e]) {
+        if (deg[v] !== 2) closed = false;
+        for (const f of L.vertEdges[v]) if (marks[f] === 1 && !seen[f]) { seen[f] = 1; stack.push(f); }
+      }
+    }
+    if (closed && comp.length < total) edges.push(...comp);
+  }
+  return { cells, verts, edges: edges.sort((a, b) => a - b) };
+}

@@ -157,3 +157,31 @@ export function suggest(cands: readonly string[]): string | null {
 /** 画面に出す文字（ひき算は全角のマイナス） */
 export const symText = (s: string) => (s === '-' ? '−' : s);
 export const symSpeech = (s: string) => ({ '+': 'たす', '-': 'ひく', '×': 'かける', '÷': 'わる', '=': 'イコール' } as Record<string, string>)[s] ?? s;
+
+/**
+ * 入力中の式のうち、これまでの手がかりに合わない文字の位置（答えは使わず、返ってきた色だけから決める）
+ *   ・● で決まった位置に、別の文字を入れた
+ *   ・○ か色なしだった位置に、同じ文字を入れた
+ *   ・その文字が式にいくつあるか分かっている（色なしが出た）のに、それより多く入れた
+ */
+export function inputClashes(rows: readonly Row[], input: string): number[] {
+  const cs = [...input];
+  const bad = new Set<number>();
+  const exact = new Map<string, number>();
+  for (const r of rows) {
+    const g = [...r.guess];
+    cs.forEach((c, i) => {
+      if (r.marks[i] === 2 && g[i] !== c) bad.add(i);
+      if (r.marks[i] !== 2 && g[i] === c) bad.add(i);
+    });
+    for (const c of new Set(g)) {
+      const at = g.map((x, i) => (x === c ? i : -1)).filter((i) => i >= 0);
+      if (at.some((i) => r.marks[i] === 0)) exact.set(c, at.filter((i) => r.marks[i] > 0).length);
+    }
+  }
+  for (const [c, k] of exact) {
+    const at = cs.map((x, i) => (x === c ? i : -1)).filter((i) => i >= 0);
+    if (at.length > k) at.forEach((i) => bad.add(i));
+  }
+  return [...bad].sort((a, b) => a - b);
+}

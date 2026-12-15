@@ -12,3 +12,5 @@
 .nono-hint { fill: var(--ok); opacity: 0.5; }
 .nono-clue text { fill: var(--ink); text-anchor: middle; dominant-baseline: central; font-weight: 500; font-variant-numeric: tabular-nums; }
 .nono-clue.ok text { fill: var(--sub); opacity: 0.5; }
+.nono-clue.bad text { fill: var(--warn); font-weight: 700; }
+.nono-badline { pointer-events: none; fill: color-mix(in srgb, var(--warn) 12%, transparent); stroke: var(--warn); stroke-width: 2.4; }

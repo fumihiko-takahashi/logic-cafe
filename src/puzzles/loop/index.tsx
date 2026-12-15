@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
-import { edgePos, generate, isLoopSolution, keepFixed, layout, nextStep, SIZE, validFixed, type Step } from './engine';
+import { edgePos, generate, isLoopSolution, keepFixed, layout, loopClashes, nextStep, SIZE, validFixed, type Step } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -295,6 +295,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
     return `${pos.horizontal ? '横' : '縦'}の辺（${pos.r + 1} 行 ${pos.c + 1} 列）`;
   };
   const hintEdge = hint?.stage === 2 ? hint.edge : -1;
+  // ルールに合わないところ（数字に合わせられないマス、枝分かれ・行き止まりの点、離れて閉じた輪）は赤く示す
+  const bad = solved ? { cells: [], verts: [], edges: [] } : loopClashes(rows, cols, clues, st.marks);
+  const badCell = new Set(bad.cells), badVert = new Set(bad.verts), badEdge = new Set(bad.edges);
 
   return (
     <div>
@@ -325,10 +328,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         {clues.map((n, c) => {
           if (n == null) return null;
           const k = onCount(c);
+          const x = PAD + (c % cols) * U, y = PAD + Math.floor(c / cols) * U;
           return (
-            <text key={c} class={`loop-clue${n > 0 && k === n ? ' ok' : k > n ? ' over' : ''}`} x={PAD + (c % cols) * U + U / 2} y={PAD + Math.floor(c / cols) * U + U / 2}>
-              {n}
-            </text>
+            <g key={c}>
+              {badCell.has(c) && <rect class="loop-badcell" x={x + 4} y={y + 4} width={U - 8} height={U - 8} rx="4" />}
+              <text class={`loop-clue${badCell.has(c) ? ' over' : n > 0 && k === n ? ' ok' : ''}`} x={x + U / 2} y={y + U / 2}>
+                {n}
+              </text>
+            </g>
           );
         })}
         {st.marks.map((m, e) => {
@@ -338,14 +345,14 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           const label = `${edgeLabel(e)}：${m === 1 ? '線' : '×'}（ヒントで確定）`;
           if (m === 1) {
             return (
-              <line key={e} class="loop-line" role={fx ? 'img' : undefined} aria-label={fx ? label : undefined} style={fx ? { stroke: 'var(--ink)', strokeWidth: 6 } : undefined} x1={x1} y1={y1} x2={x2} y2={y2} />
+              <line key={e} class={`loop-line${badEdge.has(e) ? ' bad' : ''}`} role={fx ? 'img' : undefined} aria-label={fx ? label : undefined} style={fx ? { stroke: badEdge.has(e) ? 'var(--warn)' : 'var(--ink)', strokeWidth: 6 } : undefined} x1={x1} y1={y1} x2={x2} y2={y2} />
             );
           }
           const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, s = 4.5;
           return <path key={e} class="loop-cross" role={fx ? 'img' : undefined} aria-label={fx ? label : undefined} style={fx ? { stroke: 'var(--ink)', strokeWidth: 2.4 } : undefined} d={`M${mx - s} ${my - s}L${mx + s} ${my + s}M${mx + s} ${my - s}L${mx - s} ${my + s}`} />;
         })}
         {Array.from({ length: (rows + 1) * (cols + 1) }, (_, v) => (
-          <circle key={v} class="loop-dot" cx={PAD + (v % (cols + 1)) * U} cy={PAD + Math.floor(v / (cols + 1)) * U} r="2.6" />
+          <circle key={v} class={`loop-dot${badVert.has(v) ? ' bad' : ''}`} cx={PAD + (v % (cols + 1)) * U} cy={PAD + Math.floor(v / (cols + 1)) * U} r={badVert.has(v) ? 6 : 2.6} />
         ))}
       </svg>
       <p id="loop-keys" class="sr-only">
@@ -380,6 +387,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>点と点を縦か横の線でつなぎ、全体で 1 本の輪を作ります。</li>
               <li>線は途中で枝分かれしたり、交差したりしません。</li>
               <li>マスの数字は、そのマスの 4 辺のうち線が通る数です。数字のないマスはいくつでもかまいません。</li>
+              <li>数字に合わせられなくなったマス、枝分かれや行き止まりになった点、ほかの線と離れて閉じた輪は、赤く示します。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>辺をタップすると線、点から点へなぞると続けて引けます。線が通らないと分かった辺には × をつけておくと便利です。× の道具でも、なぞると続けてつけられます。</li>
             </ul>

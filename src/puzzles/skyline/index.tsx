@@ -2,8 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
-import { useData } from '../../store/store';
-import { generate, nextStep, SIZE, type Skyline, type Step } from './engine';
+import { clashes, generate, nextStep, SIZE, type Skyline, type Step } from './engine';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
 import './skyline.css';
@@ -81,7 +80,6 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const pz = useMemo(() => generate(p.roast, p.seed), [id]);
   const { n, clues, givens, solution } = pz;
   const N = n * n;
-  const settings = useData().settings;
 
   const empty: State = { values: new Array(N).fill(0), notes: new Array(N).fill(0), hints: 0, fixed: [] };
   const [st, setSt] = useState<State>(() => readState(saved, pz) ?? empty);
@@ -235,9 +233,12 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const selVal = sel >= 0 ? value(sel) : 0;
   const counts = Array.from({ length: n + 1 }, (_, v) => grid.filter((x) => x === v).length);
+  // ルールに合わないところ（同じ行・列の同じ高さ、もう合わせられない外の数字）は、書きこむたびに赤く示す
+  const bad = solved ? null : clashes(n, clues, grid);
+  const badCells = new Set(bad?.cells ?? []);
   const lineOn = (kind: 'row' | 'col', k: number) => hint?.stage === 2 && hint.line?.kind === kind && hint.line.index === k;
-  const clue = (v: number, kind: 'row' | 'col', k: number, where: string) => (
-    <span class={`sky-clue${v ? '' : ' none'}${lineOn(kind, k) ? ' on' : ''}`} {...(v ? { role: 'img', 'aria-label': `${where}から見えるビル ${v}` } : { 'aria-hidden': 'true' })}>
+  const clue = (v: number, kind: 'row' | 'col', k: number, where: string, broken = false) => (
+    <span class={`sky-clue${v ? '' : ' none'}${lineOn(kind, k) ? ' on' : ''}${broken ? ' broken' : ''}`} {...(v ? { role: 'img', 'aria-label': `${where}から見えるビル ${v}${broken ? '（今の高さでは合いません）' : ''}` } : { 'aria-hidden': 'true' })}>
       {v || ''}
     </span>
   );
@@ -245,8 +246,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   return (
     <div>
       <div class="sky-frame" style={{ '--n': n } as Record<string, string | number>}>
-        <div class="sky-top">{clues.top.map((v, c) => clue(v, 'col', c, `${c + 1} 列目の上`))}</div>
-        <div class="sky-left">{clues.left.map((v, r) => clue(v, 'row', r, `${r + 1} 行目の左`))}</div>
+        <div class="sky-top">{clues.top.map((v, c) => clue(v, 'col', c, `${c + 1} 列目の上`, bad?.clues.top[c]))}</div>
+        <div class="sky-left">{clues.left.map((v, r) => clue(v, 'row', r, `${r + 1} 行目の左`, bad?.clues.left[r]))}</div>
         <div class="board sky-board" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} role="group" aria-label={`見えるビルの盤面（${n}×${n}）`}>
           {grid.map((v, i) => {
             const r = Math.floor(i / n), c = i % n;
@@ -255,7 +256,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               givens[i] ? 'given' : '',
               i === sel ? 'sel' : sel >= 0 && peers(i, sel) ? 'peer' : '',
               v && v === selVal && i !== sel ? 'same' : '',
-              settings.nanpureMistakeHighlight && !givens[i] && v && v !== solution[i] ? 'wrong' : '',
+              badCells.has(i) ? 'clash' : '',
               hint && hint.stage === 2 && hint.cell === i ? 'hint-cell' : '',
               (lineOn('row', r) || lineOn('col', c)) && !(hint?.cell === i) ? 'sky-line' : '',
             ].filter(Boolean).join(' ');
@@ -263,8 +264,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <button
                 key={i}
                 class={cls}
-                aria-label={`${r + 1} 行 ${c + 1} 列、${v ? `高さ ${v}` : '空欄'}${givens[i] ? '（最初から入っている高さ）' : ''}${isFixed(i) ? '（ヒントで確定）' : ''}`}
-                style={isFixed(i) ? { color: 'var(--ink)', fontWeight: 700 } : undefined}
+                aria-label={`${r + 1} 行 ${c + 1} 列、${v ? `高さ ${v}` : '空欄'}${givens[i] ? '（最初から入っている高さ）' : ''}${isFixed(i) ? '（ヒントで確定）' : ''}${badCells.has(i) ? '（同じ行か列に同じ高さがあります）' : ''}`}
+                style={isFixed(i) && !badCells.has(i) ? { color: 'var(--ink)', fontWeight: 700 } : undefined}
                 onClick={() => setSel(i)}
               >
                 {v ? (
@@ -278,8 +279,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             );
           })}
         </div>
-        <div class="sky-right">{clues.right.map((v, r) => clue(v, 'row', r, `${r + 1} 行目の右`))}</div>
-        <div class="sky-bottom">{clues.bottom.map((v, c) => clue(v, 'col', c, `${c + 1} 列目の下`))}</div>
+        <div class="sky-right">{clues.right.map((v, r) => clue(v, 'row', r, `${r + 1} 行目の右`, bad?.clues.right[r]))}</div>
+        <div class="sky-bottom">{clues.bottom.map((v, c) => clue(v, 'col', c, `${c + 1} 列目の下`, bad?.clues.bottom[c]))}</div>
       </div>
 
       {!solved && (
@@ -324,6 +325,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>同じ行・同じ列に、同じ高さのビルは建ちません。</li>
               <li>盤面の外の数字は、その位置から行（列）を見たときに見えるビルの数です。手前に高いビルがあると、その後ろの低いビルは隠れて見えません。</li>
               <li>例：左から 2・4・1・3 と並ぶと、左からは 2 と 4 の 2 つ、右からは 3 と 4 の 2 つが見えます。</li>
+              <li>同じ行・列に同じ高さが入ったマスや、今の高さではもう合わせられない外の数字は、赤く示します。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>キーボードでは、矢印キーで移動、数字キーで入力、Backspace で消す、M キーでメモに切り替えます。</li>
             </ul>

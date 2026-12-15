@@ -73,15 +73,6 @@ export function Settings() {
       </section>
 
       <section class="section">
-        <h2>ナンプレ・見えるビル</h2>
-        <div class="field">
-          <span>ナンプレ・見えるビルの間違いを知らせる</span>
-          <Seg value={s.nanpureMistakeHighlight} options={[[false, '知らせない'], [true, '知らせる']]} onChange={(v) => set({ nanpureMistakeHighlight: v })} label="ナンプレ・見えるビルの間違い" />
-          <small>「知らせる」にすると、答えと違う数字に波線が付きます。</small>
-        </div>
-      </section>
-
-      <section class="section">
         <h2>記録の書き出し・読み込み</h2>
         <div class="field">
           <small>記録はこの端末のブラウザの中だけに保存されています。機種変更のときは、書き出した文字を新しい端末で読み込んでください。</small>

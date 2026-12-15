@@ -6,6 +6,7 @@
 .ln-cell { aspect-ratio: 1; border: 0; padding: 0; background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .ln-cell.on { background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
 .ln-cell.act { background: color-mix(in srgb, var(--c) 28%, var(--surface)); }
+.ln-cell.bad { background: color-mix(in srgb, var(--warn) 16%, var(--surface)); box-shadow: inset 0 0 0 2px var(--warn); }
 .ln-cell:disabled { cursor: default; }
 .ln-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ln-dot {

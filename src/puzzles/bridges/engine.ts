@@ -359,3 +359,42 @@ export function readFixed(v: unknown, counts: ArrayLike<number>, solution: Array
   }
   return v as number[];
 }
+
+/**
+ * 今の橋では、もう合わせられない島（答えは使わない）
+ *   ・橋が数字より多い
+ *   ・まだかけられる橋（交わらず、相手の島にも余りがある）を足しても数字に届かない
+ *   ・数字を満たした島どうしで閉じてしまい、ほかの島とつながれない
+ */
+export function bridgesClashes(g: Pick<Bridges, 'islands' | 'links' | 'inc'>, counts: ArrayLike<number>): number[] {
+  const { islands, links, inc } = g;
+  const total = (i: number) => inc[i].reduce((t, l) => t + counts[l], 0);
+  const bad = new Set<number>();
+  islands.forEach((s, i) => {
+    const t = total(i);
+    if (t > s.n) { bad.add(i); return; }
+    let room = 0;
+    for (const l of inc[i]) {
+      if (links[l].cross.some((x) => counts[x] > 0)) continue;
+      const o = links[l].a === i ? links[l].b : links[l].a;
+      room += Math.min(2 - counts[l], Math.max(0, islands[o].n - total(o)));
+    }
+    if (t + room < s.n) bad.add(i);
+  });
+  // 橋でつながったまとまりごとに、すべて満たして閉じていないか
+  const seen = new Uint8Array(islands.length);
+  for (let i0 = 0; i0 < islands.length; i0++) {
+    if (seen[i0]) continue;
+    const group = [i0];
+    seen[i0] = 1;
+    for (let q = 0; q < group.length; q++) {
+      for (const l of inc[group[q]]) {
+        if (!counts[l]) continue;
+        const o = links[l].a === group[q] ? links[l].b : links[l].a;
+        if (!seen[o]) { seen[o] = 1; group.push(o); }
+      }
+    }
+    if (group.length > 1 && group.length < islands.length && group.every((i) => total(i) === islands[i].n)) group.forEach((i) => bad.add(i));
+  }
+  return [...bad].sort((a, b) => a - b);
+}

@@ -18,7 +18,6 @@ export interface SolveRecord {
 export interface Settings {
   theme: 'auto' | 'day' | 'night';
   fontScale: 1 | 1.15 | 1.3;
-  nanpureMistakeHighlight: boolean;
   /** 効果音（初期値は鳴らさない） */
   sound: boolean;
 }
@@ -37,7 +36,7 @@ export const STORAGE_KEY = 'logic-cafe:v1';
 export function defaultData(): SaveData {
   return {
     version: 1,
-    settings: { theme: 'auto', fontScale: 1, nanpureMistakeHighlight: false, sound: false },
+    settings: { theme: 'auto', fontScale: 1, sound: false },
     solves: [],
     inProgress: {},
     journey: [],
@@ -68,7 +67,6 @@ function normalizeSettings(raw: unknown): Settings {
   return {
     theme: pick('theme', ['auto', 'day', 'night']),
     fontScale: pick('fontScale', [1, 1.15, 1.3]),
-    nanpureMistakeHighlight: pick('nanpureMistakeHighlight', [true, false]),
     sound: pick('sound', [true, false]),
   };
 }
