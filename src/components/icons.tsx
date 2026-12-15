@@ -159,13 +159,18 @@ function GenreMotif({ genre }: { genre: GenreId }) {
       <path d="M23 21.5h1.5M23 24.5h1.5M23 27.5h1.5" stroke-width="1" stroke-linecap="round" />
     </g>
   ) : genre === 'trio' ? (
-    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
-      <rect x="21" y="14.5" width="6" height="6" rx="1" />
-      <rect x="17.5" y="21" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.3" />
-      <rect x="24.5" y="21" width="6" height="6" rx="1" />
-      <rect x="14" y="27.5" width="6" height="6" rx="1" />
-      <rect x="21" y="27.5" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.3" />
-      <rect x="28" y="27.5" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.3" />
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+      {/* 5 枚 × 2 段のタイルから、3 枚を選ぶ */}
+      <rect x="12.1" y="18.2" width="3.8" height="4.8" rx="0.8" />
+      <rect x="17.1" y="18.2" width="3.8" height="4.8" rx="0.8" fill="currentColor" />
+      <rect x="22.1" y="18.2" width="3.8" height="4.8" rx="0.8" />
+      <rect x="27.1" y="18.2" width="3.8" height="4.8" rx="0.8" />
+      <rect x="32.1" y="18.2" width="3.8" height="4.8" rx="0.8" fill="currentColor" />
+      <rect x="12.1" y="24.8" width="3.8" height="4.8" rx="0.8" />
+      <rect x="17.1" y="24.8" width="3.8" height="4.8" rx="0.8" />
+      <rect x="22.1" y="24.8" width="3.8" height="4.8" rx="0.8" />
+      <rect x="27.1" y="24.8" width="3.8" height="4.8" rx="0.8" fill="currentColor" />
+      <rect x="32.1" y="24.8" width="3.8" height="4.8" rx="0.8" />
     </g>
   ) : genre === 'hexsum' ? (
     <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
