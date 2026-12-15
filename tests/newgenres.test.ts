@@ -46,7 +46,7 @@ describe('長方形の和 corners', () => {
   });
 });
 
-describe('式の色当て', () => {
+describe('数式当て', () => {
   it('only lists true equations of the right length', () => {
     const jsValue = (lhs: string) => Function(`return ${lhs.replace(/×/g, '*').replace(/÷/g, '/')}`)() as number;
     for (const len of [6, 7, 8]) {

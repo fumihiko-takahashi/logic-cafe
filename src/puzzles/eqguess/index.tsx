@@ -19,7 +19,7 @@ const ids = seededId('eqguess');
 
 function meta(id: string): PuzzleMeta | undefined {
   const p = ids.parse(id);
-  return p ? { id, genre: 'eqguess', title: `式の色当て ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
+  return p ? { id, genre: 'eqguess', title: `数式当て ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
 }
 
 interface State { guesses: string[]; input: string; hints: number }
@@ -238,7 +238,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
 export const eqguessGenre: Genre = {
   id: 'eqguess',
-  name: '式の色当て',
+  name: '数式当て',
   short: '隠れた式を当てる',
   description: '隠れた正しい式を予想して、文字ごとに返る色の手がかりから絞りこみます。',
   meta,
