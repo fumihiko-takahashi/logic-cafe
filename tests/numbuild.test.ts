@@ -111,7 +111,7 @@ describe.each(roasts)('六角の和 %s', (roast) => {
   });
 });
 
-describe.each(roasts)('カードの式 %s', (roast) => {
+describe.each(roasts)('数式づくり %s', (roast) => {
   const spec = C.SPEC[roast];
   it.each([1, 2, 3, 4, 5, 6, 7, 8])('seed %i: every listed arrangement works and none is missing', (seed) => {
     const p = C.generate(roast, seed);
