@@ -122,6 +122,14 @@ describe('線つなぎ', () => {
     const p = { n: 3, ends: [[0, 2], [1, 7]] as [number, number][] };
     const got = linkClashes(p, [[0], [1, 4, 7]]);
     expect(got.pairs).toEqual([0]);
+    // つながっていないペアがあるうちは、空きマスを赤くしない
+    expect(linkClashes(p, [[0], [1, 4, 7]]).cells).toEqual([]);
+  });
+  it('すべてつながったのに残った空きマス', () => {
+    // 3×3：1 は左上と右上を上の行で、2 は左下と右下を下の行でつなぐ。真ん中の行が残る
+    const p = { n: 3, ends: [[0, 2], [6, 8]] as [number, number][] };
+    expect(linkClashes(p, [[0, 1, 2], [6, 7, 8]])).toEqual({ pairs: [], cells: [3, 4, 5] });
+    expect(linkClashes(p, [[0, 1, 2], [6, 7]]).cells).toEqual([]);
   });
 });
 
