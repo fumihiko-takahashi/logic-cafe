@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
-import { conflicts, generate, isSolved, keepFixed, litCells, nextStep, readFixed, SIZE, topoOf, type Step } from './engine';
+import { conflicts, generate, lampClashes, isSolved, keepFixed, litCells, nextStep, readFixed, SIZE, topoOf, type Step } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -307,6 +307,9 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const canReset = st.marks.some((m, c) => m > 0 && !st.fixed.includes(c));
   const lit = litCells(T, st.marks);
   const clash = new Set(conflicts(T, st.marks));
+  // 数字に届かない壁、もう照らせない・のマスも赤く示す
+  const bad = solved ? { walls: [], dots: [] } : lampClashes(T, clues, st.marks);
+  const badWall = new Set(bad.walls), badDot = new Set(bad.dots);
   const count = (w: number) => T.nbr[w].filter((v) => st.marks[v] === 1).length;
   const placed = st.marks.filter((m) => m === 1).length;
   const dark = T.whites.filter((c) => !lit[c]).length;
@@ -341,7 +344,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           if (w) {
             const k = clues[c];
             const cnt = count(c);
-            const over = k != null && cnt > k;
+            const over = badWall.has(c);
             return (
               <g key={c}>
                 <rect class={`lamp-wall${over ? ' over' : ''}`} x={x} y={y} width={U} height={U} />
@@ -353,8 +356,9 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
             <g key={c}>
               <rect class="lamp-cell" x={x} y={y} width={U} height={U} />
               {lit[c] ? <rect class="lamp-lit" x={x} y={y} width={U} height={U} /> : null}
+              {badDot.has(c) && <rect class="lamp-baddot" x={x + 2} y={y + 2} width={U - 4} height={U - 4} rx="3" />}
               {st.fixed.includes(c) && <rect class="lamp-fixed" x={x + 2.5} y={y + 2.5} width={U - 5} height={U - 5} rx="3" />}
-              {st.marks[c] === 2 && <circle class={`lamp-dot${isFixed(c) ? ' fixed' : ''}`} cx={x + U / 2} cy={y + U / 2} r="3.4" />}
+              {st.marks[c] === 2 && <circle class={`lamp-dot${isFixed(c) ? ' fixed' : ''}${badDot.has(c) ? ' bad' : ''}`} cx={x + U / 2} cy={y + U / 2} r="3.4" />}
               {st.marks[c] === 1 && (
                 <g class={`${clash.has(c) ? 'lamp-clash' : ''}${isFixed(c) ? ' lamp-fixedbulb' : ''}`}>
                   <circle class="lamp-bulb" cx={x + U / 2} cy={y + U / 2 - 1.5} r="11" />
@@ -407,6 +411,7 @@ export function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>白いマスに照明を置いて、白いマスをすべて照らします。照明は上下左右にまっすぐ、黒い壁まで照らします。</li>
               <li>照明どうしは、照らし合ってはいけません（同じ列・行で、間に壁がなければ NG）。</li>
               <li>壁の数字は、その壁の上下左右に接する照明の数です。数字のない壁は、いくつでもかまいません。</li>
+              <li>照らし合う照明、照明が多すぎる・置ける場所が足りなくなった壁、もう照らせなくなった「・」のマスは、赤く示します。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>マスをタップすると照明を置いたり外したりできます。「・」の道具では、照明を置けないと分かったマスに印をつけられます。なぞると、同じ操作を続けて行えます。</li>
             </ul>

@@ -1,6 +1,7 @@
 // 覆面算：同じ文字には同じ数字、違う文字には違う数字が入る足し算。
 // 文字はカタカナ一字ずつ（「ー」も一つの文字として扱う）。先頭の文字は 0 にならない。
 import type { Roast } from '../types';
+import { checkSum, type Slot } from './mushikui';
 
 export interface Alphametic {
   id: string;
@@ -90,4 +91,16 @@ export function solveAlphametic(addends: string[], result: string, limit = 2): R
 
 export function isUniqueAlphametic(addends: string[], result: string): boolean {
   return symbolsOf(addends, result).length <= 10 && solveAlphametic(addends, result, 2).length === 1;
+}
+
+/** 覆面算で、ルールに合わない文字（答えは使わない）。先頭の 0 と、一の位から確かめて合わない桁 */
+export function alphaClashes(addends: string[], result: string, assign: Record<string, number>): string[] {
+  const bad = new Set<string>();
+  for (const w of [...addends, result]) {
+    const cs = [...w];
+    if (cs.length > 1 && assign[cs[0]] === 0) bad.add(cs[0]);
+  }
+  const slots = (w: string): Slot<string>[] => [...w].reverse().map((ch) => ({ v: assign[ch], key: ch }));
+  checkSum(addends.map(slots), slots(result), bad);
+  return [...bad];
 }

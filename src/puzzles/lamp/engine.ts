@@ -330,3 +330,23 @@ export function readFixed(v: unknown, marks: ArrayLike<number>, solution: ArrayL
   }
   return v as number[];
 }
+
+/**
+ * 今の盤面では、もう合わせられないところ（答えは使わない）。marks：1 = 照明、2 = 置かない印（・）
+ *   walls：照明を置けるマスが足りず、数字に届かない壁（多すぎる壁も含む）
+ *   dots：・をつけたマスのうち、もうどこからも照らせないマス
+ */
+export function lampClashes(T: Topo, clues: (number | null)[], marks: ArrayLike<number>): { walls: number[]; dots: number[] } {
+  const lit = litCells(T, marks);
+  const open = (v: number) => marks[v] !== 1 && marks[v] !== 2 && !lit[v];
+  const walls: number[] = [];
+  for (const w of T.walls) {
+    const k = clues[w];
+    if (k == null) continue;
+    const on = T.nbr[w].filter((v) => marks[v] === 1).length;
+    const room = T.nbr[w].filter(open).length;
+    if (on > k || on + room < k) walls.push(w);
+  }
+  const dots = T.whites.filter((c) => marks[c] === 2 && !lit[c] && !T.vis[c].some(open));
+  return { walls, dots };
+}

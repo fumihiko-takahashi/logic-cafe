@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { HintGate } from '../../components/Hints';
-import { generate, isValid, keepFixed, nextStep, readFixed, SIZE, type Bridges, type Step } from './engine';
+import { bridgesClashes, generate, isValid, keepFixed, nextStep, readFixed, SIZE, type Bridges, type Step } from './engine';
 import { seededId } from '../seeded';
 import { StartOver } from '../../components/parts';
 import { StepIcon } from '../../components/icons';
@@ -85,6 +85,8 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const total = (counts: number[], i: number) => inc[i].reduce((t, l) => t + counts[l], 0);
   const blocked = (counts: number[], l: number) => links[l].cross.some((x) => counts[x] > 0);
+  // 数字に合わせられなくなった島（多すぎる、足りなくなる、満たした島だけで閉じた）は赤く示す
+  const badIsle = new Set(solved ? [] : bridgesClashes(puzzle, st.counts));
 
   const finish = (next: State) => {
     onSave(next);
@@ -403,8 +405,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
         {focused && <rect class="bridges-cursor" x={cx(islands[cursor].c) - R - 6} y={cy(islands[cursor].r) - R - 6} width={(R + 6) * 2} height={(R + 6) * 2} rx="6" />}
         {islands.map((s, i) => {
           const k = total(st.counts, i);
+          const over = badIsle.has(i);
           return (
-            <g key={i} class={`bridges-island${k === s.n ? ' ok' : k > s.n ? ' over' : ''}${picked === i || pull?.from === i || (pull?.reach && pull.link >= 0 && (links[pull.link].a === i || links[pull.link].b === i)) ? ' picked' : ''}`}>
+            <g key={i} class={`bridges-island${over ? ' over' : k === s.n ? ' ok' : ''}${picked === i || pull?.from === i || (pull?.reach && pull.link >= 0 && (links[pull.link].a === i || links[pull.link].b === i)) ? ' picked' : ''}`}>
               <circle class="bridges-ring" cx={cx(s.c)} cy={cy(s.r)} r={R + 3.2} />
               <circle class="bridges-isle" cx={cx(s.c)} cy={cy(s.r)} r={R} />
               <text class="bridges-num" x={cx(s.c)} y={cy(s.r)}>{s.n}</text>
@@ -450,6 +453,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
               <li>橋どうしは交わらず、島の上も通りません。</li>
               <li>島の数字は、その島につながる橋の数です。</li>
               <li>島から隣の島へなぞると、橋が 1 本かかります。もう一度なぞると 2 本、さらにもう一度で外れます。</li>
+              <li>橋が多すぎる島、もう数字まで橋をかけられない島、数字を満たした島だけで閉じてしまったまとまりは、赤く示します。</li>
               <li>ヒントで入れたところは確定し、あとから変えられません。</li>
               <li>かかっている橋をタップしても、本数が変わります。島をタップしてから、つなぎたい島をタップする方法もあります。</li>
             </ul>

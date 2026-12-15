@@ -178,3 +178,88 @@ export function generateMushikui(roast: Roast, seed: number): Mushikui {
   }
   return best as Mushikui;
 }
+
+// ---------- ルールに合わないところ ----------
+/** 筆算の 1 マス。v は数字（分からなければ undefined）、key は赤く示すときの目印（書きこんだマスだけ） */
+export interface Slot<K> { v: number | undefined; key?: K }
+
+/**
+ * 足し算の筆算を、一の位から確かめる（右の桁がすべて分かっている所まで）。
+ * rows・result は右から並べたマス（rows[r][j] が右から j 桁目、ない桁は 0 として扱う）。
+ * 合わない桁の、書きこんだマスの目印を bad に入れる
+ */
+export function checkSum<K>(rows: Slot<K>[][], result: Slot<K>[], bad: Set<K>): void {
+  let carry = 0;
+  for (let j = 0; j < result.length; j++) {
+    const col = rows.map((r) => r[j]).filter(Boolean) as Slot<K>[];
+    if (col.some((s) => s.v === undefined)) return;
+    const sum = col.reduce((t, s) => t + (s.v as number), carry);
+    const r = result[j];
+    if (r.v !== undefined && r.v !== sum % 10) {
+      for (const s of [...col, r]) if (s.key !== undefined) bad.add(s.key);
+      return;
+    }
+    if (r.v === undefined) return;
+    carry = Math.floor(sum / 10);
+  }
+  // 結果より上に繰り上がりが残ったら、いちばん上の桁が合わない
+  if (carry && result.length) {
+    const j = result.length - 1;
+    for (const s of [...rows.map((r) => r[j]).filter(Boolean), result[j]] as Slot<K>[]) if (s.key !== undefined) bad.add(s.key);
+  }
+}
+
+/** a × d（d は 1 桁）の途中の答えを、一の位から確かめる */
+export function checkTimes<K>(a: Slot<K>[], d: Slot<K>, out: Slot<K>[], bad: Set<K>): void {
+  if (d.v === undefined) return;
+  let carry = 0;
+  for (let j = 0; j < a.length; j++) {
+    if (a[j].v === undefined) return;
+    const x = (a[j].v as number) * (d.v as number) + carry;
+    const o = out[j];
+    if (!o || (o.v !== undefined && o.v !== x % 10)) {
+      for (const s of [...a.slice(0, j + 1), d, ...(o ? [o] : [])]) if (s.key !== undefined) bad.add(s.key);
+      return;
+    }
+    if (o.v === undefined) return;
+    carry = Math.floor(x / 10);
+  }
+  // 残った繰り上がりと、途中の答えのいちばん上の桁
+  const top = out[a.length];
+  const mismatch = top ? top.v !== undefined && top.v !== carry : carry > 0;
+  if (mismatch || (top && carry === 0)) {
+    for (const s of [...a, d, ...out]) if (s.key !== undefined) bad.add(s.key);
+  }
+}
+
+/** 虫食い算で、ルールに合わないところ（書きこんだ空欄の番号）。答えは使わない */
+export function mushiClashes(p: Mushikui, vals: number[]): number[] {
+  const holes = hiddenCells(p);
+  const bad = new Set<number>();
+  const at = new Map(holes.map((h, i) => [`${h.line}:${h.index}`, i]));
+  /** 行 li を右から並べたマス */
+  const slots = (li: number): Slot<number>[] => {
+    const cells = p.lines[li].cells;
+    return cells.map((c, idx) => {
+      const h = at.get(`${li}:${idx}`);
+      if (h === undefined) return { v: c.digit };
+      return { v: vals[h] >= 0 ? vals[h] : undefined, key: h };
+    }).reverse();
+  };
+  /** 筆算の位置にそろえる（右にずれた行は、空いた桁を 0 にする） */
+  const aligned = (li: number) => [...Array.from({ length: p.lines[li].shift }, () => ({ v: 0 }) as Slot<number>), ...slots(li)];
+  // 2 桁以上の数のいちばん上に 0 は入らない
+  p.lines.forEach((_, li) => {
+    const s = slots(li);
+    const top = s[s.length - 1];
+    if (s.length > 1 && top.v === 0 && top.key !== undefined) bad.add(top.key);
+  });
+  if (p.kind === 'add') checkSum([aligned(0), aligned(1)], aligned(2), bad);
+  else {
+    const a = slots(0), b = slots(1);
+    checkTimes(a, b[0], slots(2), bad);
+    checkTimes(a, b[1], slots(3), bad);
+    checkSum([aligned(2), aligned(3)], aligned(4), bad);
+  }
+  return [...bad].sort((x, y) => x - y);
+}

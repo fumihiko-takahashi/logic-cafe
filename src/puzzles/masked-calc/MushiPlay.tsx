@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { checkAnswer, hiddenCells, type Mushikui } from './mushikui';
+import { mushiClashes, checkAnswer, hiddenCells, type Mushikui } from './mushikui';
 import { DigitPad } from '../../components/DigitPad';
 import { HintButton } from '../../components/Hints';
 import type { PlayProps } from '../types';
@@ -61,9 +61,11 @@ export function MushiPlay({ p, saved, solved, onSave, onSolved }: { p: Mushikui 
   };
 
   const cols = p.width + 1;
+  // 先頭の 0 や、一の位から確かめて計算が合わない空欄は赤く示す
+  const bad = new Set(solved ? [] : mushiClashes(p, st.vals));
   return (
     <div>
-      <p class="story">筆算の一部が虫に食われて読めなくなりました。空いているマスに数字を入れて、計算を元に戻してください。</p>
+      <p class="story">筆算の一部が虫に食われて読めなくなりました。空いているマスに数字を入れて、計算を元に戻してください。計算が合わなくなったマスは赤く示します。</p>
       <div class="calc" role="group" aria-label="虫食い算">
         {p.lines.map((line, li) => {
           const start = cols - line.shift - line.cells.length;
@@ -78,10 +80,10 @@ export function MushiPlay({ p, saved, solved, onSave, onSolved }: { p: Mushikui 
                 ) : (
                   <button
                     key={ci}
-                    class={`hole${hi === sel ? ' on' : ''}`}
+                    class={`hole${hi === sel ? ' on' : ''}${bad.has(hi) ? ' bad' : ''}`}
                     style={{ gridColumn: col }}
                     onClick={() => setSel(hi)}
-                    aria-label={`空欄 ${hi + 1}：${st.vals[hi] >= 0 ? st.vals[hi] : '未記入'}`}
+                    aria-label={`空欄 ${hi + 1}：${st.vals[hi] >= 0 ? st.vals[hi] : '未記入'}${bad.has(hi) ? '（計算が合いません）' : ''}`}
                   >
                     {st.vals[hi] >= 0 ? st.vals[hi] : ''}
                   </button>

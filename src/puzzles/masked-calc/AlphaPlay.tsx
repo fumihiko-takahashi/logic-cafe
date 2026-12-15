@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { solveAlphametic, symbolsOf, type Alphametic } from './alphametic';
+import { alphaClashes, solveAlphametic, symbolsOf, type Alphametic } from './alphametic';
 import { DigitPad } from '../../components/DigitPad';
 import { HintButton } from '../../components/Hints';
 import type { PlayProps } from '../types';
@@ -66,12 +66,14 @@ export function AlphaPlay({ p, saved, solved, onSave, onSolved }: { p: Alphameti
     commit({ ...st, assign, hints: st.hints + 1 });
   };
 
+  // 先頭の 0 や、一の位から確かめて計算が合わない文字は赤く示す
+  const bad = new Set(solved ? [] : alphaClashes(p.addends, p.result, st.assign));
   const row = (w: string, op?: string, rule = false) => (
     <div class={`calc-row${rule ? ' rule' : ''}`} style={{ gridTemplateColumns: `repeat(${width + 1}, minmax(0, 1fr))` }}>
       <span class="op">{op ?? ''}</span>
       {Array.from({ length: width - w.length }, (_, i) => <span key={`p${i}`} />)}
       {[...w].map((ch, i) => (
-        <button key={i} class={`kana${ch === sel ? ' on' : ''}`} onClick={() => setSel(ch)} aria-label={`${ch}（${st.assign[ch] ?? '未定'}）`}>
+        <button key={i} class={`kana${ch === sel ? ' on' : ''}${bad.has(ch) ? ' bad' : ''}`} onClick={() => setSel(ch)} aria-label={`${ch}（${st.assign[ch] ?? '未定'}）${bad.has(ch) ? '（計算が合いません）' : ''}`}>
           <span class="k">{ch}</span>
           <span class="d">{st.assign[ch] ?? '・'}</span>
         </button>
@@ -81,7 +83,7 @@ export function AlphaPlay({ p, saved, solved, onSave, onSolved }: { p: Alphameti
 
   return (
     <div>
-      <p class="story">同じ文字には同じ数字、違う文字には違う数字が入ります。いちばん上の桁に 0 は入りません。</p>
+      <p class="story">同じ文字には同じ数字、違う文字には違う数字が入ります。いちばん上の桁に 0 は入りません。計算が合わなくなった文字は赤く示します。</p>
       <div class="calc" role="group" aria-label="覆面算の式">
         {p.addends.map((w, i) => <div key={i}>{row(w, i === p.addends.length - 1 ? '+' : undefined)}</div>)}
         {row(p.result, undefined, true)}
@@ -89,7 +91,7 @@ export function AlphaPlay({ p, saved, solved, onSave, onSolved }: { p: Alphameti
 
       <div class="chips" role="group" aria-label="文字を選ぶ">
         {syms.map((s) => (
-          <button key={s} class="chip" aria-pressed={s === sel} onClick={() => setSel(s)}>
+          <button key={s} class={`chip${bad.has(s) ? ' bad' : ''}`} aria-pressed={s === sel} onClick={() => setSel(s)}>
             {s} = {st.assign[s] ?? '?'}
           </button>
         ))}

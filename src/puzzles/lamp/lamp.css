@@ -7,6 +7,8 @@
 .lamp-lit { fill: var(--accent); fill-opacity: 0.2; stroke: none; pointer-events: none; }
 .lamp-wall { fill: var(--ink); }
 .lamp-wall.over { fill: var(--warn); }
+.lamp-baddot { fill: color-mix(in srgb, var(--warn) 14%, transparent); stroke: var(--warn); stroke-width: 2; pointer-events: none; }
+.lamp-dot.bad { fill: var(--warn); }
 .lamp-num { fill: var(--surface); font-size: 22px; font-weight: 500; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; pointer-events: none; }
 .lamp-num.ok { opacity: 0.45; }
 .lamp-bulb { fill: var(--gold); stroke: var(--ink); stroke-width: 1.6; pointer-events: none; }

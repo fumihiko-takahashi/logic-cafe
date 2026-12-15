@@ -4,7 +4,7 @@ import { StartOver } from '../../components/parts';
 import { keyIsForBoard } from '../keys';
 import { seededId } from '../seeded';
 import type { Genre, PlayProps, PuzzleMeta, Roast } from '../types';
-import { LENGTH, SYMBOLS, answers, candidates, feedback, isEquation, pickFact, secretFor, suggest, symSpeech, symText, type Fact, type Row } from './engine';
+import { inputClashes, LENGTH, SYMBOLS, answers, candidates, feedback, isEquation, pickFact, secretFor, suggest, symSpeech, symText, type Fact, type Row } from './engine';
 import './eqguess.css';
 
 const EST: Record<Roast, number> = { light: 4, medium: 8, dark: 12 };
@@ -157,6 +157,9 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
   const cls = (m: number) => (m === 2 ? ' g' : m === 1 ? ' y' : ' x');
   const inChars = chars(st.input);
+  // これまでの手がかりに合わない文字と、そろったのに正しい式でない入力は赤く示す
+  const badPos = new Set(solved ? [] : inputClashes(rows, st.input));
+  const notEq = !solved && inChars.length === n && !isEquation(st.input, n);
   const hintPos = hint?.stage === 2 && hint.fact?.kind === 'at' ? hint.fact.pos : -1;
   const hintSym = hint?.stage === 2 && hint.fact && 'sym' in hint.fact ? hint.fact.sym : '';
 
@@ -186,15 +189,16 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
       {!solved && (
         <>
-          <div class="eg-input" role="group" aria-label={`入力中の式、${n} 文字中 ${inChars.length} 文字`}>
+          <div class={`eg-input${notEq ? ' bad' : ''}`} role="group" aria-label={`入力中の式、${n} 文字中 ${inChars.length} 文字`}>
             {Array.from({ length: n }, (_, i) => (
-              <span key={i} class={`eg-t slot${i === inChars.length ? ' cur' : ''}${hintPos === i ? ' hint-cell' : ''}`} role="img"
-                aria-label={inChars[i] !== undefined ? `${i + 1} 文字目 ${symSpeech(inChars[i])}` : `${i + 1} 文字目 空`}>
+              <span key={i} class={`eg-t slot${i === inChars.length ? ' cur' : ''}${hintPos === i ? ' hint-cell' : ''}${badPos.has(i) ? ' bad' : ''}`} role="img"
+                aria-label={inChars[i] !== undefined ? `${i + 1} 文字目 ${symSpeech(inChars[i])}${badPos.has(i) ? '（手がかりに合いません）' : ''}` : `${i + 1} 文字目 空`}>
                 {inChars[i] !== undefined ? symText(inChars[i]) : ''}
               </span>
             ))}
           </div>
 
+          {notEq && <p class="eg-bad" role="status">{st.input.includes('=') ? '正しい式になっていません（左辺の計算と右辺が等しくない、0 から始まる数がある など）。' : '「=」が入っていません。'}</p>}
           <div class="pad">
             <div class="eg-keys" role="group" aria-label="文字">
               {SYMBOLS.map((c) => {
@@ -231,6 +235,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <li>式は「左辺 = 右辺」の形です。左辺は数と記号（+ − × ÷）を交互に並べ、右辺は 0 以上の整数 1 つです。かけ算・わり算を先に計算します。数は 0 から始めません。左辺の数は 2 桁までです。</li>
           <li>正しい式を予想して「決める」を押すと、1 文字ごとに手がかりが返ります。●（緑）は位置も合う、○（黄）は式にあるが位置が違う、色なしは式にない（または、もう数え終わった）文字です。</li>
           <li>同じ文字を 2 つ入れたとき、答えにその文字が 1 つしかなければ、色が付くのは 1 つだけです。</li>
+          <li>入力中の式で、これまでの手がかり（色）に合わない文字は赤く示します。文字がそろっても正しい式でなければ、入力欄が赤くなります。</li>
           <li>キーボードでは、数字と + − * / = で入力し、Backspace で消し、Enter で決めます。</li>
         </ul>
       </details>

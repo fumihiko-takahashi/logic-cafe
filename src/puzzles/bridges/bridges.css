@@ -12,7 +12,8 @@
 .bridges-island.picked .bridges-isle { fill: var(--select); stroke-width: 2.6; }
 .bridges-island.picked .bridges-ring { stroke: var(--accent); }
 .bridges-island.ok .bridges-isle { stroke: var(--sub); opacity: 0.6; }
-.bridges-island.over .bridges-isle { stroke: var(--warn); stroke-width: 2.6; }
+.bridges-island.over .bridges-isle { stroke: var(--warn); stroke-width: 2.6; fill: color-mix(in srgb, var(--warn) 14%, var(--surface)); }
+.bridges-island.over .bridges-ring { stroke: var(--warn); }
 .bridges-num { fill: var(--ink); font-size: 19px; font-weight: 500; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; pointer-events: none; }
 .bridges-island.ok .bridges-num { fill: var(--sub); opacity: 0.6; }
 .bridges-island.over .bridges-num { fill: var(--warn); }
