@@ -157,7 +157,7 @@ describe('虫食い算・覆面算', () => {
   });
 });
 
-describe('式の色当て', () => {
+describe('数式当て', () => {
   it('答えはどの手がかりにも合う', () => {
     for (const roast of roasts) for (let seed = 1; seed <= 6; seed++) {
       const secret = secretFor(roast, seed);

@@ -22,7 +22,7 @@ const ids = seededId('cards');
 
 function meta(id: string): PuzzleMeta | undefined {
   const p = ids.parse(id);
-  return p ? { id, genre: 'cards', title: `カードの式 ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
+  return p ? { id, genre: 'cards', title: `数式づくり ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
 }
 
 interface Slots {
@@ -240,7 +240,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
 export const cardsGenre: Genre = {
   id: 'cards',
-  name: 'カードの式',
+  name: '数式づくり',
   short: '並べて数を作る',
   description: '数と記号のカードをすべて並べて式を作り、目標の数にします。かけ算・わり算が先、の順番がかぎです。',
   meta,

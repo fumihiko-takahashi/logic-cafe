@@ -20,7 +20,7 @@ const ids = seededId('hexsum');
 
 function meta(id: string): PuzzleMeta | undefined {
   const p = ids.parse(id);
-  return p ? { id, genre: 'hexsum', title: `六角の和 ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
+  return p ? { id, genre: 'hexsum', title: `六角形の和 ${ids.no(p.seed)}`, roast: p.roast, estMinutes: EST[p.roast] } : undefined;
 }
 
 interface State {
@@ -266,7 +266,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
 
 export const hexsumGenre: Genre = {
   id: 'hexsum',
-  name: '六角の和',
+  name: '六角形の和',
   short: '並ぶ三つの和',
   description: '六角形に並んだ数から、まっすぐ並んだ 3 つで合計が目標の数になるところを、すべて探します。',
   meta,
