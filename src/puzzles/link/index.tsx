@@ -279,7 +279,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
   const filled = lines.reduce((s, l) => s + l.length, 0);
   const pt = (i: number) => `${((i % n) + 0.5) * 10} ${(Math.floor(i / n) + 0.5) * 10}`;
   const hintSet = hint ? new Set(puzzle.paths[hint.k]) : null;
-  // 相手の点までたどり着けなくなったペア、もう埋められない空きマスは赤く示す
+  // 相手の点までたどり着けなくなったペアと、すべてつながったのに残った空きマスは赤く示す
   const bad = solved ? { pairs: [], cells: [] } : linkClashes(puzzle, st.lines);
   const badPair = new Set(bad.pairs), badCell = new Set(bad.cells);
 
@@ -306,7 +306,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
                     class={`ln-cell${e !== undefined ? ' end' : ''}${o >= 0 ? ' on' : ''}${active !== null && o === active ? ' act' : ''}${badCell.has(i) || (e !== undefined && badPair.has(e)) ? ' bad' : ''}`}
                     style={o >= 0 ? { '--c': COLORS[o % COLORS.length] } as never : undefined}
                     onClick={(ev) => { if (ev.detail === 0) press(i); }}
-                    aria-label={`${r + 1} 行 ${c + 1} 列、${e !== undefined ? `点 ${e + 1}` : o >= 0 ? `${o + 1} の線` : '空き'}${hintSet?.has(i) ? '、ヒントの線' : ''}${badCell.has(i) ? '、もう線が届きません' : e !== undefined && badPair.has(e) ? '、相手の点までつなげません' : ''}`}>
+                    aria-label={`${r + 1} 行 ${c + 1} 列、${e !== undefined ? `点 ${e + 1}` : o >= 0 ? `${o + 1} の線` : '空き'}${hintSet?.has(i) ? '、ヒントの線' : ''}${badCell.has(i) ? '、すべての線がつながったのに空いています' : e !== undefined && badPair.has(e) ? '、相手の点までつなげません' : ''}`}>
                     {e !== undefined && <span class="ln-dot" style={{ background: COLORS[e % COLORS.length] }}>{e + 1}</span>}
                   </button>
                 );
@@ -341,7 +341,7 @@ function Play({ id, saved, solved, onSave, onSolved }: PlayProps) {
           <li>すべてのマスを、どれかの線が通ると完成です。答えは一つに決まります。</li>
           <li>点からなぞると線を引けます。線の途中からなぞると、そこから引き直せます。ほかの線を横切ると、その線はそこで切れます。</li>
           <li>なぞらずに、点や線の端を押してから、隣のマスを順に押して伸ばすこともできます。</li>
-          <li>相手の点までたどり着けなくなった点や、どの線も届かなくなった空きマスは、赤く示します。</li>
+          <li>相手の点までたどり着けなくなった点は、赤く示します。すべての線がつながったのに空いているマスも、赤く示します。</li>
           <li>キーボードでは Tab でマスを移り、点か線の上で Enter か Space を押してから、矢印キーで伸ばします。Z で戻す、Y で進む。</li>
         </ul>
       </details>

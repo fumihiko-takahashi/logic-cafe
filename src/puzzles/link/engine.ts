@@ -217,7 +217,7 @@ export function isSolved(p: Puzzle, lines: readonly (readonly number[])[]): bool
 /**
  * 今の線では、もう合わせられないところ（答えは使わない）
  *   pairs：線の先から空きマスを通って、相手の点までたどり着けないペア
- *   cells：つながっていないどの線の先からも届かず、もう埋められない空きマス
+ *   cells：すべてのペアがつながったのに残った空きマス（つながる前は、線を引き直して埋めることが多いので示さない）
  */
 export function linkClashes(p: Pick<Puzzle, 'n' | 'ends'>, lines: readonly (readonly number[])[]): { pairs: number[]; cells: number[] } {
   const { n, ends } = p;
@@ -227,12 +227,13 @@ export function linkClashes(p: Pick<Puzzle, 'n' | 'ends'>, lines: readonly (read
   const isEnd = (i: number) => ends.some(([a, b]) => a === i || b === i);
   const free = (i: number) => owner[i] < 0;
   const pairs: number[] = [];
-  const reached = new Uint8Array(n * n);
+  let open = 0;
   ends.forEach(([a, b], k) => {
     const l = lines[k] ?? [];
     const head = l.length ? l[l.length - 1] : a;
     const target = l.length && l[0] === b ? a : b;
     if (l.length >= 2 && head === target) return; // つながっている
+    open++;
     const seen = new Uint8Array(n * n);
     const q = [head];
     seen[head] = 1;
@@ -242,13 +243,12 @@ export function linkClashes(p: Pick<Puzzle, 'n' | 'ends'>, lines: readonly (read
         if (j === target) ok = true;
         if (seen[j] || !free(j)) continue;
         seen[j] = 1;
-        reached[j] = 1;
         q.push(j);
       }
     }
     if (!ok) pairs.push(k);
   });
   const cells: number[] = [];
-  for (let i = 0; i < n * n; i++) if (free(i) && !isEnd(i) && !reached[i]) cells.push(i);
+  if (!open) for (let i = 0; i < n * n; i++) if (free(i) && !isEnd(i)) cells.push(i);
   return { pairs, cells };
 }
